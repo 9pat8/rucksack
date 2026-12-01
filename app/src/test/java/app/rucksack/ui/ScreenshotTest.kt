@@ -1,5 +1,9 @@
 package app.rucksack.ui
 
+import androidx.compose.foundation.layout.size
+
+import androidx.compose.ui.graphics.asImageBitmap
+
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
@@ -121,5 +125,25 @@ class ScreenshotTest {
             save("consent_$code")
         }
         Lang.select(Lang.Choice.DE)
+    }
+
+    @Test
+    fun placeIcons() {
+        assumeTrue(dir != null)
+        rule.setContent {
+            RucksackTheme {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    androidx.compose.foundation.layout.Row(Modifier.padding(16.dp)) {
+                        app.rucksack.places.PlaceKind.entries.forEach { k ->
+                            androidx.compose.foundation.Image(
+                                MapLayers.icon(k, 144).asImageBitmap(), null,
+                                Modifier.padding(4.dp).size(40.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        save("place_icons")
     }
 }

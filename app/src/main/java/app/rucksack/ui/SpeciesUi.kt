@@ -56,12 +56,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Filter für die Artenliste eines Landes */
+/** Gruppen für die Artenliste eines Landes */
 enum class SpeciesFilter(private val de: String, private val en: String, val test: (Species) -> Boolean) {
-    DANGER("Gefährlich", "Dangerous", { it.danger.isNotBlank() }),
     ALL("Alle", "All", { true }),
     PLANTS("Pflanzen", "Plants", { it.group == "Pflanze" }),
     FUNGI("Pilze", "Fungi", { it.group == "Pilz" }),
+    ANIMALS("Tiere", "Animals", { it.isAnimal }),
     BIRDS("Vögel", "Birds", { it.group == "Vogel" }),
     MAMMALS("Säugetiere", "Mammals", { it.group == "Säugetier" }),
     REPTILES("Reptilien & Amphibien", "Reptiles & amphibians", { it.group == "Reptil" || it.group == "Amphibie" }),
@@ -70,6 +70,39 @@ enum class SpeciesFilter(private val de: String, private val en: String, val tes
     OTHER("Weitere", "Other", { it.group == "Weichtier" || it.group == "Fisch" || it.group == "Meerestier" });
 
     val label: String get() = tr(de, en)
+
+    /** Gruppe mit Pflanzen bzw. Pilzen (Kurzfilter giftig/essbar) oder mit Tieren (gefährlich/ungefährlich) */
+    val hasPlants: Boolean get() = this == ALL || this == PLANTS || this == FUNGI
+    val hasAnimals: Boolean get() = this != PLANTS && this != FUNGI
+}
+
+/** Kurzfilter: bei Pflanzen und Pilzen giftig/essbar, bei Tieren gefährlich/ungefährlich */
+enum class SpeciesQuick(private val de: String, private val en: String, val forPlants: Boolean, val test: (Species) -> Boolean) {
+    POISONOUS("Giftig", "Poisonous", true, { !it.isAnimal && it.danger.isNotBlank() }),
+    EDIBLE("Essbar", "Edible", true, { !it.isAnimal && it.edible }),
+    DANGEROUS("Gefährlich", "Dangerous", false, { it.isAnimal && it.danger.isNotBlank() }),
+    HARMLESS("Ungefährlich", "Harmless", false, { it.isAnimal && it.danger.isBlank() });
+
+    val label: String get() = tr(de, en)
+
+    fun availableFor(g: SpeciesFilter) = if (forPlants) g.hasPlants else g.hasAnimals
+
+    /** Hinweis über der Liste: was der Filter bedeutet und was nicht */
+    val note: String
+        get() = when (this) {
+            POISONOUS, DANGEROUS -> tr(
+                "Nur Arten mit bekanntem Warnhinweis. Fehlt eine Art hier, kann sie trotzdem giftig oder gefährlich sein.",
+                "Only species with a known warning. A species missing here can still be poisonous or dangerous.",
+            )
+            EDIBLE -> tr(
+                "Essbar heisst: Teile der Art werden gegessen – oft nur bestimmte Teile, reif oder gekocht. Viele essbare Arten haben giftige Doppelgänger. Nie etwas allein aufgrund der App essen, Pilze immer von einer Fachperson kontrollieren lassen.",
+                "Edible means: parts of the species are eaten – often only certain parts, ripe or cooked. Many edible species have poisonous look-alikes. Never eat anything based on the app alone, and always have mushrooms checked by an expert.",
+            )
+            HARMLESS -> tr(
+                "Kein Warnhinweis bekannt. Wildtiere trotzdem nicht anfassen oder füttern – auch kleine Tiere können beissen oder Krankheiten übertragen.",
+                "No known warning. Still do not touch or feed wild animals – even small animals can bite or transmit diseases.",
+            )
+        }
 }
 
 /** «Was lebt hier?»: Arten eines Landes, häufigste zuerst */
@@ -77,7 +110,8 @@ enum class SpeciesFilter(private val de: String, private val en: String, val tes
 fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
     val app = RucksackApp.instance
     var region by remember { mutableStateOf(start) }
-    var filter by remember { mutableStateOf(SpeciesFilter.DANGER) }
+    var filter by remember { mutableStateOf(SpeciesFilter.ALL) }
+    var quick by remember { mutableStateOf<SpeciesQuick?>(null) }
     var query by remember { mutableStateOf("") }
     var all by remember { mutableStateOf<List<Species>?>(null) }
     var open by remember { mutableStateOf<Species?>(null) }
@@ -87,9 +121,9 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
         all = null
         all = withContext(Dispatchers.Default) { app.atlas.speciesIn(region.id) }
     }
-    val shown = remember(all, filter, query) {
+    val shown = remember(all, filter, quick, query) {
         val q = query.trim()
-        all.orEmpty().filter { filter.test(it) }.filter {
+        all.orEmpty().filter { filter.test(it) && (quick?.test?.invoke(it) ?: true) }.filter {
             q.isEmpty() || it.displayName.contains(q, ignoreCase = true) || it.scientific.contains(q, ignoreCase = true)
         }
     }
@@ -108,8 +142,35 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
                     }
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(SpeciesFilter.entries) { f ->
-                            FilterChip(selected = filter == f, onClick = { filter = f }, label = { Text(f.label) })
+                            FilterChip(selected = filter == f, onClick = {
+                                filter = f
+                                if (quick?.availableFor(f) == false) quick = null
+                            }, label = { Text(f.label) })
                         }
+                    }
+                    // Kurzfilter passend zur Gruppe
+                    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(SpeciesQuick.entries.filter { it.availableFor(filter) }) { k ->
+                            FilterChip(
+                                selected = quick == k,
+                                onClick = { quick = if (quick == k) null else k },
+                                label = { Text(k.label) },
+                                leadingIcon = when (k) {
+                                    SpeciesQuick.POISONOUS, SpeciesQuick.DANGEROUS -> ({ Text("⚠") })
+                                    SpeciesQuick.EDIBLE -> ({ Text("🍴") })
+                                    SpeciesQuick.HARMLESS -> null
+                                },
+                            )
+                        }
+                    }
+                    quick?.let { k ->
+                        Text(
+                            k.note,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (k == SpeciesQuick.EDIBLE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = if (k == SpeciesQuick.EDIBLE) FontWeight.Medium else null,
+                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+                        )
                     }
                     OutlinedTextField(
                         value = query,
@@ -167,7 +228,17 @@ private fun SpeciesRow(s: Species, onClick: () -> Unit) {
         if (s.danger.isNotBlank()) {
             Text("⚠ " + s.dangerText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium)
         }
+        if (s.edible) {
+            Text(edibleLine(s), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)
+        }
     }
+}
+
+/** «Essbar» bzw. «Essbar: Himbeere» (eigener Text, weil «Essbar» als Filter in manchen Sprachen Mehrzahl ist) */
+fun edibleLine(s: Species): String {
+    val food = s.foodName
+    val label = tr("Essbar: ", "Edible: ")
+    return if (food.isEmpty()) label.trimEnd().trimEnd(':', '：').trimEnd() else label + food
 }
 
 /**
@@ -205,6 +276,10 @@ fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {
                     fontStyle = if (s.hasCommonName) FontStyle.Italic else FontStyle.Normal,
                 )
                 if (s.danger.isNotBlank()) Text("⚠ " + s.dangerText, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.SemiBold)
+                if (s.edible) {
+                    Text(edibleLine(s), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                    Text(SpeciesQuick.EDIBLE.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                }
                 Text(tr("Verbreitung", "Distribution"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 Text(summary ?: "…", style = MaterialTheme.typography.bodySmall)
                 if (noArticle) Text(tr("Kein Artikel in deiner Bibliothek gefunden.", "No article found in your library."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)

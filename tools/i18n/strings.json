@@ -4059,5 +4059,145 @@
   "files": [
    "SettingsScreen.kt"
   ]
+ },
+ {
+  "en": "Ambulance station",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Edible",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Edible means: parts of the species are eaten – often only certain parts, ripe or cooked. Many edible species have poisonous look-alikes. Never eat anything based on the app alone, and always have mushrooms checked by an expert.",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Edible: ",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Fire station",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Hospitals, doctors, pharmacies, drugstores, defibrillators, ambulance, fire and police stations, shelters, bunkers and emergency meeting points from OpenStreetMap. A few MB per country.",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Indoors",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Loads all countries one after another. Depending on the continent this takes half an hour to several hours and needs Wi-Fi. Whole continents add up to very many places, which can make the map slower.",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Location: ",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "No known warning. Still do not touch or feed wild animals – even small animals can bite or transmit diseases.",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Only species with a known warning. A species missing here can still be poisonous or dangerous.",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Police",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Update to also see doctors, defibrillators and ambulance, fire and police stations.",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Ambulance, fire, police",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Animals",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Defibrillator (AED)",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Doctor",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Harmless",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "Poisonous",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
+ },
+ {
+  "en": "leaves poisonous – eat only the stalks",
+  "de": null,
+  "files": [
+   "0.10.0"
+  ]
  }
 ]

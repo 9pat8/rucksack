@@ -28,12 +28,18 @@ enum class PlaceKind(val code: String, val minZoom: Float, val color: Int, priva
     SHELTER("s", 8f, 0xFFF57C00.toInt(), "Schutzraum", "Shelter"),
     PHARMACY("p", 10f, 0xFF2E7D32.toInt(), "Apotheke", "Pharmacy"),
     CHEMIST("c", 11f, 0xFF00897B.toInt(), "Drogerie", "Drugstore"),
+    DOCTOR("d", 11f, 0xFF7B1FA2.toInt(), "Arztpraxis", "Doctor"),
+    AED("a", 12f, 0xFF00A651.toInt(), "Defibrillator", "Defibrillator (AED)"),
+    RESCUE("r", 9f, 0xFF283593.toInt(), "Rettung, Feuerwehr, Polizei", "Ambulance, fire, police"),
     BUNKER("b", 10f, 0xFF616161.toInt(), "Bunker", "Bunker");
 
     val label: String get() = tr(de, en)
 
     companion object {
         fun of(code: String) = entries.firstOrNull { it.code == code }
+
+        /** Ab 0.10.0 geladen; ältere gespeicherte Länder haben sie noch nicht */
+        val SINCE_V2 = setOf(DOCTOR, AED, RESCUE)
     }
 }
 
@@ -48,23 +54,32 @@ data class Place(
     val details: List<String> get() = if (info.isEmpty()) emptyList() else info.split('\n')
 }
 
-/** Ein geladenes Land */
-data class PlaceSet(val id: String, val name: String, val date: Long, val places: List<Place>)
+/** Ein geladenes Land. [format] 1 = vor 0.10.0 (ohne Arztpraxen, Defibrillatoren, Rettung) */
+data class PlaceSet(val id: String, val name: String, val date: Long, val places: List<Place>, val format: Int = PlaceParser.FORMAT)
 
 /**
  * Notfall-Orte aus OpenStreetMap: Spitäler, Apotheken, Drogerien, Schutzräume, Bunker, Notfalltreffpunkte.
  * Pro Land einmal über die Overpass-API geladen (nur auf Wunsch, wie die Karten) und dann offline gespeichert.
  */
 object PlaceParser {
+    /** Version des Speicherformats bzw. der geladenen Arten */
+    const val FORMAT = 2
+
     private val SHELTER_BUNKERS = setOf("bomb_shelter", "air_raid_shelter", "nuclear")
+    private val RESCUE_AMENITIES = setOf("fire_station", "police")
+    private val DOCTOR_AMENITIES = setOf("doctors", "clinic")
+    private val DOCTOR_HEALTHCARE = setOf("doctor", "clinic", "centre")
 
     fun kindOf(t: Map<String, String>): PlaceKind? = when {
-        t["amenity"] == "hospital" -> PlaceKind.HOSPITAL
+        t["amenity"] == "hospital" || t["healthcare"] == "hospital" -> PlaceKind.HOSPITAL
         t["emergency"] == "disaster_help_point" -> PlaceKind.HELP
         t["amenity"] == "pharmacy" -> PlaceKind.PHARMACY
         t["shop"] == "chemist" -> PlaceKind.CHEMIST
         t["shelter_type"] == "bomb_shelter" || t["bunker_type"] in SHELTER_BUNKERS -> PlaceKind.SHELTER
         t["military"] == "bunker" || t["building"] == "bunker" -> PlaceKind.BUNKER
+        t["emergency"] == "defibrillator" -> PlaceKind.AED
+        t["emergency"] == "ambulance_station" || t["amenity"] in RESCUE_AMENITIES -> PlaceKind.RESCUE
+        t["amenity"] in DOCTOR_AMENITIES || t["healthcare"] in DOCTOR_HEALTHCARE -> PlaceKind.DOCTOR
         else -> null
     }
 
@@ -88,6 +103,19 @@ object PlaceParser {
             else if (t["historic"] != null || t["historic:military"] != null) out += tr("Historische Anlage", "Historic site")
             if (kind == PlaceKind.BUNKER) out += tr("Meist militärisch, oft nicht öffentlich zugänglich", "Mostly military, often not publicly accessible")
             t["access"]?.let { if (it == "private" || it == "no") out += tr("Kein öffentlicher Zugang", "No public access") }
+        }
+        if (kind == PlaceKind.RESCUE) {
+            when {
+                t["emergency"] == "ambulance_station" -> out += tr("Rettungswache", "Ambulance station")
+                t["amenity"] == "fire_station" -> out += tr("Feuerwehr", "Fire station")
+                t["amenity"] == "police" -> out += tr("Polizei", "Police")
+            }
+        }
+        if (kind == PlaceKind.AED) {
+            (t["defibrillator:location"] ?: t["defibrillator:location:${app.rucksack.core.Lang.code}"] ?: t["description"])
+                ?.takeIf { it.length < 200 }?.let { out += tr("Standort: ", "Location: ") + it }
+            if (t["indoor"] == "yes") out += tr("Im Gebäude", "Indoors")
+            t["access"]?.let { if (it == "private" || it == "no" || it == "customers") out += tr("Kein öffentlicher Zugang", "No public access") }
         }
         if (kind == PlaceKind.HELP && t["description"] != null) out += t["description"]!!
         t["opening_hours"]?.let { out += tr("Öffnungszeiten: ", "Opening hours: ") + it }
@@ -157,14 +185,16 @@ object PlaceParser {
     }
 
     /**
-     * Grosse Länder (USA, Russland, Brasilien …) in Teile zerlegen, sonst bricht der Server ab.
+     * Grössere Länder in Teile zerlegen, sonst bricht der Server ab: mittelgrosse (Deutschland, Frankreich …)
+     * in 5°-Felder, sehr grosse (USA, Russland, Brasilien …) in 10°-Felder.
      * Nur Teile, die das Land berühren. Kleine Länder: eine einzige Abfrage (null).
      */
-    fun tiles(r: RegionDef, step: Double = 10.0): List<DoubleArray>? {
+    fun tiles(r: RegionDef): List<DoubleArray>? {
         val a = r.area
         val w = a.maxLon - a.minLon
         val h = a.maxLat - a.minLat
-        if (w * h <= 150.0) return null
+        if (w * h <= 40.0) return null
+        val step = if (w * h > 600.0) 10.0 else 5.0
         val out = mutableListOf<DoubleArray>()
         var lat = Math.floor(a.minLat / step) * step
         while (lat < a.maxLat) {
@@ -194,6 +224,10 @@ object PlaceParser {
             "nwr[\"bunker_type\"~\"^(bomb_shelter|air_raid_shelter|nuclear)$\"]",
             "nwr[\"military\"=\"bunker\"]",
             "nwr[\"building\"=\"bunker\"]",
+            "nwr[\"healthcare\"=\"hospital\"]",
+            "nwr[\"amenity\"~\"^(doctors|clinic|fire_station|police)$\"]",
+            "nwr[\"healthcare\"~\"^(doctor|clinic|centre)$\"]",
+            "nwr[\"emergency\"~\"^(defibrillator|ambulance_station)$\"]",
         )
         val iso = r.iso.uppercase()
         val box = tile?.let { "(${it[0]},${it[1]},${it[2]},${it[3]})" } ?: ""
@@ -244,7 +278,8 @@ object PlaceParser {
         for (p in set.places) {
             arr.put(JSONArray().put(p.kind.code).put(p.lat).put(p.lon).put(p.name).put(p.info))
         }
-        return JSONObject().put("id", set.id).put("name", set.name).put("date", set.date).put("places", arr).toString()
+        return JSONObject().put("id", set.id).put("name", set.name).put("date", set.date).put("v", set.format)
+            .put("places", arr).toString()
     }
 
     fun fromJson(s: String): PlaceSet {
@@ -258,7 +293,7 @@ object PlaceParser {
             val info = a.optJSONArray(4)?.let { d -> List(d.length()) { d.getString(it) }.joinToString("\n") } ?: a.optString(4)
             list += Place(kind, a.getDouble(1), a.getDouble(2), a.getString(3), info)
         }
-        return PlaceSet(o.getString("id"), o.optString("name"), o.optLong("date"), list)
+        return PlaceSet(o.getString("id"), o.optString("name"), o.optLong("date"), list, o.optInt("v", 1))
     }
 }
 
@@ -288,15 +323,25 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     private val prefs = ctx.getSharedPreferences("map", Context.MODE_PRIVATE)
 
     /** Welche Arten von Orten auf der Karte zu sehen sind */
-    private val _visible = MutableStateFlow(
-        prefs.getString("placeKinds", null)?.let { s -> PlaceKind.entries.filter { it.code in s.split(',') }.toSet() }
-            ?: setOf(PlaceKind.HOSPITAL, PlaceKind.HELP, PlaceKind.SHELTER, PlaceKind.PHARMACY, PlaceKind.CHEMIST),
-    )
+    private val _visible = MutableStateFlow(loadVisible())
     val visible = _visible.asStateFlow()
+
+    private fun loadVisible(): Set<PlaceKind> {
+        val default = PlaceKind.entries.toSet() - PlaceKind.BUNKER
+        val saved = prefs.getString("placeKinds", null) ?: return default
+        val codes = saved.split(',')
+        // Arten, die es bei der letzten Auswahl noch nicht gab, sind sichtbar
+        val known = prefs.getString("placeKindsKnown", null)?.split(',')
+            ?: listOf("h", "n", "s", "p", "c", "b")
+        return PlaceKind.entries.filter { it.code in codes || (it.code !in known && it in default) }.toSet()
+    }
 
     fun setVisible(kind: PlaceKind, on: Boolean) {
         _visible.update { if (on) it + kind else it - kind }
-        prefs.edit().putString("placeKinds", _visible.value.joinToString(",") { it.code }).apply()
+        prefs.edit()
+            .putString("placeKinds", _visible.value.joinToString(",") { it.code })
+            .putString("placeKindsKnown", PlaceKind.entries.joinToString(",") { it.code })
+            .apply()
     }
 
     // Warteschlange: immer nur eine Anfrage an die Overpass-Server (die öffentlichen Server erlauben wenige gleichzeitig)

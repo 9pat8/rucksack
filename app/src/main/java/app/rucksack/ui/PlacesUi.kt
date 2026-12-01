@@ -48,6 +48,7 @@ import app.rucksack.maps.RegionDef
 import app.rucksack.maps.continentLabel
 import app.rucksack.places.Place
 import app.rucksack.places.PlaceKind
+import app.rucksack.places.PlaceParser
 import app.rucksack.places.PlacesLibrary
 import java.text.DateFormat
 import java.util.Date
@@ -147,8 +148,8 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                 Text(tr("Notfall-Orte", "Emergency places"), fontWeight = FontWeight.SemiBold)
                 Text(
                     tr(
-                        "Spitäler, Apotheken, Drogerien, Schutzräume, Bunker und Notfalltreffpunkte aus OpenStreetMap. Pro Land wenige MB.",
-                        "Hospitals, pharmacies, drugstores, shelters, bunkers and emergency meeting points from OpenStreetMap. A few MB per country.",
+                        "Spitäler, Arztpraxen, Apotheken, Drogerien, Defibrillatoren, Rettung, Feuerwehr, Polizei, Schutzräume, Bunker und Notfalltreffpunkte aus OpenStreetMap. Pro Land wenige MB.",
+                        "Hospitals, doctors, pharmacies, drugstores, defibrillators, ambulance, fire and police stations, shelters, bunkers and emergency meeting points from OpenStreetMap. A few MB per country.",
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -168,6 +169,16 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (s.format < PlaceParser.FORMAT) {
+                        Text(
+                            tr(
+                                "Aktualisieren, um auch Arztpraxen, Defibrillatoren sowie Rettung, Feuerwehr und Polizei zu sehen.",
+                                "Update to also see doctors, defibrillators and ambulance, fire and police stations.",
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 }
                 TextButton(onClick = { regions.firstOrNull { it.id == s.id }?.let { places.download(it) } }) { Text(tr("Aktualisieren", "Update")) }
                 TextButton(onClick = { places.delete(s.id) }) { Text(tr("Löschen", "Delete")) }
@@ -212,7 +223,7 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
             OutlinedButton(onClick = { picker = true }) { Text(tr("Land", "Country")) }
             OutlinedButton(onClick = { continentPicker = true }) { Text(tr("Kontinent", "Continent")) }
         }
-        if (places.totalPlaces > 250_000) {
+        if (places.totalPlaces > 600_000) {
             Text(
                 tr("Sehr viele Orte geladen (${places.totalPlaces}). Die Karte kann dadurch langsamer werden.", "Very many places loaded (${places.totalPlaces}). The map may become slower."),
                 style = MaterialTheme.typography.labelSmall,
@@ -238,8 +249,8 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                 Column {
                     Text(
                         tr(
-                            "Lädt alle Länder nacheinander. Das dauert je nach Kontinent eine halbe bis mehrere Stunden und braucht WLAN. Europa: etwa 300 000 Orte.",
-                            "Loads all countries one after another. Depending on the continent this takes half an hour to several hours and needs Wi-Fi. Europe: about 300,000 places.",
+                            "Lädt alle Länder nacheinander. Das dauert je nach Kontinent eine halbe bis mehrere Stunden und braucht WLAN. Ganze Kontinente ergeben sehr viele Orte, die Karte kann dadurch langsamer werden.",
+                            "Loads all countries one after another. Depending on the continent this takes half an hour to several hours and needs Wi-Fi. Whole continents add up to very many places, which can make the map slower.",
                         ),
                         style = MaterialTheme.typography.bodySmall,
                     )

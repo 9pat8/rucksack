@@ -72,15 +72,47 @@ object MapLayers {
                 path.close()
                 c.drawPath(path, p)
             }
+            PlaceKind.AED -> {
+                // Herz mit Blitz (wie das AED-Schild)
+                val path = Path()
+                val h = size * 0.30f
+                path.moveTo(r, r + h)
+                path.cubicTo(r - h * 1.9f, r - h * 0.2f, r - h * 0.75f, r - h * 1.45f, r, r - h * 0.55f)
+                path.cubicTo(r + h * 0.75f, r - h * 1.45f, r + h * 1.9f, r - h * 0.2f, r, r + h)
+                path.close()
+                c.drawPath(path, p)
+                p.color = k.color
+                val bolt = Path()
+                bolt.moveTo(r + h * 0.15f, r - h * 0.75f)
+                bolt.lineTo(r - h * 0.35f, r + h * 0.05f)
+                bolt.lineTo(r + h * 0.02f, r + h * 0.05f)
+                bolt.lineTo(r - h * 0.2f, r + h * 0.7f)
+                bolt.lineTo(r + h * 0.38f, r - h * 0.15f)
+                bolt.lineTo(r + h * 0.02f, r - h * 0.15f)
+                bolt.close()
+                c.drawPath(bolt, p)
+            }
+            PlaceKind.RESCUE -> {
+                // Sechsarmiger Stern wie beim Rettungsdienst
+                val w = size * 0.085f
+                val l = size * 0.29f
+                for (a in 0 until 3) {
+                    c.save()
+                    c.rotate(a * 60f, r, r)
+                    c.drawRect(r - w, r - l, r + w, r + l, p)
+                    c.restore()
+                }
+            }
             else -> {
                 val letter = when (k) {
                     PlaceKind.HOSPITAL -> "H"
                     PlaceKind.CHEMIST -> tr("D", "C")
                     PlaceKind.HELP -> "!"
                     PlaceKind.BUNKER -> "B"
+                    PlaceKind.DOCTOR -> "Dr"
                     else -> "?"
                 }
-                p.textSize = size * 0.5f
+                p.textSize = size * (if (letter.length > 1) 0.4f else 0.5f)
                 p.typeface = Typeface.DEFAULT_BOLD
                 p.textAlign = Paint.Align.CENTER
                 val y = r - (p.descent() + p.ascent()) / 2
@@ -114,8 +146,10 @@ object MapLayers {
                     .withFilter(eq(get("k"), literal(k.code)))
                     .withProperties(
                         PropertyFactory.iconImage(iconId(k)),
-                        PropertyFactory.iconSize(interpolate(linear(), zoom(), stop(5, 0.32f), stop(10, 0.45f), stop(15, 0.6f))),
-                        PropertyFactory.iconAllowOverlap(false),
+                        PropertyFactory.iconSize(interpolate(linear(), zoom(), stop(5, 0.35f), stop(10, 0.5f), stop(14, 0.7f), stop(17, 0.85f))),
+                        // Weit weg verdecken sich nahe Orte gegenseitig; ab Zoom 12 werden alle gezeigt
+                        PropertyFactory.iconAllowOverlap(step(zoom(), literal(false), stop(12, literal(true)))),
+                        PropertyFactory.iconIgnorePlacement(step(zoom(), literal(false), stop(15, literal(true)))),
                         PropertyFactory.textField(step(zoom(), literal(""), stop(13, get("n")))),
                         PropertyFactory.textFont(arrayOf("Noto Sans Regular")),
                         PropertyFactory.textSize(11f),

@@ -68,6 +68,32 @@ class PlacesTest {
         assertTrue(t.size in 12..30)
         val q = PlaceParser.query(big, t[0])
         assertTrue(q.contains("(area.a)(" + t[0][0]))
+        // mittelgross wie Deutschland: 5°-Felder
+        val de = app.rucksack.maps.RegionDef("DEU", "DE", "Deutschland", "Europa", 0, Area.bbox(5.9, 47.3, 15.0, 55.1))
+        val td = PlaceParser.tiles(de)!!
+        assertTrue(td.size in 4..9)
+        assertTrue(td.all { it[2] - it[0] == 5.0 })
+    }
+
+    @Test
+    fun newKinds() {
+        assertEquals(PlaceKind.DOCTOR, PlaceParser.kindOf(mapOf("amenity" to "doctors", "healthcare" to "doctor")))
+        assertEquals(PlaceKind.DOCTOR, PlaceParser.kindOf(mapOf("healthcare" to "centre")))
+        assertEquals(PlaceKind.AED, PlaceParser.kindOf(mapOf("emergency" to "defibrillator")))
+        assertEquals(PlaceKind.RESCUE, PlaceParser.kindOf(mapOf("emergency" to "ambulance_station", "name" to "Rettungswache Laufen")))
+        assertEquals(PlaceKind.RESCUE, PlaceParser.kindOf(mapOf("amenity" to "police")))
+        assertEquals(PlaceKind.HOSPITAL, PlaceParser.kindOf(mapOf("healthcare" to "hospital")))
+        // Hydranten und Zahnärzte bleiben weg
+        assertEquals(null, PlaceParser.kindOf(mapOf("emergency" to "fire_hydrant")))
+        assertEquals(null, PlaceParser.kindOf(mapOf("amenity" to "dentist", "healthcare" to "dentist")))
+        val aed = PlaceParser.details(PlaceKind.AED, mapOf("emergency" to "defibrillator", "defibrillator:location" to "Eingang Gemeindehaus", "indoor" to "yes"))
+        assertTrue(aed.any { it.contains("Eingang Gemeindehaus") })
+        val q = PlaceParser.query(app.rucksack.maps.RegionDef("CHE", "CH", "Schweiz", "Europa", 0, Area.bbox(5.9, 45.8, 10.5, 47.8)))
+        assertTrue(q.contains("defibrillator") && q.contains("doctors") && q.contains("ambulance_station"))
+        // altes Speicherformat ohne Version
+        val old = PlaceParser.fromJson("""{"id":"CHE","name":"Schweiz","date":1,"places":[["h",47.5,7.5,"A",""]]}""")
+        assertEquals(1, old.format)
+        assertEquals(PlaceParser.FORMAT, PlaceParser.fromJson(PlaceParser.toJson(old.copy(format = PlaceParser.FORMAT))).format)
     }
 
     @Test

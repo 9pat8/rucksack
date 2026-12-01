@@ -19,6 +19,10 @@ data class Species(
     val dangerEn: String = "",
     /** Position in der Artenliste (für die Verbreitung) */
     val index: Int = -1,
+    /** Teile davon werden gegessen (Wikidata, geprüft gegen die Warnhinweise) – nicht: ungefährlich zu essen */
+    val edible: Boolean = false,
+    /** Essbare Produkte je Sprache, z.B. «de=Himbeere|en=raspberry» */
+    val foods: String = "",
 ) {
     /** Name in der gewählten Sprache, sonst der wissenschaftliche */
     val displayName: String
@@ -32,6 +36,18 @@ data class Species(
     val dangerText: String get() = tr(danger, dangerEn.ifBlank { danger })
 
     val edibleRisk: Boolean get() = group == "Pflanze" || group == "Pilz"
+
+    /** Tier (alles ausser Pflanzen und Pilzen) */
+    val isAnimal: Boolean get() = !edibleRisk
+
+    /** Was gegessen wird, in der gewählten Sprache (sonst englisch); leer wenn unbekannt */
+    val foodName: String
+        get() {
+            if (foods.isEmpty()) return ""
+            val map = foods.split('|').associate { it.substringBefore('=') to it.substringAfter('=') }
+            val name = map[app.rucksack.core.Lang.code] ?: map["en"] ?: ""
+            return if (name.equals(displayName, ignoreCase = true)) "" else name
+        }
 
     companion object {
         private val GROUP_EN = mapOf(
@@ -181,6 +197,8 @@ class SpeciesTable private constructor(
                     danger = c.getOrElse(5) { "" },
                     dangerEn = c.getOrElse(6) { "" },
                     index = list.size,
+                    edible = c.getOrElse(7) { "" } == "e",
+                    foods = c.getOrElse(8) { "" },
                 )
             }
             return list

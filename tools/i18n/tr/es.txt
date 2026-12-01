@@ -569,3 +569,23 @@
 568|picadura muy dolorosa, incluso muerta en la playa
 569|pelos urticantes muy dolorosos
 570|El manual de emergencia y los nombres de las especies solo existen en alemán e inglés, por eso aquí se muestran en inglés. Esta traducción se hizo con IA y puede contener errores.
+571|Base de ambulancias
+572|Comestibles
+573|Comestible significa: se comen partes de la especie, a menudo solo ciertas partes, maduras o cocinadas. Muchas especies comestibles tienen dobles venenosos. Nunca comas nada basándote solo en la app y haz revisar siempre las setas por un experto.
+574|Comestible: 
+575|Bomberos
+576|Hospitales, médicos, farmacias, droguerías, desfibriladores, ambulancias, bomberos y policía, refugios, búnkeres y puntos de encuentro de emergencia de OpenStreetMap. Pocos MB por país.
+577|En el interior
+578|Carga todos los países uno tras otro. Según el continente, tarda de media hora a varias horas y necesita wifi. Los continentes enteros suman muchísimos lugares, lo que puede hacer el mapa más lento.
+579|Ubicación: 
+580|Sin advertencia conocida. Aun así, no toques ni alimentes a los animales salvajes: incluso los pequeños pueden morder o transmitir enfermedades.
+581|Solo especies con una advertencia conocida. Una especie que falte aquí puede ser igualmente venenosa o peligrosa.
+582|Policía
+583|Actualiza para ver también médicos, desfibriladores, ambulancias, bomberos y policía.
+584|Ambulancia, bomberos, policía
+585|Animales
+586|Desfibrilador (DEA)
+587|Médico
+588|Inofensivas
+589|Venenosas
+590|hojas venenosas – come solo los tallos

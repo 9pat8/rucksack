@@ -569,3 +569,23 @@
 568|piqûre très douloureuse, même mort sur la plage
 569|poils urticants très douloureux
 570|Le manuel d'urgence et les noms des espèces n'existent qu'en allemand et en anglais ; ils sont donc affichés ici en anglais. Cette traduction a été réalisée avec l'IA et peut contenir des erreurs.
+571|Poste d’ambulances
+572|Comestibles
+573|Comestible signifie : des parties de l’espèce sont consommées – souvent seulement certaines parties, mûres ou cuites. Beaucoup d’espèces comestibles ont des sosies toxiques. Ne mange jamais rien sur la seule base de l’app et fais toujours contrôler les champignons par un expert.
+574|Comestible : 
+575|Caserne de pompiers
+576|Hôpitaux, médecins, pharmacies, drogueries, défibrillateurs, ambulances, pompiers et police, abris, bunkers et points de rencontre d’urgence d’OpenStreetMap. Quelques Mo par pays.
+577|À l’intérieur
+578|Charge tous les pays les uns après les autres. Selon le continent, cela prend d’une demi-heure à plusieurs heures et nécessite le Wi-Fi. Des continents entiers représentent énormément de lieux, ce qui peut ralentir la carte.
+579|Emplacement : 
+580|Aucun avertissement connu. Ne touche pas et ne nourris pas pour autant les animaux sauvages – même les petits animaux peuvent mordre ou transmettre des maladies.
+581|Uniquement les espèces avec un avertissement connu. Une espèce absente ici peut quand même être toxique ou dangereuse.
+582|Police
+583|Mets à jour pour voir aussi les médecins, les défibrillateurs, les ambulances, les pompiers et la police.
+584|Ambulances, pompiers, police
+585|Animaux
+586|Défibrillateur (DAE)
+587|Médecin
+588|Inoffensives
+589|Toxiques
+590|feuilles toxiques – ne manger que les tiges
