@@ -1,0 +1,306 @@
+{
+ "version": 0.6,
+ "generator": "test",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-01T13:25:17Z",
+  "timestamp_areas_base": "2026-12-01T11:15:42Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 49812477,
+   "lat": 46.3372115,
+   "lon": 8.976099,
+   "tags": {
+    "building": "bunker",
+    "bunker_type": "pillbox",
+    "military": "bunker",
+    "name": "Forte Mondascia 1 Piano"
+   }
+  },
+  {
+   "type": "node",
+   "id": 75757805,
+   "lat": 47.2409751,
+   "lon": 8.7262277,
+   "tags": {
+    "addr:city": "Stäfa",
+    "addr:housenumber": "4",
+    "addr:postcode": "8712",
+    "addr:street": "Grundstrasse",
+    "amenity": "pharmacy",
+    "brand": "Fortis",
+    "healthcare": "pharmacy",
+    "name": "Apotheke zum Rebstock",
+    "opening_hours": "Mo-Fr 08:00-12:30,13:30-18:30",
+    "website": "https://apothekezumrebstock.ch/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 84509384,
+   "lat": 47.3365141,
+   "lon": 8.5139824,
+   "tags": {
+    "abandoned": "yes",
+    "building": "bunker",
+    "military": "bunker",
+    "name": "A 4806"
+   }
+  },
+  {
+   "type": "node",
+   "id": 132405322,
+   "lat": 47.520987,
+   "lon": 8.540215,
+   "tags": {
+    "addr:city": "Bülach",
+    "addr:housenumber": "28",
+    "addr:postcode": "8180",
+    "addr:street": "Bahnhofstrasse",
+    "amenity": "pharmacy",
+    "branch": "Bülach Sonnenhof",
+    "brand": "Amavita",
+    "brand:wikidata": "Q93733901",
+    "brand:wikipedia": "de:Amavita",
+    "dispensing": "omitted",
+    "email": "ama325@amavita.ch",
+    "fax": "+41 58 878 14 69",
+    "healthcare": "pharmacy",
+    "level": "0",
+    "name": "Amavita",
+    "opening_hours": "Mo-Th 09:00-19:00; Fr 08:00-19:00; Sa 08:00-17:00",
+    "operator": "GaleniCare",
+    "phone": "+41 58 878 14 60",
+    "website": "https://www.amavita.ch/de/amavita-apotheke-sonnenhof"
+   }
+  },
+  {
+   "type": "node",
+   "id": 244444037,
+   "lat": 46.7879597,
+   "lon": 6.620956,
+   "tags": {
+    "amenity": "pharmacy",
+    "name": "SunStore",
+    "operator": "Sun Store SA"
+   }
+  },
+  {
+   "type": "node",
+   "id": 248973324,
+   "lat": 47.2014994,
+   "lon": 9.3398705,
+   "tags": {
+    "addr:city": "Wildhaus",
+    "addr:country": "CH",
+    "addr:housenumber": "93",
+    "addr:postcode": "9658",
+    "addr:street": "Hauptstrasse",
+    "contact:email": "info@drogerie-wildhaus.ch",
+    "contact:phone": "+41 71 999 17 17",
+    "healthcare": "pharmacy",
+    "name": "Drogerie Abderhalden",
+    "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:30; Sa 08:00-12:00,14:00-16:00; Th off",
+    "shop": "chemist",
+    "website": "https://www.drogerie-wildhaus.ch/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 269234982,
+   "lat": 47.3518178,
+   "lon": 8.7191571,
+   "tags": {
+    "check_date": "2026-01-28",
+    "level": "0",
+    "name": "Drogerie Pfleiderer",
+    "opening_hours": "Mo-Fr 08:00-12:30,13:30-18:30; Sa 08:00-17:00",
+    "phone": "+41 44 940 16 86",
+    "shop": "chemist",
+    "toilets:wheelchair": "no",
+    "website": "https://www.drogerie-pfleiderer.ch/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 278521483,
+   "lat": 47.1841584,
+   "lon": 8.9851623,
+   "tags": {
+    "building": "bunker",
+    "description": "Infanteriebunker Reckwies West",
+    "disused:bunker_type": "pillbox",
+    "disused:military": "bunker",
+    "historic": "yes",
+    "name": "Infanteriebunker Reckwies West",
+    "ref:AGFA": "A 6879"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3668461953,
+   "lat": 46.1831587,
+   "lon": 6.0993861,
+   "tags": {
+    "addr:city": "Onex",
+    "addr:housenumber": "126",
+    "addr:postcode": "1213",
+    "addr:street": "Route de Chancy",
+    "amenity": "hospital",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "healthcare:speciality": "dialysis;nephrology",
+    "name": "Centre d'hémodialyse d'Onex"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5948824485,
+   "lat": 46.9673469,
+   "lon": 7.4838017,
+   "tags": {
+    "amenity": "hospital",
+    "contact:city": "Bern 60",
+    "contact:housename": "Althaus",
+    "contact:housenumber": "111",
+    "contact:postcode": "3000",
+    "contact:street": "Bolligenstrasse",
+    "email": "nzkjp@upd.ch",
+    "healthcare": "hospital",
+    "healthcare:speciality": "child_psychiatry",
+    "name": "Notfallzentrum Kinder- Jugendpsychiatrie",
+    "opening_hours": "24/7",
+    "operator": "Universitäre Psychiatrische Dienste Bern (UPD) AG",
+    "phone": "+41 58 630 88 44",
+    "short_name": "NZKJP",
+    "website": "https://www.upd.ch/de/angebot/kinder-und-jugendpsychiatrie/notfallzentrum-nzkjp.php"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6385978425,
+   "lat": 47.2739593,
+   "lon": 8.6477949,
+   "tags": {
+    "building": "bunker",
+    "bunker_type": "bomb_shelter",
+    "location": "underground",
+    "military": "bunker",
+    "name": "ALST"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6643351141,
+   "lat": 47.2723554,
+   "lon": 8.6480143,
+   "tags": {
+    "building": "bunker",
+    "bunker_type": "bomb_shelter",
+    "location": "underground",
+    "military": "bunker",
+    "name": "San Hist"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7315912473,
+   "lat": 47.4785723,
+   "lon": 8.4512043,
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "ADUS Klinik",
+    "phone": "+41 44 854 64 90",
+    "website": "https://www.adus-klinik.ch/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7393521612,
+   "lat": 47.2528429,
+   "lon": 7.5570477,
+   "tags": {
+    "emergency": "disaster_help_point",
+    "fixme": "add operator",
+    "name": "Gemeindehaus Balm bei Günsberg"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8941370316,
+   "lat": 47.4992559,
+   "lon": 7.9338912,
+   "tags": {
+    "activation": "power_outage;electricity;phone_breakdown",
+    "addr:city": "Wegenstetten",
+    "addr:housenumber": "9",
+    "addr:postcode": "4317",
+    "addr:street": "Schulgasse",
+    "amenity": "townhall",
+    "check_date": "2023-03-09",
+    "emergency": "disaster_help_point",
+    "name": "Wegenstetten Gemeindehaus",
+    "operator": "Gemeinde",
+    "source": "notfalltreffpunkt.ch",
+    "temporary": "yes",
+    "website": "https://www.notfalltreffpunkt.ch/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8989661449,
+   "lat": 46.3352721,
+   "lon": 9.120134,
+   "tags": {
+    "activation": "power_outage;electricity;phone_breakdown",
+    "check_date": "2023-03-26",
+    "emergency": "disaster_help_point",
+    "information": "sign",
+    "name": "ex casa comunale Cauco, Archivio Regionale Calanca",
+    "operator": "Gemeinde",
+    "source": "notfalltreffpunkt.ch",
+    "temporary": "yes",
+    "tourism": "information",
+    "website": "https://www.notfalltreffpunkt.ch/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 22918627,
+   "center": {
+    "lat": 47.2159329,
+    "lon": 7.793667
+   },
+   "tags": {
+    "addr:housenumber": "67",
+    "addr:postcode": "4900",
+    "addr:street": "St. Urbanstrasse",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "intensive",
+    "name": "SRO Spital Oberaargau Langenthal",
+    "opening_hours": "24/7",
+    "operator": "SRO AG, Langenthal",
+    "phone": "+41 62 916 3131",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.sro.ch/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1,
+   "lat": 47.0,
+   "lon": 8.0,
+   "tags": {
+    "amenity": "bench"
+   }
+  }
+ ]
+}

@@ -1,0 +1,571 @@
+0| (observations since 2000, GBIF)
+1| (part {0}/{1})
+2| ({0} countries)
+3| and {0} more
+4| of 
+5| · 
+6| · Emergency handbook
+7| · approx. {0}
+8| · part {0} of {1}
+9| · {0} downloading
+10| … and {0} more.
+11|%d h %d min left
+12|(server is searching, may take 1–3 minutes)
+13|< 1 min left
+14|A selection of the most important articles. Small, if little storage is free.
+15|AI answers can be wrong. For health and safety, always check the sources.
+16|AI assistant
+17|AI model: {0}
+18|AI models
+19|About
+20|Add
+21|Add content
+22|Add maps
+23|Agree and continue
+24|All
+25|All articles in full, but without images.
+26|All countries, major cities and main roads. A good base so the map shows something everywhere.
+27|Appearance
+28|Applies to the whole app, including articles and the emergency handbook.
+29|Area too large for the phone's memory – please choose smaller countries
+30|Articles in simple English: easy to read and much smaller.
+31|Ask me something
+32|Ask the AI about it
+33|Automatic
+34|Back
+35|Basics
+36|Books
+37|Browse all
+38|Built in: {0} short guides for the outdoors and emergencies
+39|C
+40|Cancel
+41|Catalog not reachable. Are you online?
+42|Check
+43|Checking download …
+44|Checking file … (a few minutes for large files)
+45|Checking previous download … {0} %
+46|Checksum mismatch (piece {0})
+47|Choose a model
+48|Choose country
+49|Clear
+50|Close
+51|Collapse
+52|Collection of medical handbooks for self-help.
+53|Common medicines: what for, how to take them, side effects (UK National Health Service).
+54|Complete with images
+55|Connecting …
+56|Connection closed early
+57|Content of the reference works – mostly CC BY-SA
+58|Continent
+59|Country
+60|Country borders – public domain
+61|Courses and learning material on many topics.
+62|Current map view
+63|Currently not found in the catalog.
+64|Custom area
+65|Dark
+66|Dark articles
+67|Data: OpenStreetMap
+68|Delete
+69|Delete map?
+70|Delete model?
+71|Delete recognition model
+72|Delete recognition model?
+73|Delete?
+74|Detail level
+75|Dictionary
+76|Dictionary with meanings, grammar and translations.
+77|Diseases, injuries, medicines and anatomy from Wikipedia.
+78|Diseases, injuries, medicines and anatomy from the English Wikipedia.
+79|Distribution
+80|Distribution data
+81|Distribution on the map
+82|Distribution: 
+83|Disused or abandoned
+84|Done
+85|Download
+86|Download (approx. {0})
+87|Download ({0})
+88|Download Wikipedia
+89|Download Wikipedia or other reference works.
+90|Download a language model that runs directly on your phone.
+91|Download again
+92|Download anyway?
+93|Download area
+94|Download failed ({0}). Are you online? Try again later.
+95|Download incomplete
+96|Download maps
+97|Download the world map and the countries you need.
+98|Download the world overview and the countries you need. After that the map works without internet.
+99|Download?
+100|Downloading
+101|Downloading …
+102|Emergency & self-sufficiency
+103|Emergency handbook
+104|Emergency places
+105|English
+106|Error ({0})
+107|Error while loading: {0}
+108|Error: connection lost
+109|Error: not enough storage
+110|Error: {0}
+111|Everything
+112|Everything stays on your device: questions to the AI, photos, location and searches are not sent anywhere. The app never contacts anyone. Internet is only needed for downloads you start yourself.
+113|Exactly the area currently visible on the map (roughly {0}).
+114|File cannot be opened: {0}
+115|File could not be renamed
+116|File not available (HTTP {0})
+117|Finding the fastest servers …
+118|Finding water, treating it and making it drinkable.
+119|Finding your location …
+120|First download a reference work, for example Wikipedia. The short version (introductions only) is the smallest and fully sufficient for the AI.
+121|For example: “How do I make water safe to drink?”, “What helps with a bee sting?” or “Explain how a solar cell works.”
+122|Free on the phone
+123|Free textbooks, from mathematics to cooking.
+124|Freely available recipes.
+125|From gallery
+126|From the official Kiwix catalog. Everything is free.
+127|Full-text search: “{0}”
+128|GBIF.org, observations since 2000 – CC BY / CC0 of the respective datasets
+129|Get
+130|Get new edition ({0})
+131|Health & first aid
+132|Historic site
+133|Home canning, step by step (US Department of Agriculture).
+134|Hospitals, pharmacies, drugstores, shelters, bunkers and emergency meeting points from OpenStreetMap. A few MB per country.
+135|How it works: the image model BioCLIP 2 (Imageomics Institute, MIT license) compares the photo with about 90,000 species from around the world (iNaturalist); common species and species from the photo's country are preferred. It is often right, but it does not replace identification by an expert.
+136|Huge
+137|I first look for matching articles in your offline library and cite them as sources.
+138|I have read this notice and agree.
+139|Identification failed: {0}
+140|Identify nature
+141|Identify plants, fungi and animals by photo – about 90,000 species worldwide, offline.
+142|Identifying the species …
+143|Identifying …
+144|If this happens with many pages, the file may be damaged. You can check it under “Library”.
+145|Image recognition could not be loaded.
+146|Image recognition: send photos to the AI ({0})
+147|Image recognition: {0}
+148|Keep screen on
+149|Knots for rope, tent, boat and climbing.
+150|Knowledge, maps, nature guide and AI – on your phone, without internet.
+151|Language
+152|Language models on the phone – MIT
+153|Language models – Apache-2.0 or Gemma license
+154|Large
+155|Learning
+156|Library
+157|Life after a disaster: shelter, hygiene, supplies.
+158|Light
+159|Likely
+160|Load a whole continent
+161|Load emergency places
+162|Load emergency places …
+163|Load for my maps ({0})
+164|Load more ({0} of {1})
+165|Loading image recognition …
+166|Loading {0}
+167|Loading {0} …
+168|Loads all countries one after another. Depending on the continent this takes half an hour to several hours and needs Wi-Fi. Europe: about 300,000 places.
+169|Location cannot be shown.
+170|Location is off
+171|Looking at the photo …
+172|Main page
+173|Manage maps
+174|Map
+175|Map data © OpenStreetMap contributors – ODbL
+176|Map data © OpenStreetMap contributors, prepared by Protomaps. Sizes are estimates; the exact size is known once the download has started. Borders: Natural Earth.
+177|Map downloads
+178|Map source not reachable
+179|Maps
+180|Maybe there is no animal, plant or fungus in the photo, it is blurry, or the species is not in the list. Try a closer, sharper photo.
+181|Medical handbooks of the US military, including care under difficult conditions.
+182|Models
+183|More
+184|More in the library
+185|More models
+186|More results
+187|Mostly military, often not publicly accessible
+188|Move the map so that its centre is inside a country.
+189|My location
+190|Nature
+191|Never eat anything or use it as a remedy just because the app recognised it. Photos do not show every feature, and many edible species have poisonous look-alikes. Always have mushrooms checked by a mushroom expert.
+192|New
+193|No Wi-Fi address found. Are you connected to Wi-Fi or is the hotspot on?
+194|No article found in your library.
+195|No camera app found
+196|No clear result
+197|No connection to the download servers
+198|No download server reachable
+199|No emergency department
+200|No emergency places loaded yet. Load them for the countries you need – after that they work offline.
+201|No internet
+202|No location yet. GPS works best outdoors – it does not need internet.
+203|No offline maps yet
+204|No public access
+205|No records in the distribution data.
+206|No results
+207|Normal
+208|Not enough storage: needs {0} MB
+209|Not found
+210|Note: private shelters are not publicly listed. Your municipality knows which shelter is assigned to you.
+211|Nothing found.
+212|Nothing here yet
+213|Notice and consent
+214|Notice and liability
+215|Off-grid power and energy: solar, biogas, cookstoves.
+216|Offline maps
+217|On the phone
+218|On the phone ({0})
+219|Only {0} free on the phone, the file needs {1}. Try anyway?
+220|Only {0} free, the model needs {1}. Try anyway?
+221|Only {0} free, the recognition model needs {1}. Try anyway?
+222|Open
+223|Open in a browser:
+224|Open settings
+225|Opening hours: 
+226|Operator: 
+227|Other country
+228|Other devices on the same Wi-Fi or hotspot can open the library in a browser.
+229|Overview
+230|Page not found
+231|Pause
+232|Paused
+233|Paused – open the app to continue
+234|Phone 
+235|Photo
+236|Photo will be sent
+237|Photograph and identify plants, fungi and animals – without internet.
+238|Places
+239|Plants, fungi and animals of a country, most common first – with poisonous and dangerous species, distribution on the map, articles and AI.
+240|Preparing maps …
+241|Preparing {0} …
+242|Preparing …
+243|Privacy
+244|Question about the photo (optional)
+245|Quite sure
+246|Random article
+247|Read
+248|Read in the library
+249|Read more
+250|Reading and sharing ZIM files – GPL-3.0
+251|Reading the question …
+252|Ready: {0}
+253|Recognises about 90,000 plants, fungi, birds, insects and other animals from around the world. Recognition runs entirely on the phone. A recognition model is downloaded once ({0}).
+254|Recommended
+255|Recorded in {0} countries
+256|Recorded in {0} countries – 
+257|Remove
+258|Repair & cooking
+259|Repair guides with pictures for phones, devices, cars and household.
+260|Results
+261|Resume
+262|Retry
+263|Retrying shortly …
+264|Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.
+265|Scroll down
+266|Search
+267|Search (e.g. Wikipedia, medicine, cooking)
+268|Search country
+269|Search in {0}
+270|Search species
+271|Search: “{0}”
+272|Searching the offline library …
+273|See models
+274|Select all in {0}
+275|Select none
+276|Send
+277|Server did not return the requested part (HTTP {0}, {1})
+278|Server does not support partial downloads
+279|Set up
+280|Set up AI assistant
+281|Set up species recognition
+282|Settings
+283|Settings, language, notice and liability
+284|Share over Wi-Fi
+285|Short version (introductions only)
+286|Show Wikipedia and other books dark as well when the dark theme is on.
+287|Small
+288|Sources
+289|Sources and licenses
+290|Species distribution
+291|Species from {0} are preferred (photo location or your location).
+292|Species in {0}
+293|Species in {0} according to distribution data (observations since 2000, GBIF), most common first: 
+294|Species list and names
+295|Species recognition
+296|Species recognition (BioCLIP 2)
+297|Species recognition is not installed
+298|Species recognition ready: photograph and identify plants, fungi and animals.
+299|Species recognition will only work again after you download the model again.
+300|Species recognition – MIT
+301|Species recognition: 
+302|Species recognition: no clear result
+303|Species with observations since 2000 (data: GBIF.org), only species known to the recognition. A species may occur even if it is missing here.
+304|Start
+305|Stop
+306|Stopped.
+307|Storage
+308|Storing, preserving and preparing food.
+309|System
+310|Take photo
+311|Tell me about {0} ({1}): how do I recognise it, where does it occur, and is it dangerous or poisonous?
+312|Text size
+313|Textbooks
+314|The AI could not process the question (error {0}).
+315|The Wikipedia feature could not be started.
+316|The Wikipedia server could not start.
+317|The app does not replace medical advice, first-aid training or an expert identification of plants and mushrooms. Never eat anything based on the app alone. In an emergency, call 112 if you can.
+318|The app never contacts anyone and sends no data. Everything runs on your device; the internet is only used for downloads you start yourself.
+319|The downloaded file is damaged or incomplete. Please download it again.
+320|The file is damaged. Please delete it and download it again.
+321|The free travel guide for countries and cities worldwide.
+322|The introduction of every article of the English Wikipedia. Ideal as a source for the AI.
+323|The introduction of every article. Ideal as a source for the AI.
+324|The language model runs directly on your phone. Your questions never leave the device. Your phone has about {0} GB of memory.
+325|The map is still loading …
+326|The model could not be loaded. Maybe there is not enough free memory – try a smaller model.
+327|The models come from Hugging Face (Apache 2.0 license). Small models make more mistakes – with Wikipedia as a source the answers become much more reliable.
+328|The photo cannot be read
+329|The photo could not be opened.
+330|The question is too long for the model.
+331|Theme
+332|Then {0} more
+333|There is probably not enough free storage on the phone ({0}).
+334|This book is not (or no longer) on the phone.
+335|This page does not exist in “{0}”.
+336|Tip: download everything over Wi-Fi while you have internet. After that the app works completely offline.
+337|Tip: your phone can also run {0}. It gives clearly better answers.
+338|Tips for good results
+339|To chat
+340|To map
+341|Travel & language
+342|Travel guides
+343|Try a different or shorter word.
+344|Try again
+345|Try another source
+346|Turn on location in the phone settings. GPS also works without internet. The app does not send your location anywhere.
+347|Unsure – compare the suggestions
+348|Update
+349|Very large
+350|Very many places loaded ({0}). The map may become slower.
+351|Waiting
+352|Waiting for Wi-Fi
+353|Waiting for internet
+354|Waiting for internet …
+355|Waiting …
+356|Warning: 
+357|What can be seen in this photo?
+358|What lives here?
+359|What lives where?
+360|What species is this? How do I recognise it, and what can it be confused with?
+361|Where does it occur?
+362|While the app is open, the screen stays on – handy when following instructions. Uses more battery.
+363|Wikipedia as source
+364|Wikipedia as source (download first)
+365|With emergency department
+366|Without Wikipedia the AI answers from memory only, and small models are often wrong. With the short Wikipedia edition the answers become much more reliable.
+367|Without images
+368|Without permission the app cannot show your location.
+369|World map
+370|World overview map
+371|Writing …
+372|Yes
+373|Yes, start
+374|You are not on Wi-Fi. The download is {0} and may use up your mobile data. Start anyway?
+375|You are not on Wi-Fi. The download is {0}. Start anyway?
+376|You are not on Wi-Fi. The maps may use up your mobile data.
+377|You can delete content in each section (Library, Map, Nature, AI).
+378|You use the app and follow its information on your own responsibility and at your own risk. To the extent permitted by law, no liability is accepted for any damage resulting from its use.
+379|Your library
+380|Your phone has about {0} GB of memory. This model needs {1} GB – it may crash or be very slow. Download anyway?
+381|Your question …
+382|about {0} results
+383|approx. {0}
+384|approx. {0} · free: {1}
+385|full-text search
+386|installed: {0}
+387|no full-text search
+388|not enough storage ({0} needed, {1} free)
+389|queued
+390|short version
+391|together approx. {0}
+392|usable by the AI
+393|without images
+394|{0} ({1}) will be deleted from the phone.
+395|{0} articles
+396|{0} book(s): 
+397|{0} countries waiting
+398|{0} free of {1}
+399|{0} map(s) downloading
+400|{0} map(s): 
+401|{0} min left
+402|{0} model(s) downloaded.
+403|{0} of {1}
+404|{0} places · as of 
+405|{0} selected · {1}
+406|{0} species · most common first
+407|{0} · needs {1} GB of memory
+408|{0}: preparing …
+409|{0}{1}: {2} of {3}
+410|© OpenStreetMap contributors, via the Overpass API – ODbL
+411|“Automatic” follows the phone's language.
+412|• Fill the frame with the organism and keep it sharp – the square area in the centre is analysed.\n• Plants: flower or leaves up close. Mushrooms: from the side, with stem and underside of the cap.\n• If unsure, take several photos from different angles.
+413|⚠ Image recognition is often wrong, especially with plants and fungi. Never eat wild plants, mushrooms or berries based on this answer.
+414|⚠ Warning
+415|✓ Active
+416|✓ Already on the phone
+417|✓ File is OK
+418|✓ Image recognition installed
+419|✓ Installed
+420|✓ On the phone
+421|AI
+422|Africa
+423|All roads and paths, important buildings and places
+424|Also every building and all shops, restaurants etc.
+425|Amphibian
+426|Antarctica
+427|Arachnid
+428|Arachnids
+429|Asia
+430|Bird
+431|Birds
+432|Bunker
+433|By Google, built for phones. Clearly the best answers of this selection, about as fast as Qwen 2B.
+434|Dangerous
+435|Detailed
+436|Drugstore
+437|Emergency meeting point
+438|Europe
+439|Fish
+440|For phones with little memory. Better with Wikipedia as a source.
+441|Fungi
+442|Fungus
+443|Home
+444|Hospital
+445|Insect
+446|Insects
+447|Mammal
+448|Mammals
+449|Marine animal
+450|Maximum
+451|Mollusc
+452|North America
+453|Ocean islands
+454|Oceania
+455|Other
+456|Pharmacy
+457|Places, main and minor roads, lakes and forests
+458|Plant
+459|Plants
+460|Reptile
+461|Reptiles & amphibians
+462|Shelter
+463|South America
+464|The smartest of this selection. Only for powerful phones, answers more slowly.
+465|Very small and fast. For simple questions, especially with Wikipedia as a source.
+466|berries poisonous
+467|berries poisonous when raw
+468|can be dangerous
+469|can be dangerous – keep your distance
+470|can transmit Chagas disease
+471|can transmit Crimean-Congo fever
+472|can transmit Lyme disease
+473|can transmit Lyme disease and other diseases
+474|can transmit Lyme disease and tick-borne encephalitis
+475|can transmit dengue and other diseases
+476|can transmit dengue, yellow fever and Zika
+477|can transmit diseases
+478|can transmit diseases and cause a meat allergy
+479|can transmit malaria
+480|can transmit rabies
+481|can transmit sleeping sickness
+482|caterpillar – painful stinging hairs
+483|caterpillar – stinging hairs with dangerous venom (bleeding)
+484|caterpillar – very painful stinging hairs
+485|caustic sap – dangerous for the eyes
+486|coral snake – life-threatening bite
+487|dangerous
+488|dangerous bite
+489|dangerous bite – may damage tissue
+490|dangerous kicks – keep your distance
+491|dangerous sting
+492|dangerous sting (Irukandji)
+493|dangerous stinging hairs
+494|dangerous stings
+495|dangerous – keep your distance
+496|dangerous – may attack people
+497|dangerous, also in rivers
+498|dangerously venomous – do not touch
+499|deadly poisonous
+500|deadly poisonous (kidney damage, often only days later)
+501|deadly poisonous (mistaken for wild garlic)
+502|deadly poisonous to eat
+503|deadly poisonous – avoid touching
+504|deadly poisonous – mistaken for edible bulbs
+505|extremely painful stinging hairs
+506|extremely poisonous
+507|highly poisonous
+508|highly poisonous (mistaken for great yellow gentian)
+509|highly poisonous (mistaken for wild garlic)
+510|highly poisonous (seeds)
+511|highly poisonous skin – do not touch
+512|highly poisonous – do not touch, never eat
+513|highly poisonous – sap burns skin and eyes, fruit poisonous
+514|life-threatening bite
+515|life-threatening sting
+516|life-threateningly venomous bite
+517|life-threateningly venomous spines
+518|life-threateningly venomous – do not touch
+519|males have a venomous spur
+520|nut shell strongly irritates the skin (raw)
+521|painful bite
+522|painful sting
+523|painful stings, risk of allergy
+524|poisonous
+525|poisonous (except the red flesh)
+526|poisonous (except the ripe fruit)
+527|poisonous (mistaken for elderberry)
+528|poisonous (mistaken for wild garlic)
+529|poisonous berries
+530|poisonous berries and leaves
+531|poisonous fruit
+532|poisonous sap
+533|poisonous sap, exploding fruit
+534|poisonous skin secretion
+535|poisonous skin secretion – dangerous for pets
+536|poisonous skin secretion – wash hands after touching
+537|poisonous skin – do not touch
+538|poisonous to eat
+539|poisonous when raw
+540|poisonous – do not touch
+541|poisonous – kidney damage
+542|poisonous – sap strongly irritates mouth and throat
+543|pollen causes strong allergies
+544|rattlesnake – dangerous bite
+545|rattlesnake – life-threatening bite
+546|rattlesnake – venomous bite
+547|sap causes severe skin burns in sunlight
+548|sap causes skin burns in sunlight
+549|sea krait – highly venomous
+550|sea snake – life-threatening bite
+551|seeds deadly poisonous
+552|seeds poisonous
+553|severe skin rash on contact
+554|spitting cobra – spits venom into the eyes
+555|spitting cobra – spits venom into the eyes, dangerous bite
+556|stinging hairs severely irritate skin, eyes and airways
+557|venomous bite
+558|venomous bite (black widow)
+559|venomous bite – may damage tissue
+560|venomous snake
+561|venomous snake – dangerous bite
+562|venomous snake – life-threatening bite
+563|venomous snake – life-threatening bite, often at night
+564|venomous snake – venomous bite
+565|venomous spines
+566|very dangerous – keep a large distance
+567|very dangerous – stay away from the water's edge
+568|very painful sting, even when dead on the beach
+569|very painful stinging hairs
+570|The emergency handbook and the species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.

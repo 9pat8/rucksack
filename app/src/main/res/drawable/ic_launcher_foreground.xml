@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einfacher Rucksack auf grünem Grund -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Tragegriff -->
+    <path android:strokeColor="#FFF6F3EC" android:strokeWidth="4" android:fillColor="#00000000"
+        android:pathData="M45,38 C45,30 63,30 63,38" />
+    <!-- Körper -->
+    <path android:fillColor="#FFF6F3EC"
+        android:pathData="M38,40 L70,40 Q76,40 76,46 L76,74 Q76,80 70,80 L38,80 Q32,80 32,74 L32,46 Q32,40 38,40 Z" />
+    <!-- Klappe -->
+    <path android:fillColor="#FFE0A458"
+        android:pathData="M34,46 Q34,42 38,42 L70,42 Q74,42 74,46 L74,56 Q54,62 34,56 Z" />
+    <!-- Tasche -->
+    <path android:fillColor="#FF2F5D50"
+        android:pathData="M44,64 L64,64 Q66,64 66,66 L66,74 Q66,76 64,76 L44,76 Q42,76 42,74 L42,66 Q42,64 44,64 Z" />
+</vector>

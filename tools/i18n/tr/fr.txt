@@ -1,0 +1,571 @@
+0| (observations depuis 2000, GBIF)
+1| (partie {0}/{1})
+2| ({0} pays)
+3| et {0} autres
+4| sur
+5| ·
+6| · Manuel d’urgence
+7| · env. {0}
+8| · partie {0} sur {1}
+9| · {0} en téléchargement
+10| … et {0} autres.
+11|%d h %d min restantes
+12|(le serveur cherche, cela peut prendre 1 à 3 minutes)
+13|< 1 min restante
+14|Une sélection des articles les plus importants. Petite, si peu d’espace est libre.
+15|Les réponses de l’IA peuvent être fausses. Pour la santé et la sécurité, vérifie toujours les sources.
+16|Assistant IA
+17|Modèle d’IA : {0}
+18|Modèles d’IA
+19|À propos
+20|Ajouter
+21|Ajouter du contenu
+22|Ajouter des cartes
+23|Accepter et continuer
+24|Tout
+25|Tous les articles en entier, mais sans images.
+26|Tous les pays, les grandes villes et les routes principales. Une bonne base pour que la carte affiche quelque chose partout.
+27|Apparence
+28|S’applique à toute l’app, y compris aux articles et au manuel d’urgence.
+29|Zone trop grande pour la mémoire du téléphone – choisis des pays plus petits
+30|Articles en anglais simple : faciles à lire et beaucoup plus petits.
+31|Pose-moi une question
+32|Demander à l’IA
+33|Automatique
+34|Retour
+35|Bases
+36|Livres
+37|Tout parcourir
+38|Intégré : {0} guides courts pour la nature et les urgences
+39|C
+40|Annuler
+41|Catalogue inaccessible. Es-tu en ligne ?
+42|Vérifier
+43|Vérification du téléchargement …
+44|Vérification du fichier … (quelques minutes pour les gros fichiers)
+45|Vérification du téléchargement précédent … {0} %
+46|Somme de contrôle incorrecte (morceau {0})
+47|Choisis un modèle
+48|Choisir un pays
+49|Effacer
+50|Fermer
+51|Replier
+52|Collection de manuels médicaux pour se soigner soi-même.
+53|Médicaments courants : à quoi ils servent, comment les prendre, effets secondaires (service de santé britannique).
+54|Complet avec images
+55|Connexion …
+56|Connexion fermée trop tôt
+57|Contenu des ouvrages de référence – le plus souvent CC BY-SA
+58|Continent
+59|Pays
+60|Frontières des pays – domaine public
+61|Cours et supports d’apprentissage sur de nombreux sujets.
+62|Vue actuelle de la carte
+63|Introuvable dans le catalogue pour le moment.
+64|Zone personnalisée
+65|Sombre
+66|Articles sombres
+67|Données : OpenStreetMap
+68|Supprimer
+69|Supprimer la carte ?
+70|Supprimer le modèle ?
+71|Supprimer le modèle de reconnaissance
+72|Supprimer le modèle de reconnaissance ?
+73|Supprimer ?
+74|Niveau de détail
+75|Dictionnaire
+76|Dictionnaire avec définitions, grammaire et traductions.
+77|Maladies, blessures, médicaments et anatomie tirés de Wikipédia.
+78|Maladies, blessures, médicaments et anatomie tirés de la Wikipédia en anglais.
+79|Répartition
+80|Données de répartition
+81|Répartition sur la carte
+82|Répartition :
+83|Désaffecté ou abandonné
+84|Terminé
+85|Télécharger
+86|Télécharger (env. {0})
+87|Télécharger ({0})
+88|Télécharger Wikipédia
+89|Télécharge Wikipédia ou d’autres ouvrages de référence.
+90|Télécharge un modèle de langage qui fonctionne directement sur ton téléphone.
+91|Télécharger à nouveau
+92|Télécharger quand même ?
+93|Télécharger la zone
+94|Échec du téléchargement ({0}). Es-tu en ligne ? Réessaie plus tard.
+95|Téléchargement incomplet
+96|Télécharger des cartes
+97|Télécharge la carte du monde et les pays dont tu as besoin.
+98|Télécharge la carte d’ensemble du monde et les pays dont tu as besoin. Ensuite, la carte fonctionne sans internet.
+99|Télécharger ?
+100|Téléchargement
+101|Téléchargement …
+102|Urgence et autonomie
+103|Manuel d’urgence
+104|Lieux d’urgence
+105|English
+106|Erreur ({0})
+107|Erreur au chargement : {0}
+108|Erreur : connexion perdue
+109|Erreur : espace insuffisant
+110|Erreur : {0}
+111|Tout
+112|Tout reste sur ton appareil : les questions à l’IA, les photos, la position et les recherches ne sont envoyées nulle part. L’app ne contacte jamais personne. Internet ne sert qu’aux téléchargements que tu lances toi-même.
+113|Exactement la zone visible sur la carte (environ {0}).
+114|Impossible d’ouvrir le fichier : {0}
+115|Impossible de renommer le fichier
+116|Fichier non disponible (HTTP {0})
+117|Recherche des serveurs les plus rapides …
+118|Trouver de l’eau, la traiter et la rendre potable.
+119|Recherche de ta position …
+120|Télécharge d’abord un ouvrage de référence, par exemple Wikipédia. La version courte (introductions seulement) est la plus petite et suffit largement pour l’IA.
+121|Par exemple : « Comment rendre l’eau potable ? », « Que faire contre une piqûre d’abeille ? » ou « Explique comment fonctionne une cellule solaire. »
+122|Libre sur le téléphone
+123|Manuels libres, des mathématiques à la cuisine.
+124|Recettes de cuisine libres.
+125|Depuis la galerie
+126|Depuis le catalogue officiel de Kiwix. Tout est gratuit.
+127|Recherche plein texte : « {0} »
+128|GBIF.org, observations depuis 2000 – CC BY / CC0 selon les jeux de données
+129|Obtenir
+130|Charger la nouvelle édition ({0})
+131|Santé et premiers secours
+132|Site historique
+133|Conserves maison, étape par étape (ministère de l’Agriculture des États-Unis).
+134|Hôpitaux, pharmacies, drogueries, abris, bunkers et points de rencontre d’urgence d’OpenStreetMap. Quelques Mo par pays.
+135|Comment ça marche : le modèle d’image BioCLIP 2 (Imageomics Institute, licence MIT) compare la photo à environ 90 000 espèces du monde entier (iNaturalist) ; les espèces courantes et celles du pays de la photo sont privilégiées. Il a souvent raison, mais ne remplace pas une identification par un expert.
+136|Énorme
+137|Je cherche d’abord des articles adaptés dans ta bibliothèque hors ligne et je les cite comme sources.
+138|J’ai lu cet avertissement et je l’accepte.
+139|Échec de l’identification : {0}
+140|Identifier la nature
+141|Identifier plantes, champignons et animaux par photo – environ 90 000 espèces dans le monde, hors ligne.
+142|Identification de l’espèce …
+143|Identification …
+144|Si cela arrive sur beaucoup de pages, le fichier est peut-être endommagé. Tu peux le vérifier dans « Bibliothèque ».
+145|Impossible de charger la reconnaissance d’images.
+146|Reconnaissance d’images : envoyer des photos à l’IA ({0})
+147|Reconnaissance d’images : {0}
+148|Garder l’écran allumé
+149|Nœuds pour la corde, la tente, le bateau et l’escalade.
+150|Savoir, cartes, guide nature et IA – sur ton téléphone, sans internet.
+151|Langue
+152|Modèles de langage sur le téléphone – MIT
+153|Modèles de langage – Apache-2.0 ou licence Gemma
+154|Grand
+155|Apprendre
+156|Bibliothèque
+157|La vie après une catastrophe : abri, hygiène, approvisionnement.
+158|Clair
+159|Probable
+160|Charger un continent entier
+161|Charger les lieux d’urgence
+162|Charger les lieux d’urgence …
+163|Charger pour mes cartes ({0})
+164|Charger plus ({0} sur {1})
+165|Chargement de la reconnaissance d’images …
+166|Chargement de {0}
+167|Chargement de {0} …
+168|Charge tous les pays l’un après l’autre. Selon le continent, cela prend d’une demi-heure à plusieurs heures et nécessite le Wi-Fi. Europe : environ 300 000 lieux.
+169|Impossible d’afficher la position.
+170|La localisation est désactivée
+171|Analyse de la photo …
+172|Page d’accueil
+173|Gérer les cartes
+174|Carte
+175|Données cartographiques © contributeurs d’OpenStreetMap – ODbL
+176|Données cartographiques © contributeurs d’OpenStreetMap, préparées par Protomaps. Les tailles sont des estimations ; la taille exacte est connue au début du téléchargement. Frontières : Natural Earth.
+177|Téléchargements de cartes
+178|Source de la carte inaccessible
+179|Cartes
+180|Il n’y a peut-être ni animal, ni plante, ni champignon sur la photo, elle est floue, ou l’espèce n’est pas dans la liste. Essaie une photo plus proche et plus nette.
+181|Manuels médicaux de l’armée américaine, notamment pour les soins dans des conditions difficiles.
+182|Modèles
+183|Plus
+184|Plus dans la bibliothèque
+185|Plus de modèles
+186|Plus de résultats
+187|Le plus souvent militaire, souvent pas accessible au public
+188|Déplace la carte pour que son centre soit dans un pays.
+189|Ma position
+190|Nature
+191|Ne mange jamais rien et ne l’utilise jamais comme remède simplement parce que l’app l’a reconnu. Les photos ne montrent pas tous les caractères, et beaucoup d’espèces comestibles ont des sosies toxiques. Fais toujours contrôler les champignons par un expert.
+192|Nouveau
+193|Aucune adresse Wi-Fi trouvée. Es-tu connecté à un Wi-Fi ou le point d’accès est-il activé ?
+194|Aucun article trouvé dans ta bibliothèque.
+195|Aucune app d’appareil photo trouvée
+196|Pas de résultat clair
+197|Pas de connexion aux serveurs de téléchargement
+198|Aucun serveur de téléchargement accessible
+199|Sans service des urgences
+200|Aucun lieu d’urgence chargé pour l’instant. Charge-les pour les pays dont tu as besoin – ensuite ils fonctionnent hors ligne.
+201|Pas d’internet
+202|Pas encore de position. Le GPS fonctionne mieux en extérieur – il n’a pas besoin d’internet.
+203|Pas encore de cartes hors ligne
+204|Pas d’accès public
+205|Aucune donnée de répartition.
+206|Aucun résultat
+207|Normal
+208|Espace insuffisant : {0} Mo nécessaires
+209|Introuvable
+210|Remarque : les abris privés ne figurent pas dans des listes publiques. Ta commune sait quel abri t’est attribué.
+211|Rien trouvé.
+212|Rien pour l’instant
+213|Avertissement et consentement
+214|Avertissement et responsabilité
+215|Électricité et énergie hors réseau : solaire, biogaz, cuiseurs.
+216|Cartes hors ligne
+217|Sur le téléphone
+218|Sur le téléphone ({0})
+219|Seulement {0} libres sur le téléphone, le fichier nécessite {1}. Essayer quand même ?
+220|Seulement {0} libres, le modèle nécessite {1}. Essayer quand même ?
+221|Seulement {0} libres, le modèle de reconnaissance nécessite {1}. Essayer quand même ?
+222|Ouvrir
+223|Ouvrir dans un navigateur :
+224|Ouvrir les réglages
+225|Horaires :
+226|Exploitant :
+227|Autre pays
+228|Les autres appareils sur le même Wi-Fi ou point d’accès peuvent ouvrir la bibliothèque dans un navigateur.
+229|Vue d’ensemble
+230|Page introuvable
+231|Pause
+232|En pause
+233|En pause – ouvre l’app pour continuer
+234|Tél.
+235|Photo
+236|La photo sera envoyée
+237|Photographier et identifier plantes, champignons et animaux – sans internet.
+238|Lieux
+239|Plantes, champignons et animaux d’un pays, les plus courants d’abord – avec les espèces toxiques et dangereuses, la répartition sur la carte, des articles et l’IA.
+240|Préparation des cartes …
+241|Préparation de {0} …
+242|Préparation …
+243|Confidentialité
+244|Question sur la photo (facultatif)
+245|Assez sûr
+246|Article au hasard
+247|Lire
+248|Lire dans la bibliothèque
+249|En savoir plus
+250|Lire et partager des fichiers ZIM – GPL-3.0
+251|Lecture de la question …
+252|Prêt : {0}
+253|Reconnaît environ 90 000 plantes, champignons, oiseaux, insectes et autres animaux du monde entier. La reconnaissance fonctionne entièrement sur le téléphone. Un modèle de reconnaissance est téléchargé une fois ({0}).
+254|Recommandé
+255|Observée dans {0} pays
+256|Observée dans {0} pays –
+257|Retirer
+258|Réparation et cuisine
+259|Guides de réparation illustrés pour téléphones, appareils, voitures et maison.
+260|Résultats
+261|Reprendre
+262|Réessayer
+263|Nouvel essai dans un instant …
+264|Rucksack est un outil d’autonomie. Son contenu – manuel d’urgence, Wikipédia et autres ouvrages de référence, réponses de l’IA, reconnaissance des espèces et cartes – peut être incomplet, obsolète ou faux. L’IA et la reconnaissance des espèces peuvent se tromper.
+265|Faire défiler vers le bas
+266|Rechercher
+267|Rechercher (p. ex. Wikipédia, médecine, cuisine)
+268|Rechercher un pays
+269|Rechercher dans {0}
+270|Rechercher une espèce
+271|Recherche : « {0} »
+272|Recherche dans la bibliothèque hors ligne …
+273|Voir les modèles
+274|Tout sélectionner en {0}
+275|Ne rien sélectionner
+276|Envoyer
+277|Le serveur n’a pas renvoyé la partie demandée (HTTP {0}, {1})
+278|Le serveur ne prend pas en charge les téléchargements partiels
+279|Configurer
+280|Configurer l’assistant IA
+281|Configurer la reconnaissance des espèces
+282|Réglages
+283|Réglages, langue, avertissement et responsabilité
+284|Partager en Wi-Fi
+285|Version courte (introductions seulement)
+286|Afficher aussi Wikipédia et les autres livres en sombre quand le thème sombre est actif.
+287|Petit
+288|Sources
+289|Sources et licences
+290|Répartition des espèces
+291|Les espèces de {0} sont privilégiées (lieu de la photo ou ta position).
+292|Espèces en {0}
+293|Espèces en {0} selon les données de répartition (observations depuis 2000, GBIF), les plus courantes d’abord :
+294|Liste des espèces et noms
+295|Reconnaissance des espèces
+296|Reconnaissance des espèces (BioCLIP 2)
+297|La reconnaissance des espèces n’est pas installée
+298|Reconnaissance des espèces prête : photographie et identifie plantes, champignons et animaux.
+299|La reconnaissance des espèces ne fonctionnera à nouveau qu’après avoir retéléchargé le modèle.
+300|Reconnaissance des espèces – MIT
+301|Reconnaissance des espèces :
+302|Reconnaissance des espèces : pas de résultat clair
+303|Espèces observées depuis 2000 (données : GBIF.org), uniquement celles que connaît la reconnaissance. Une espèce peut être présente même si elle manque ici.
+304|Accueil
+305|Arrêter
+306|Arrêté.
+307|Stockage
+308|Stocker, conserver et préparer les aliments.
+309|Système
+310|Prendre une photo
+311|Parle-moi de {0} ({1}) : comment la reconnaître, où vit-elle, et est-elle dangereuse ou toxique ?
+312|Taille du texte
+313|Manuels
+314|L’IA n’a pas pu traiter la question (erreur {0}).
+315|Impossible de démarrer la fonction Wikipédia.
+316|Impossible de démarrer le serveur Wikipédia.
+317|L’app ne remplace ni un avis médical, ni une formation aux premiers secours, ni l’identification des plantes et champignons par un expert. Ne mange jamais rien en te fiant uniquement à l’app. En cas d’urgence, appelle le 112 si tu le peux.
+318|L’app ne contacte jamais personne et n’envoie aucune donnée. Tout fonctionne sur ton appareil ; internet ne sert qu’aux téléchargements que tu lances toi-même.
+319|Le fichier téléchargé est endommagé ou incomplet. Télécharge-le à nouveau.
+320|Le fichier est endommagé. Supprime-le et télécharge-le à nouveau.
+321|Le guide de voyage libre pour les pays et les villes du monde entier.
+322|L’introduction de chaque article de la Wikipédia en anglais. Idéal comme source pour l’IA.
+323|L’introduction de chaque article. Idéal comme source pour l’IA.
+324|Le modèle de langage fonctionne directement sur ton téléphone. Tes questions ne quittent jamais l’appareil. Ton téléphone a environ {0} Go de mémoire.
+325|La carte est encore en cours de chargement …
+326|Impossible de charger le modèle. La mémoire libre est peut-être insuffisante – essaie un modèle plus petit.
+327|Les modèles proviennent de Hugging Face (licence Apache 2.0). Les petits modèles font plus d’erreurs – avec Wikipédia comme source, les réponses sont bien plus fiables.
+328|Impossible de lire la photo
+329|Impossible d’ouvrir la photo.
+330|La question est trop longue pour le modèle.
+331|Thème
+332|Puis {0} autres
+333|Il n’y a probablement pas assez d’espace libre sur le téléphone ({0}).
+334|Ce livre n’est pas (ou plus) sur le téléphone.
+335|Cette page n’existe pas dans « {0} ».
+336|Conseil : télécharge tout en Wi-Fi tant que tu as internet. Ensuite, l’app fonctionne entièrement hors ligne.
+337|Conseil : ton téléphone peut aussi faire tourner {0}. Il donne des réponses nettement meilleures.
+338|Conseils pour de bons résultats
+339|Vers le chat
+340|Vers la carte
+341|Voyage et langues
+342|Guides de voyage
+343|Essaie un autre mot ou un mot plus court.
+344|Réessayer
+345|Essayer une autre source
+346|Active la localisation dans les réglages du téléphone. Le GPS fonctionne aussi sans internet. L’app n’envoie ta position nulle part.
+347|Incertain – compare les propositions
+348|Mettre à jour
+349|Très grand
+350|Énormément de lieux chargés ({0}). La carte peut devenir plus lente.
+351|En attente
+352|En attente du Wi-Fi
+353|En attente d’internet
+354|En attente d’internet …
+355|En attente …
+356|Attention :
+357|Que voit-on sur cette photo ?
+358|Qu’est-ce qui vit ici ?
+359|Qui vit où ?
+360|Quelle est cette espèce ? Comment la reconnaître, et avec quoi peut-on la confondre ?
+361|Où vit-elle ?
+362|Tant que l’app est ouverte, l’écran reste allumé – pratique pour suivre des instructions. Consomme plus de batterie.
+363|Wikipédia comme source
+364|Wikipédia comme source (à télécharger d’abord)
+365|Avec service des urgences
+366|Sans Wikipédia, l’IA répond seulement de mémoire, et les petits modèles se trompent souvent. Avec la version courte de Wikipédia, les réponses sont bien plus fiables.
+367|Sans images
+368|Sans autorisation, l’app ne peut pas afficher ta position.
+369|Carte du monde
+370|Carte d’ensemble du monde
+371|Rédaction …
+372|Oui
+373|Oui, démarrer
+374|Tu n’es pas en Wi-Fi. Le téléchargement fait {0} et peut épuiser tes données mobiles. Démarrer quand même ?
+375|Tu n’es pas en Wi-Fi. Le téléchargement fait {0}. Démarrer quand même ?
+376|Tu n’es pas en Wi-Fi. Les cartes peuvent épuiser tes données mobiles.
+377|Tu peux supprimer du contenu dans chaque rubrique (Bibliothèque, Carte, Nature, IA).
+378|Tu utilises l’app et suis ses informations sous ta propre responsabilité et à tes propres risques. Dans la mesure permise par la loi, toute responsabilité pour les dommages résultant de son utilisation est exclue.
+379|Ta bibliothèque
+380|Ton téléphone a environ {0} Go de mémoire. Ce modèle nécessite {1} Go – il peut planter ou être très lent. Télécharger quand même ?
+381|Ta question …
+382|environ {0} résultats
+383|env. {0}
+384|env. {0} · libre : {1}
+385|recherche plein texte
+386|installé : {0}
+387|sans recherche plein texte
+388|espace insuffisant ({0} nécessaires, {1} libres)
+389|en file d’attente
+390|version courte
+391|au total env. {0}
+392|utilisable par l’IA
+393|sans images
+394|{0} ({1}) sera supprimé du téléphone.
+395|{0} articles
+396|{0} livre(s) :
+397|{0} pays en attente
+398|{0} libres sur {1}
+399|{0} carte(s) en téléchargement
+400|{0} carte(s) :
+401|{0} min restantes
+402|{0} modèle(s) téléchargé(s).
+403|{0} sur {1}
+404|{0} lieux · état au
+405|{0} sélectionnés · {1}
+406|{0} espèces · les plus courantes d’abord
+407|{0} · nécessite {1} Go de mémoire
+408|{0} : préparation …
+409|{0}{1} : {2} sur {3}
+410|© contributeurs d’OpenStreetMap, via l’API Overpass – ODbL
+411|« Automatique » suit la langue du téléphone.
+412|• Cadre l’être vivant en grand et net au centre – c’est le carré central qui est analysé.\n• Plantes : fleur ou feuilles de près. Champignons : de côté, avec le pied et le dessous du chapeau.\n• En cas de doute, prends plusieurs photos sous différents angles.
+413|⚠ La reconnaissance d’images se trompe souvent, surtout pour les plantes et les champignons. Ne mange jamais de plantes sauvages, de champignons ou de baies en te fiant à cette réponse.
+414|⚠ Attention
+415|✓ Actif
+416|✓ Déjà sur le téléphone
+417|✓ Le fichier est en bon état
+418|✓ Reconnaissance d’images installée
+419|✓ Installé
+420|✓ Sur le téléphone
+421|IA
+422|Afrique
+423|Toutes les routes et chemins, bâtiments et lieux importants
+424|En plus chaque bâtiment et tous les commerces, restaurants, etc.
+425|Amphibien
+426|Antarctique
+427|Arachnide
+428|Arachnides
+429|Asie
+430|Oiseau
+431|Oiseaux
+432|Bunker
+433|De Google, conçu pour les téléphones. De loin les meilleures réponses de cette sélection, à peu près aussi rapide que Qwen 2B.
+434|Dangereuses
+435|Détaillé
+436|Droguerie
+437|Point de rencontre d’urgence
+438|Europe
+439|Poisson
+440|Pour les téléphones avec peu de mémoire. Meilleur avec Wikipédia comme source.
+441|Champignons
+442|Champignon
+443|Accueil
+444|Hôpital
+445|Insecte
+446|Insectes
+447|Mammifère
+448|Mammifères
+449|Animal marin
+450|Maximum
+451|Mollusque
+452|Amérique du Nord
+453|Îles océaniques
+454|Océanie
+455|Autres
+456|Pharmacie
+457|Localités, routes principales et secondaires, lacs et forêts
+458|Plante
+459|Plantes
+460|Reptile
+461|Reptiles et amphibiens
+462|Abri
+463|Amérique du Sud
+464|Le plus intelligent de cette sélection. Seulement pour les téléphones puissants, répond plus lentement.
+465|Très petit et rapide. Pour des questions simples, surtout avec Wikipédia comme source.
+466|baies toxiques
+467|baies toxiques crues
+468|peut être dangereux
+469|peut être dangereux – garde tes distances
+470|peut transmettre la maladie de Chagas
+471|peut transmettre la fièvre de Crimée-Congo
+472|peut transmettre la maladie de Lyme
+473|peut transmettre la maladie de Lyme et d’autres maladies
+474|peut transmettre la maladie de Lyme et l’encéphalite à tiques
+475|peut transmettre la dengue et d’autres maladies
+476|peut transmettre la dengue, la fièvre jaune et Zika
+477|peut transmettre des maladies
+478|peut transmettre des maladies et provoquer une allergie à la viande
+479|peut transmettre le paludisme
+480|peut transmettre la rage
+481|peut transmettre la maladie du sommeil
+482|chenille – poils urticants douloureux
+483|chenille – poils urticants au venin dangereux (saignements)
+484|chenille – poils urticants très douloureux
+485|sève caustique – dangereuse pour les yeux
+486|serpent corail – morsure mortelle
+487|dangereux
+488|morsure dangereuse
+489|morsure dangereuse – peut abîmer les tissus
+490|coups de pied dangereux – garde tes distances
+491|piqûre dangereuse
+492|piqûre dangereuse (Irukandji)
+493|poils urticants dangereux
+494|piqûres dangereuses
+495|dangereux – garde tes distances
+496|dangereux – peut attaquer l’homme
+497|dangereux, aussi dans les rivières
+498|dangereusement venimeux – ne pas toucher
+499|mortel
+500|mortel (atteinte des reins, souvent quelques jours plus tard)
+501|mortel (confusion avec l’ail des ours)
+502|mortel si consommé
+503|mortel – éviter de le toucher
+504|mortel – confusion avec des bulbes comestibles
+505|poils urticants extrêmement douloureux
+506|extrêmement toxique
+507|très toxique
+508|très toxique (confusion avec la grande gentiane)
+509|très toxique (confusion avec l’ail des ours)
+510|très toxique (graines)
+511|peau très toxique – ne pas toucher
+512|très toxique – ne pas toucher, ne jamais manger
+513|très toxique – la sève brûle la peau et les yeux, fruits toxiques
+514|morsure mortelle
+515|piqûre mortelle
+516|morsure au venin mortel
+517|épines au venin mortel
+518|venin mortel – ne pas toucher
+519|les mâles ont un éperon venimeux
+520|la coque irrite fortement la peau (crue)
+521|morsure douloureuse
+522|piqûre douloureuse
+523|piqûres douloureuses, risque d’allergie
+524|toxique
+525|toxique (sauf la chair rouge)
+526|toxique (sauf le fruit mûr)
+527|toxique (confusion avec le sureau noir)
+528|toxique (confusion avec l’ail des ours)
+529|baies toxiques
+530|baies et feuilles toxiques
+531|fruits toxiques
+532|sève toxique
+533|sève toxique, fruits qui explosent
+534|sécrétion cutanée toxique
+535|sécrétion cutanée toxique – dangereuse pour les animaux domestiques
+536|sécrétion cutanée toxique – se laver les mains après l’avoir touché
+537|peau toxique – ne pas toucher
+538|toxique si consommé
+539|toxique cru
+540|toxique – ne pas toucher
+541|toxique – atteinte des reins
+542|toxique – la sève irrite fortement la bouche et la gorge
+543|le pollen provoque de fortes allergies
+544|serpent à sonnette – morsure dangereuse
+545|serpent à sonnette – morsure mortelle
+546|serpent à sonnette – morsure venimeuse
+547|la sève provoque de graves brûlures de la peau au soleil
+548|la sève provoque des brûlures de la peau au soleil
+549|tricot rayé – très venimeux
+550|serpent de mer – morsure mortelle
+551|graines mortelles
+552|graines toxiques
+553|forte éruption cutanée au contact
+554|cobra cracheur – crache du venin dans les yeux
+555|cobra cracheur – crache du venin dans les yeux, morsure dangereuse
+556|les poils urticants irritent fortement la peau, les yeux et les voies respiratoires
+557|morsure venimeuse
+558|morsure venimeuse (veuve noire)
+559|morsure venimeuse – peut abîmer les tissus
+560|serpent venimeux
+561|serpent venimeux – morsure dangereuse
+562|serpent venimeux – morsure mortelle
+563|serpent venimeux – morsure mortelle, souvent la nuit
+564|serpent venimeux – morsure venimeuse
+565|épines venimeuses
+566|très dangereux – garde une grande distance
+567|très dangereux – reste loin du bord de l’eau
+568|piqûre très douloureuse, même mort sur la plage
+569|poils urticants très douloureux
+570|Le manuel d'urgence et les noms des espèces n'existent qu'en allemand et en anglais ; ils sont donc affichés ici en anglais. Cette traduction a été réalisée avec l'IA et peut contenir des erreurs.

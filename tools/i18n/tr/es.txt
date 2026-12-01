@@ -1,0 +1,571 @@
+0| (observaciones desde 2000, GBIF)
+1| (parte {0}/{1})
+2| ({0} países)
+3| y {0} más
+4| de
+5| ·
+6| · Manual de emergencia
+7| · aprox. {0}
+8| · parte {0} de {1}
+9| · {0} descargando
+10| … y {0} más.
+11|quedan %d h %d min
+12|(el servidor está buscando, puede tardar 1–3 minutos)
+13|queda < 1 min
+14|Una selección de los artículos más importantes. Pequeña, si queda poco espacio libre.
+15|Las respuestas de la IA pueden ser erróneas. En temas de salud y seguridad, comprueba siempre las fuentes.
+16|Asistente de IA
+17|Modelo de IA: {0}
+18|Modelos de IA
+19|Acerca de
+20|Añadir
+21|Añadir contenido
+22|Añadir mapas
+23|Aceptar y continuar
+24|Todas
+25|Todos los artículos completos, pero sin imágenes.
+26|Todos los países, grandes ciudades y carreteras principales. Una buena base para que el mapa muestre algo en todas partes.
+27|Apariencia
+28|Se aplica a toda la app, también a los artículos y al manual de emergencia.
+29|Zona demasiado grande para la memoria del teléfono: elige países más pequeños
+30|Artículos en inglés sencillo: fáciles de leer y mucho más pequeños.
+31|Pregúntame algo
+32|Preguntar a la IA
+33|Automático
+34|Atrás
+35|Básicos
+36|Libros
+37|Ver todo
+38|Integrado: {0} guías breves para la naturaleza y emergencias
+39|C
+40|Cancelar
+41|Catálogo no disponible. ¿Tienes conexión?
+42|Comprobar
+43|Comprobando la descarga …
+44|Comprobando el archivo … (unos minutos en archivos grandes)
+45|Comprobando la descarga anterior … {0} %
+46|Suma de control incorrecta (parte {0})
+47|Elige un modelo
+48|Elegir país
+49|Borrar
+50|Cerrar
+51|Contraer
+52|Colección de manuales médicos para la autoayuda.
+53|Medicamentos comunes: para qué sirven, cómo tomarlos, efectos secundarios (servicio de salud británico).
+54|Completo con imágenes
+55|Conectando …
+56|La conexión se cerró antes de tiempo
+57|Contenido de las obras de consulta – en su mayoría CC BY-SA
+58|Continente
+59|País
+60|Fronteras de países – dominio público
+61|Cursos y material de aprendizaje sobre muchos temas.
+62|Vista actual del mapa
+63|No se encuentra en el catálogo por ahora.
+64|Zona propia
+65|Oscuro
+66|Artículos oscuros
+67|Datos: OpenStreetMap
+68|Eliminar
+69|¿Eliminar el mapa?
+70|¿Eliminar el modelo?
+71|Eliminar el modelo de reconocimiento
+72|¿Eliminar el modelo de reconocimiento?
+73|¿Eliminar?
+74|Nivel de detalle
+75|Diccionario
+76|Diccionario con significados, gramática y traducciones.
+77|Enfermedades, lesiones, medicamentos y anatomía de Wikipedia.
+78|Enfermedades, lesiones, medicamentos y anatomía de la Wikipedia en inglés.
+79|Distribución
+80|Datos de distribución
+81|Distribución en el mapa
+82|Distribución:
+83|En desuso o abandonado
+84|Listo
+85|Descargar
+86|Descargar (aprox. {0})
+87|Descargar ({0})
+88|Descargar Wikipedia
+89|Descarga Wikipedia u otras obras de consulta.
+90|Descarga un modelo de lenguaje que funciona directamente en tu teléfono.
+91|Descargar de nuevo
+92|¿Descargar de todos modos?
+93|Descargar zona
+94|La descarga falló ({0}). ¿Tienes conexión? Inténtalo más tarde.
+95|Descarga incompleta
+96|Descargar mapas
+97|Descarga el mapa mundial y los países que necesites.
+98|Descarga el mapa general del mundo y los países que necesites. Después, el mapa funciona sin internet.
+99|¿Descargar?
+100|Descargando
+101|Descargando …
+102|Emergencias y autosuficiencia
+103|Manual de emergencia
+104|Lugares de emergencia
+105|English
+106|Error ({0})
+107|Error al cargar: {0}
+108|Error: conexión perdida
+109|Error: no hay suficiente espacio
+110|Error: {0}
+111|Todo
+112|Todo se queda en tu dispositivo: las preguntas a la IA, las fotos, la ubicación y las búsquedas no se envían a ningún sitio. La app nunca contacta a nadie. Internet solo se necesita para las descargas que tú inicias.
+113|Exactamente la zona visible ahora en el mapa (aprox. {0}).
+114|No se puede abrir el archivo: {0}
+115|No se pudo cambiar el nombre del archivo
+116|Archivo no disponible (HTTP {0})
+117|Buscando los servidores más rápidos …
+118|Encontrar agua, tratarla y hacerla potable.
+119|Buscando tu ubicación …
+120|Primero descarga una obra de consulta, por ejemplo Wikipedia. La versión breve (solo introducciones) es la más pequeña y basta para la IA.
+121|Por ejemplo: «¿Cómo hago potable el agua?», «¿Qué ayuda contra una picadura de abeja?» o «Explica cómo funciona una célula solar».
+122|Libre en el teléfono
+123|Libros de texto libres, desde matemáticas hasta cocina.
+124|Recetas de cocina libres.
+125|De la galería
+126|Del catálogo oficial de Kiwix. Todo es gratuito.
+127|Búsqueda de texto completo: «{0}»
+128|GBIF.org, observaciones desde 2000 – CC BY / CC0 de cada conjunto de datos
+129|Obtener
+130|Descargar nueva edición ({0})
+131|Salud y primeros auxilios
+132|Sitio histórico
+133|Conservas caseras, paso a paso (Departamento de Agricultura de EE. UU.).
+134|Hospitales, farmacias, droguerías, refugios, búnkeres y puntos de encuentro de emergencia de OpenStreetMap. Pocos MB por país.
+135|Cómo funciona: el modelo de imagen BioCLIP 2 (Imageomics Institute, licencia MIT) compara la foto con unas 90 000 especies de todo el mundo (iNaturalist); se prefieren las especies comunes y las del país de la foto. Suele acertar, pero no sustituye la identificación por un experto.
+136|Enorme
+137|Primero busco artículos adecuados en tu biblioteca sin conexión y los cito como fuentes.
+138|He leído este aviso y estoy de acuerdo.
+139|La identificación falló: {0}
+140|Identificar naturaleza
+141|Identifica plantas, hongos y animales por foto: unas 90 000 especies de todo el mundo, sin conexión.
+142|Identificando la especie …
+143|Identificando …
+144|Si esto pasa con muchas páginas, puede que el archivo esté dañado. Puedes comprobarlo en «Biblioteca».
+145|No se pudo cargar el reconocimiento de imágenes.
+146|Reconocimiento de imágenes: enviar fotos a la IA ({0})
+147|Reconocimiento de imágenes: {0}
+148|Mantener la pantalla encendida
+149|Nudos para cuerdas, tiendas, barcos y escalada.
+150|Conocimiento, mapas, guía de naturaleza e IA: en tu teléfono, sin internet.
+151|Idioma
+152|Modelos de lenguaje en el teléfono – MIT
+153|Modelos de lenguaje – Apache-2.0 o licencia Gemma
+154|Grande
+155|Aprender
+156|Biblioteca
+157|La vida después de una catástrofe: refugio, higiene, suministros.
+158|Claro
+159|Probable
+160|Cargar un continente entero
+161|Cargar lugares de emergencia
+162|Cargar lugares de emergencia …
+163|Cargar para mis mapas ({0})
+164|Cargar más ({0} de {1})
+165|Cargando el reconocimiento de imágenes …
+166|Cargando {0}
+167|Cargando {0} …
+168|Carga todos los países uno tras otro. Según el continente, tarda de media hora a varias horas y necesita wifi. Europa: unos 300 000 lugares.
+169|No se puede mostrar la ubicación.
+170|La ubicación está desactivada
+171|Mirando la foto …
+172|Página principal
+173|Gestionar mapas
+174|Mapa
+175|Datos del mapa © colaboradores de OpenStreetMap – ODbL
+176|Datos del mapa © colaboradores de OpenStreetMap, preparados por Protomaps. Los tamaños son estimaciones; el tamaño exacto se conoce al empezar la descarga. Fronteras: Natural Earth.
+177|Descargas de mapas
+178|Fuente del mapa no disponible
+179|Mapas
+180|Puede que en la foto no haya ningún animal, planta u hongo, que esté borrosa o que la especie no esté en la lista. Prueba con una foto más cercana y nítida.
+181|Manuales médicos del ejército de EE. UU., incluida la atención en condiciones difíciles.
+182|Modelos
+183|Más
+184|Más en la biblioteca
+185|Más modelos
+186|Más resultados
+187|Sobre todo militar, a menudo sin acceso público
+188|Mueve el mapa para que el centro quede dentro de un país.
+189|Mi ubicación
+190|Naturaleza
+191|Nunca comas nada ni lo uses como remedio solo porque la app lo haya reconocido. Las fotos no muestran todas las características y muchas especies comestibles tienen dobles venenosos. Haz revisar siempre las setas por un experto.
+192|Nuevo
+193|No se encontró ninguna dirección wifi. ¿Estás conectado a una red wifi o está activado el punto de acceso?
+194|No se encontró ningún artículo en tu biblioteca.
+195|No se encontró ninguna app de cámara
+196|Sin resultado claro
+197|Sin conexión con los servidores de descarga
+198|No hay ningún servidor de descarga disponible
+199|Sin urgencias
+200|Aún no hay lugares de emergencia. Cárgalos para los países que necesites; después funcionan sin conexión.
+201|Sin internet
+202|Aún no hay ubicación. El GPS funciona mejor al aire libre y no necesita internet.
+203|Aún no hay mapas sin conexión
+204|Sin acceso público
+205|No hay registros en los datos de distribución.
+206|Sin resultados
+207|Normal
+208|Espacio insuficiente: se necesitan {0} MB
+209|No encontrado
+210|Nota: los refugios privados no están en listas públicas. Tu municipio sabe qué refugio te corresponde.
+211|No se encontró nada.
+212|Todavía no hay nada
+213|Aviso y consentimiento
+214|Aviso y responsabilidad
+215|Electricidad y energía fuera de la red: solar, biogás, cocinas.
+216|Mapas sin conexión
+217|En el teléfono
+218|En el teléfono ({0})
+219|Solo quedan {0} libres en el teléfono y el archivo necesita {1}. ¿Intentarlo de todos modos?
+220|Solo quedan {0} libres y el modelo necesita {1}. ¿Intentarlo de todos modos?
+221|Solo quedan {0} libres y el modelo de reconocimiento necesita {1}. ¿Intentarlo de todos modos?
+222|Abrir
+223|Abrir en un navegador:
+224|Abrir ajustes
+225|Horario:
+226|Operador:
+227|Otro país
+228|Otros dispositivos en la misma red wifi o punto de acceso pueden abrir la biblioteca en un navegador.
+229|Vista general
+230|Página no encontrada
+231|Pausar
+232|En pausa
+233|En pausa: abre la app para continuar
+234|Tel.
+235|Foto
+236|Se enviará la foto
+237|Fotografía e identifica plantas, hongos y animales, sin internet.
+238|Lugares
+239|Plantas, hongos y animales de un país, de los más comunes a los menos, con especies venenosas y peligrosas, distribución en el mapa, artículos e IA.
+240|Preparando mapas …
+241|Preparando {0} …
+242|Preparando …
+243|Privacidad
+244|Pregunta sobre la foto (opcional)
+245|Bastante seguro
+246|Artículo al azar
+247|Leer
+248|Leer en la biblioteca
+249|Leer más
+250|Leer y compartir archivos ZIM – GPL-3.0
+251|Leyendo la pregunta …
+252|Listo: {0}
+253|Reconoce unas 90 000 plantas, hongos, aves, insectos y otros animales de todo el mundo. El reconocimiento funciona por completo en el teléfono. Se descarga una vez un modelo de reconocimiento ({0}).
+254|Recomendado
+255|Registrada en {0} países
+256|Registrada en {0} países –
+257|Quitar
+258|Reparación y cocina
+259|Guías de reparación con imágenes para teléfonos, aparatos, coches y hogar.
+260|Resultados
+261|Reanudar
+262|Reintentar
+263|Se reintentará en breve …
+264|Rucksack es una herramienta de autoayuda. Su contenido (manual de emergencia, Wikipedia y otras obras de consulta, respuestas de la IA, reconocimiento de especies y mapas) puede estar incompleto, desactualizado o ser erróneo. La IA y el reconocimiento de especies pueden equivocarse.
+265|Desplazar hacia abajo
+266|Buscar
+267|Buscar (p. ej. Wikipedia, medicina, cocina)
+268|Buscar país
+269|Buscar en {0}
+270|Buscar especie
+271|Búsqueda: «{0}»
+272|Buscando en la biblioteca sin conexión …
+273|Ver modelos
+274|Seleccionar todo en {0}
+275|No seleccionar nada
+276|Enviar
+277|El servidor no devolvió la parte solicitada (HTTP {0}, {1})
+278|El servidor no admite descargas parciales
+279|Configurar
+280|Configurar el asistente de IA
+281|Configurar el reconocimiento de especies
+282|Ajustes
+283|Ajustes, idioma, aviso y responsabilidad
+284|Compartir por wifi
+285|Versión breve (solo introducciones)
+286|Mostrar también Wikipedia y otros libros en oscuro cuando el tema oscuro está activo.
+287|Pequeño
+288|Fuentes
+289|Fuentes y licencias
+290|Distribución de las especies
+291|Se prefieren especies de {0} (lugar de la foto o tu ubicación).
+292|Especies en {0}
+293|Especies en {0} según los datos de distribución (observaciones desde 2000, GBIF), de las más comunes a las menos:
+294|Lista de especies y nombres
+295|Reconocimiento de especies
+296|Reconocimiento de especies (BioCLIP 2)
+297|El reconocimiento de especies no está instalado
+298|Reconocimiento de especies listo: fotografía e identifica plantas, hongos y animales.
+299|El reconocimiento de especies solo volverá a funcionar cuando descargues de nuevo el modelo.
+300|Reconocimiento de especies – MIT
+301|Reconocimiento de especies:
+302|Reconocimiento de especies: sin resultado claro
+303|Especies con observaciones desde 2000 (datos: GBIF.org), solo especies que conoce el reconocimiento. Una especie puede existir aunque falte aquí.
+304|Inicio
+305|Detener
+306|Detenido.
+307|Almacenamiento
+308|Almacenar, conservar y preparar alimentos.
+309|Sistema
+310|Hacer foto
+311|Háblame de {0} ({1}): ¿cómo la reconozco, dónde vive y es peligrosa o venenosa?
+312|Tamaño del texto
+313|Libros de texto
+314|La IA no pudo procesar la pregunta (error {0}).
+315|No se pudo iniciar la función de Wikipedia.
+316|No se pudo iniciar el servidor de Wikipedia.
+317|La app no sustituye el consejo médico, la formación en primeros auxilios ni la identificación experta de plantas y setas. Nunca comas nada basándote solo en la app. En caso de emergencia, llama al 112 si puedes.
+318|La app nunca contacta a nadie y no envía datos. Todo funciona en tu dispositivo; internet solo se usa para las descargas que tú inicias.
+319|El archivo descargado está dañado o incompleto. Descárgalo de nuevo.
+320|El archivo está dañado. Elimínalo y descárgalo de nuevo.
+321|La guía de viajes libre para países y ciudades de todo el mundo.
+322|La introducción de cada artículo de la Wikipedia en inglés. Ideal como fuente para la IA.
+323|La introducción de cada artículo. Ideal como fuente para la IA.
+324|El modelo de lenguaje funciona directamente en tu teléfono. Tus preguntas nunca salen del dispositivo. Tu teléfono tiene unos {0} GB de memoria.
+325|El mapa todavía se está cargando …
+326|No se pudo cargar el modelo. Quizá no haya suficiente memoria libre: prueba con un modelo más pequeño.
+327|Los modelos proceden de Hugging Face (licencia Apache 2.0). Los modelos pequeños cometen más errores; con Wikipedia como fuente las respuestas son mucho más fiables.
+328|No se puede leer la foto
+329|No se pudo abrir la foto.
+330|La pregunta es demasiado larga para el modelo.
+331|Tema
+332|Después {0} más
+333|Probablemente no hay suficiente espacio libre en el teléfono ({0}).
+334|Este libro no está (o ya no está) en el teléfono.
+335|Esta página no existe en «{0}».
+336|Consejo: descarga todo por wifi mientras tengas internet. Después la app funciona completamente sin conexión.
+337|Consejo: tu teléfono también puede ejecutar {0}. Da respuestas claramente mejores.
+338|Consejos para buenos resultados
+339|Al chat
+340|Al mapa
+341|Viajes e idiomas
+342|Guías de viaje
+343|Prueba con otra palabra o una más corta.
+344|Volver a intentar
+345|Probar otra fuente
+346|Activa la ubicación en los ajustes del teléfono. El GPS también funciona sin internet. La app no envía tu ubicación a ningún sitio.
+347|Inseguro: compara las sugerencias
+348|Actualizar
+349|Muy grande
+350|Hay muchísimos lugares cargados ({0}). El mapa puede volverse más lento.
+351|En espera
+352|Esperando wifi
+353|Esperando internet
+354|Esperando internet …
+355|En espera …
+356|Advertencia:
+357|¿Qué se ve en esta foto?
+358|¿Qué vive aquí?
+359|¿Qué vive dónde?
+360|¿Qué especie es? ¿Cómo la reconozco y con qué se puede confundir?
+361|¿Dónde vive?
+362|Mientras la app está abierta, la pantalla no se apaga; útil al seguir instrucciones. Consume más batería.
+363|Wikipedia como fuente
+364|Wikipedia como fuente (descárgala primero)
+365|Con urgencias
+366|Sin Wikipedia, la IA responde solo de memoria y los modelos pequeños suelen equivocarse. Con la versión breve de Wikipedia las respuestas son mucho más fiables.
+367|Sin imágenes
+368|Sin permiso, la app no puede mostrar tu ubicación.
+369|Mapa mundial
+370|Mapa general del mundo
+371|Escribiendo …
+372|Sí
+373|Sí, empezar
+374|No estás conectado a wifi. La descarga ocupa {0} y puede consumir tus datos móviles. ¿Empezar de todos modos?
+375|No estás conectado a wifi. La descarga ocupa {0}. ¿Empezar de todos modos?
+376|No estás conectado a wifi. Los mapas pueden consumir tus datos móviles.
+377|Puedes eliminar contenido en cada sección (Biblioteca, Mapa, Naturaleza, IA).
+378|Usas la app y sigues su información bajo tu propia responsabilidad y por tu cuenta y riesgo. En la medida en que la ley lo permita, se excluye toda responsabilidad por daños derivados de su uso.
+379|Tu biblioteca
+380|Tu teléfono tiene unos {0} GB de memoria. Este modelo necesita {1} GB: puede bloquearse o ir muy lento. ¿Descargar de todos modos?
+381|Tu pregunta …
+382|unos {0} resultados
+383|aprox. {0}
+384|aprox. {0} · libre: {1}
+385|búsqueda de texto completo
+386|instalado: {0}
+387|sin búsqueda de texto completo
+388|espacio insuficiente (se necesitan {0}, libres {1})
+389|en cola
+390|versión breve
+391|en total aprox. {0}
+392|utilizable por la IA
+393|sin imágenes
+394|{0} ({1}) se eliminará del teléfono.
+395|{0} artículos
+396|{0} libro(s):
+397|{0} países en espera
+398|{0} libres de {1}
+399|{0} mapa(s) descargando
+400|{0} mapa(s):
+401|quedan {0} min
+402|{0} modelo(s) descargado(s).
+403|{0} de {1}
+404|{0} lugares · estado a
+405|{0} seleccionados · {1}
+406|{0} especies · de las más comunes a las menos
+407|{0} · necesita {1} GB de memoria
+408|{0}: preparando …
+409|{0}{1}: {2} de {3}
+410|© colaboradores de OpenStreetMap, mediante la API Overpass – ODbL
+411|«Automático» sigue el idioma del teléfono.
+412|• Encuadra al ser vivo grande y nítido: se analiza el recuadro central.\n• Plantas: flor u hojas de cerca. Setas: de lado, con el pie y la parte inferior del sombrero.\n• Si tienes dudas, haz varias fotos desde distintos ángulos.
+413|⚠ El reconocimiento de imágenes se equivoca a menudo, sobre todo con plantas y hongos. Nunca comas plantas silvestres, setas ni bayas basándote en esta respuesta.
+414|⚠ Atención
+415|✓ Activo
+416|✓ Ya está en el teléfono
+417|✓ El archivo está bien
+418|✓ Reconocimiento de imágenes instalado
+419|✓ Instalado
+420|✓ En el teléfono
+421|IA
+422|África
+423|Todas las calles y caminos, edificios y lugares importantes
+424|Además cada edificio y todas las tiendas, restaurantes, etc.
+425|Anfibio
+426|Antártida
+427|Arácnido
+428|Arácnidos
+429|Asia
+430|Ave
+431|Aves
+432|Búnker
+433|De Google, hecho para teléfonos. Con diferencia las mejores respuestas de esta selección, casi tan rápido como Qwen 2B.
+434|Peligrosas
+435|Detallado
+436|Droguería
+437|Punto de encuentro de emergencia
+438|Europa
+439|Pez
+440|Para teléfonos con poca memoria. Mejor con Wikipedia como fuente.
+441|Hongos
+442|Hongo
+443|Inicio
+444|Hospital
+445|Insecto
+446|Insectos
+447|Mamífero
+448|Mamíferos
+449|Animal marino
+450|Máximo
+451|Molusco
+452|América del Norte
+453|Islas oceánicas
+454|Oceanía
+455|Otros
+456|Farmacia
+457|Localidades, carreteras principales y secundarias, lagos y bosques
+458|Planta
+459|Plantas
+460|Reptil
+461|Reptiles y anfibios
+462|Refugio
+463|América del Sur
+464|El más inteligente de esta selección. Solo para teléfonos potentes, responde más despacio.
+465|Muy pequeño y rápido. Para preguntas sencillas, sobre todo con Wikipedia como fuente.
+466|bayas venenosas
+467|bayas venenosas en crudo
+468|puede ser peligroso
+469|puede ser peligroso – mantén la distancia
+470|puede transmitir la enfermedad de Chagas
+471|puede transmitir la fiebre de Crimea-Congo
+472|puede transmitir la enfermedad de Lyme
+473|puede transmitir la enfermedad de Lyme y otras enfermedades
+474|puede transmitir la enfermedad de Lyme y la encefalitis por garrapatas
+475|puede transmitir el dengue y otras enfermedades
+476|puede transmitir dengue, fiebre amarilla y zika
+477|puede transmitir enfermedades
+478|puede transmitir enfermedades y causar alergia a la carne
+479|puede transmitir la malaria
+480|puede transmitir la rabia
+481|puede transmitir la enfermedad del sueño
+482|oruga – pelos urticantes dolorosos
+483|oruga – pelos urticantes con veneno peligroso (hemorragias)
+484|oruga – pelos urticantes muy dolorosos
+485|savia cáustica – peligrosa para los ojos
+486|serpiente coral – mordedura mortal
+487|peligroso
+488|mordedura peligrosa
+489|mordedura peligrosa – puede dañar los tejidos
+490|patadas peligrosas – mantén la distancia
+491|picadura peligrosa
+492|picadura peligrosa (Irukandji)
+493|pelos urticantes peligrosos
+494|picaduras peligrosas
+495|peligroso – mantén la distancia
+496|peligroso – puede atacar a personas
+497|peligroso, también en ríos
+498|peligrosamente venenoso – no tocar
+499|mortalmente venenoso
+500|mortalmente venenoso (daño renal, a menudo días después)
+501|mortalmente venenoso (se confunde con el ajo de oso)
+502|mortalmente venenoso si se come
+503|mortalmente venenoso – evita tocarlo
+504|mortalmente venenoso – se confunde con bulbos comestibles
+505|pelos urticantes extremadamente dolorosos
+506|extremadamente venenoso
+507|muy venenoso
+508|muy venenoso (se confunde con la genciana amarilla)
+509|muy venenoso (se confunde con el ajo de oso)
+510|muy venenoso (semillas)
+511|piel muy venenosa – no tocar
+512|muy venenoso – no tocar, nunca comer
+513|muy venenoso – la savia quema la piel y los ojos, frutos venenosos
+514|mordedura mortal
+515|picadura mortal
+516|mordedura mortalmente venenosa
+517|espinas mortalmente venenosas
+518|mortalmente venenoso – no tocar
+519|los machos tienen un espolón venenoso
+520|la cáscara irrita mucho la piel (cruda)
+521|mordedura dolorosa
+522|picadura dolorosa
+523|picaduras dolorosas, riesgo de alergia
+524|venenoso
+525|venenoso (salvo la pulpa roja)
+526|venenoso (salvo el fruto maduro)
+527|venenoso (se confunde con el saúco negro)
+528|venenoso (se confunde con el ajo de oso)
+529|bayas venenosas
+530|bayas y hojas venenosas
+531|frutos venenosos
+532|savia venenosa
+533|savia venenosa, frutos que explotan
+534|secreción cutánea venenosa
+535|secreción cutánea venenosa – peligrosa para mascotas
+536|secreción cutánea venenosa – lávate las manos después de tocarlo
+537|piel venenosa – no tocar
+538|venenoso si se come
+539|venenoso en crudo
+540|venenoso – no tocar
+541|venenoso – daño renal
+542|venenoso – la savia irrita mucho la boca y la garganta
+543|el polen causa alergias fuertes
+544|serpiente de cascabel – mordedura peligrosa
+545|serpiente de cascabel – mordedura mortal
+546|serpiente de cascabel – mordedura venenosa
+547|la savia causa quemaduras graves en la piel con el sol
+548|la savia causa quemaduras en la piel con el sol
+549|serpiente marina – muy venenosa
+550|serpiente marina – mordedura mortal
+551|semillas mortalmente venenosas
+552|semillas venenosas
+553|erupción cutánea fuerte al tocarla
+554|cobra escupidora – escupe veneno a los ojos
+555|cobra escupidora – escupe veneno a los ojos, mordedura peligrosa
+556|los pelos urticantes irritan mucho la piel, los ojos y las vías respiratorias
+557|mordedura venenosa
+558|mordedura venenosa (viuda negra)
+559|mordedura venenosa – puede dañar los tejidos
+560|serpiente venenosa
+561|serpiente venenosa – mordedura peligrosa
+562|serpiente venenosa – mordedura mortal
+563|serpiente venenosa – mordedura mortal, a menudo de noche
+564|serpiente venenosa – mordedura venenosa
+565|espinas venenosas
+566|muy peligroso – mantén mucha distancia
+567|muy peligroso – aléjate de la orilla
+568|picadura muy dolorosa, incluso muerta en la playa
+569|pelos urticantes muy dolorosos
+570|El manual de emergencia y los nombres de las especies solo existen en alemán e inglés, por eso aquí se muestran en inglés. Esta traducción se hizo con IA y puede contener errores.

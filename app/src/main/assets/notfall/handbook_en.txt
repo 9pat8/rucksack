@@ -1,0 +1,151 @@
+# Making fire without a lighter
+Keywords: fire, firemaking, make fire, start a fire, light a fire, lighter, matches, match, ignite, tinder, ferro, ferrocerium, firesteel, flint, spark, sparks, ember, campfire, flame, magnifying, lens, friction, bow drill, steel wool, battery
+Wikipedia: Ferrocerium, Fire making, Bow drill, Tinder
+Prepare first (more important than the ignition method): Lay everything out before you start. Tinder: very fine and dry, e.g. birch bark, dry grass, thistle or cattail fluff, cotton wool, lint, paper. Kindling: dry twigs from matchstick to pencil thickness, e.g. the dead spruce twigs low down on the trunk. Fuel wood: thumb to arm thick. Dry wood snaps when you break it.
+
+Ignition, from easy to hard:
+1. Fire steel or magnesium rod: scrape sparks firmly into the tinder with the back of a knife.
+2. Battery and steel wool: hold fine steel wool (grade 0000) against both terminals of a 9-volt battery – it glows immediately. Put it into the tinder and blow gently.
+3. Battery and gum wrapper (with a foil side): cut a narrow strip, make it even narrower in the middle and hold the ends to the plus and minus terminals of a battery. The narrow part catches fire – protect your fingers.
+4. Magnifying glass in sunshine: a magnifier, the lens of reading glasses, a binocular lens or a round bottle filled with clear water focuses the light into a small bright spot on dark tinder. Hold still until it smoulders.
+5. Friction (bow drill): needs a lot of strength and practice. Use a bow to spin a dry stick of soft wood (lime, willow) quickly in a notch in a board until glowing wood dust collects.
+
+From ember to flame: put the ember into a nest of tinder, close it loosely and blow gently and steadily until flames appear. Then place thin kindling over it like a tent (tipi), and only after that add thicker wood.
+
+Safety: respect fire bans and forest fire danger. Make fire only on stone or bare soil, away from trees, roots and tents. Never leave it unattended. At the end, put it out completely with water and soil until nothing is warm.
+
+# Fire in rain and wet weather
+Keywords: fire, wet, rain, damp, moist, wood, firewood, birch bark, resin, fatwood, smoke, smoking
+Wikipedia: Tinder, Fatwood, Campfire
+Find dry material: dead branches still hanging on the tree or standing are drier than wood on the ground. The dry twigs low down on spruce trees often stay dry even in rain. Split wet wood or peel off the bark – inside it is usually dry. Birch bark burns even when damp thanks to its oil. Resinous wood (fatwood) and resin burn very well.
+
+Building: set the fire on a base of thick branches or stones, not directly on wet ground. Prepare much more tinder and thin wood than usual. Put more wood next to the fire to dry. Shield it from wind and rain with your body, a tarp or your backpack.
+
+If it smokes a lot: give it more air, add smaller pieces, do not smother the fire.
+
+# Making water safe to drink
+Keywords: water, drinking, drink, drinkable, potable, stream, river, spring, lake, boil, boiling, filter, purify, purification, tablets, sodis, thirst, snow
+Wikipedia: Portable water purification, Water purification, Solar water disinfection
+Boiling is the safest: bring the water to a rolling boil for at least 1 minute, above about 2000 m for 3 minutes. This kills bacteria, viruses and parasites. Pour cloudy water through a clean cloth first or let it settle.
+
+Without fire:
+- Purification tablets (e.g. chlorine dioxide): follow the package instructions exactly and wait the full contact time.
+- Outdoor water filter: removes bacteria and parasites, but many filters do not remove viruses.
+- SODIS (sunlight): fill clear water into transparent PET bottles (at most 2 litres) and leave them in full sun for at least 6 hours, 2 days if it is very cloudy. Works only with clear water.
+
+Which water: flowing water from springs and mountain streams above settlements and pastures is better than standing water. Boiling, tablets and filters do not help against chemicals, fertiliser, fuel or salt – do not drink such water. Do not drink sea water or urine.
+
+Melt snow and ice first (do not eat it directly, it chills you), then boil if possible.
+
+Do not use: soap, washing-up liquid, skin disinfectant or other household products – they do not make water safe.
+
+# Distress signals and emergency numbers
+Keywords: emergency, rescue, help, helicopter, ambulance, police, fire brigade, number, phone, call, alarm, reception, signal, distress, lost, injured, 112
+Wikipedia: Alpine distress signal, Emergency telephone number, Distress signal
+Emergency number in all of Europe: 112 – free of charge in every EU country and also e.g. in Switzerland, Norway, the UK and the Balkans. The control centre sends ambulance, police or fire brigade. Many countries also have their own numbers, e.g. Switzerland 144 (ambulance) and 1414 (Rega helicopter), Austria 140 (mountain rescue). Poison control numbers are in the chapter on poisoning.
+
+When you call, say: Who is calling? Where is it (place, coordinates from the map app)? What happened? How many injured, which injuries? Do not hang up until the control centre tells you to.
+
+No reception: look for a higher, open spot. If the phone shows "emergency calls only", dial 112 anyway – emergency calls often go through another network.
+
+Alpine distress signal: give a signal 6 times per minute (whistle, shout, flash a light), then pause for 1 minute and repeat. The rescuers answer with 3 signals per minute.
+
+Signals for a helicopter: both arms raised diagonally (Y) means "Yes, we need help". One arm up diagonally and one down (N) means "No".
+
+Be visible: spread out bright clothing or a rescue blanket, flash your torch at night, put green branches on a fire (smoke).
+
+# Hypothermia
+Keywords: hypothermia, hypothermic, cold, freezing, shivering, frostbite, chilled, wet, warm, warming
+Wikipedia: Hypothermia, Frostbite
+Signs: shivering, pale and cold skin, clumsy movements. If it gets worse, the shivering stops and the person becomes confused and drowsy – then it is an emergency (call 112).
+
+What to do: protect from wind and wet. Replace wet clothes with dry ones or wrap the person up well, clothes and all. Insulate from the ground (backpack, mat, branches). Cover head and neck, use a rescue blanket and sleeping bag, huddle together. Someone who is awake and can swallow gets warm, sweet drinks – no alcohol.
+
+Lay a severely hypothermic person as flat as possible and move them little. Do not rub or massage arms and legs and do not put the person in hot water – cold blood from the arms and legs can endanger the heart.
+
+Prevention: dress in layers, stay dry, eat and drink enough, take breaks in sheltered places.
+
+# Navigation without a compass
+Keywords: navigation, direction, north, south, east, west, compass, lost, way, sun, polaris, north star, stars, watch
+Wikipedia: Cardinal direction, Polaris, Sundial
+Sun: it rises roughly in the east and sets in the west. Around midday it is in the south – in central Europe between about 12 and 1 pm, an hour later with summer time (later in the west of a time zone, earlier in the east).
+
+Watch method (analogue watch): point the hour hand at the sun. South lies exactly between the hour hand and 12 (with summer time: 1).
+
+Shadow stick: push a stick upright into the ground and mark the tip of its shadow. Wait 15 to 20 minutes and mark the new tip. The line from the first to the second mark runs roughly from west to east.
+
+At night: the North Star (Polaris) shows north. Find it by extending the back edge of the Big Dipper about five times upwards.
+
+Not reliable: moss on trees, how branches grow.
+
+Lost: stay calm and do not walk on aimlessly. If possible go back the way you came. In the mountains, do not simply follow a stream downhill – streams often lead over cliffs. Better stay in a safe place, call for help and be clearly visible.
+
+# Emergency shelter and bivouac
+Keywords: shelter, emergency shelter, bivouac, overnight, night, outdoors, sleep, protection, hut, tent, rescue blanket, space blanket, snow cave, wind
+Wikipedia: Bivouac shelter, Space blanket, Quinzhee
+Most important rule: keep out wind, wet and cold ground. The ground draws more heat from the body than the air.
+
+Location: sheltered from the wind, not in stream beds or hollows (cold air, water), not under dead branches, in the mountains not in avalanche or rockfall zones.
+
+Building: first make a thick layer of branches, leaves, conifer twigs or your backpack. Simple shelter: lean a long branch at an angle against a tree or rock, lean branches closely against it and cover it thickly with leaves, moss or twigs. Build it as small as possible – a small space stays warmer.
+
+Rescue blanket: wrap it tightly around the body as protection against wind and wet, silver side inwards. Groups huddle closely together.
+
+In snow: a snow cave or trench protects well against wind. Always keep an air hole open.
+
+# First aid basics
+Keywords: first aid, unconscious, fainted, breathing, not breathing, cpr, resuscitation, cardiac arrest, recovery position, bleeding, wound, bandage, fracture, broken bone, shock, injured, accident, defibrillator, aed
+Wikipedia: First aid, Cardiopulmonary resuscitation, Recovery position
+1. Look: is there danger to yourself? Your own safety comes first.
+2. Call: emergency number 112 (all of Europe).
+3. Help:
+- If the person does not respond: speak loudly, tilt the head back, check for normal breathing for up to 10 seconds.
+- Breathing normally: recovery position, cover them, keep checking the breathing.
+- Not breathing normally: start chest compressions at once in the centre of the chest, 5 to 6 cm deep, 100 to 120 times per minute. If you have been trained: 30 compressions, 2 breaths. Otherwise compress only, without pausing, until help arrives. Use a defibrillator (AED) as soon as one is available.
+- Heavy bleeding: press directly on the wound, apply a pressure bandage, raise the arm or leg. If it bleeds through: put a second pressure bandage on top.
+- Broken bone: do not straighten it, immobilise it in the position found and pad it.
+- Shock (pale, cold sweat, fast pulse): lay the person down, keep warm, reassure, give nothing to drink.
+
+# Tick bite
+Keywords: tick, ticks, tick bite, lyme, borreliosis, tbe, encephalitis, rash, bullseye
+Wikipedia: Tick, Lyme disease, Tick-borne encephalitis
+Remove the tick as soon as possible: grip it close to the skin with tweezers or a tick card and pull it out slowly and straight. Do not squeeze it, do not apply oil, glue or alcohol.
+
+Disinfect the spot and note the date. If a small piece stays in the skin, it is usually harmless.
+
+Watch it over the following weeks: if a redness spreads in a ring around the spot (erythema migrans, often only after days to weeks), see a doctor – it may be Lyme disease, which is well treatable with antibiotics. With fever, headache or flu-like symptoms in the weeks afterwards, also see a doctor (tick-borne encephalitis).
+
+Prevention: long clothing, repellent, check your body after time in forests and tall grass. There is a vaccine against tick-borne encephalitis.
+
+# Thunderstorm outdoors
+Keywords: thunderstorm, storm, lightning, thunder, lightning strike
+Wikipedia: Thunderstorm, Lightning
+Act early: if there are less than 30 seconds between lightning and thunder, the storm is closer than 10 km and dangerous.
+
+Avoid: summits, ridges, isolated trees, forest edges, masts, water, cables and via ferratas.
+
+Shelter: best in a car or building. In a forest keep at least 2 metres from trunks. In the open go to a hollow and crouch on an insulating pad (backpack without metal, rope) with your feet together – do not lie down. In groups keep a few metres apart.
+
+After a lightning strike, the victim can be touched immediately: call 112, start chest compressions if they are not breathing.
+
+# Snakebite
+Keywords: snake, snakes, snakebite, bite, bitten, viper, adder, asp viper, horned viper, venomous
+Wikipedia: Snakebite, Vipera berus
+In Europe it is mainly vipers that are venomous, e.g. the common adder, the asp viper and in the south-east the horned (nose-horned) viper. Their bites are rarely life-threatening, but always take them seriously.
+
+What to do: stay calm, lay the person down and reassure them. Immobilise the bitten arm or leg like a fracture. Remove rings, watches and tight clothing because of swelling. Call 112 or the national poison control centre.
+
+Do not: suck out, cut, tie off, cool with ice or give alcohol.
+
+Always go to hospital, even if it looks harmless at first.
+
+# Poisoning by mushrooms, plants or berries
+Keywords: poisoning, poisoned, poisonous, poison, toxic, mushroom, mushrooms, berries, plant, eaten, swallowed, vomiting, nausea
+Wikipedia: Mushroom poisoning, Poisoning
+Poison control centres advise around the clock, e.g. Switzerland 145, Austria +43 1 406 43 43, Germany regional (mostly area code + 19240, e.g. Berlin 030 19240). With unconsciousness, breathing problems or seizures: call 112.
+
+Do not induce vomiting, do not give milk or salt water. Put unconscious people in the recovery position.
+
+Keep remains (plant parts, mushrooms, berries, packaging) and vomit and take them with you.
+
+Mushrooms: the most dangerous mushroom poisonings, e.g. by death caps, often cause symptoms only 6 to 24 hours later. Even then see a doctor at once. Always have mushrooms you picked yourself checked by a mushroom expert before eating them.

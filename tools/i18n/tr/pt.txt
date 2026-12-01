@@ -1,0 +1,571 @@
+0| (observações desde 2000, GBIF)
+1| (parte {0}/{1})
+2| ({0} países)
+3| e mais {0}
+4| de
+5| ·
+6| · Manual de emergência
+7| · aprox. {0}
+8| · parte {0} de {1}
+9| · {0} a descarregar
+10| … e mais {0}.
+11|faltam %d h %d min
+12|(o servidor está a procurar, pode demorar 1–3 minutos)
+13|falta < 1 min
+14|Uma seleção dos artigos mais importantes. Pequena, se houver pouco espaço livre.
+15|As respostas da IA podem estar erradas. Em questões de saúde e segurança, verifica sempre as fontes.
+16|Assistente de IA
+17|Modelo de IA: {0}
+18|Modelos de IA
+19|Sobre
+20|Adicionar
+21|Adicionar conteúdo
+22|Adicionar mapas
+23|Aceitar e continuar
+24|Todas
+25|Todos os artigos completos, mas sem imagens.
+26|Todos os países, grandes cidades e estradas principais. Uma boa base para que o mapa mostre algo em todo o lado.
+27|Aparência
+28|Aplica-se a toda a app, incluindo artigos e o manual de emergência.
+29|Área demasiado grande para a memória do telemóvel – escolhe países mais pequenos
+30|Artigos em inglês simples: fáceis de ler e muito mais pequenos.
+31|Pergunta-me algo
+32|Perguntar à IA
+33|Automático
+34|Voltar
+35|Básicos
+36|Livros
+37|Ver tudo
+38|Integrado: {0} guias curtos para a natureza e emergências
+39|C
+40|Cancelar
+41|Catálogo inacessível. Estás online?
+42|Verificar
+43|A verificar o download …
+44|A verificar o ficheiro … (alguns minutos para ficheiros grandes)
+45|A verificar o download anterior … {0} %
+46|Soma de verificação errada (parte {0})
+47|Escolhe um modelo
+48|Escolher país
+49|Limpar
+50|Fechar
+51|Recolher
+52|Coleção de manuais médicos para autoajuda.
+53|Medicamentos comuns: para que servem, como tomar, efeitos secundários (serviço de saúde britânico).
+54|Completo com imagens
+55|A ligar …
+56|Ligação terminada antes do tempo
+57|Conteúdo das obras de referência – sobretudo CC BY-SA
+58|Continente
+59|País
+60|Fronteiras dos países – domínio público
+61|Cursos e material de estudo sobre muitos temas.
+62|Vista atual do mapa
+63|De momento não encontrado no catálogo.
+64|Área própria
+65|Escuro
+66|Artigos escuros
+67|Dados: OpenStreetMap
+68|Apagar
+69|Apagar o mapa?
+70|Apagar o modelo?
+71|Apagar o modelo de reconhecimento
+72|Apagar o modelo de reconhecimento?
+73|Apagar?
+74|Nível de detalhe
+75|Dicionário
+76|Dicionário com significados, gramática e traduções.
+77|Doenças, lesões, medicamentos e anatomia da Wikipédia.
+78|Doenças, lesões, medicamentos e anatomia da Wikipédia em inglês.
+79|Distribuição
+80|Dados de distribuição
+81|Distribuição no mapa
+82|Distribuição:
+83|Desativado ou abandonado
+84|Concluído
+85|Descarregar
+86|Descarregar (aprox. {0})
+87|Descarregar ({0})
+88|Descarregar a Wikipédia
+89|Descarrega a Wikipédia ou outras obras de referência.
+90|Descarrega um modelo de linguagem que funciona diretamente no teu telemóvel.
+91|Descarregar de novo
+92|Descarregar mesmo assim?
+93|Descarregar área
+94|O download falhou ({0}). Estás online? Tenta mais tarde.
+95|Download incompleto
+96|Descarregar mapas
+97|Descarrega o mapa-múndi e os países de que precisas.
+98|Descarrega o mapa geral do mundo e os países de que precisas. Depois, o mapa funciona sem internet.
+99|Descarregar?
+100|A descarregar
+101|A descarregar …
+102|Emergência e autossuficiência
+103|Manual de emergência
+104|Locais de emergência
+105|English
+106|Erro ({0})
+107|Erro ao carregar: {0}
+108|Erro: ligação perdida
+109|Erro: espaço insuficiente
+110|Erro: {0}
+111|Tudo
+112|Tudo fica no teu dispositivo: as perguntas à IA, fotos, localização e pesquisas não são enviadas para lado nenhum. A app nunca contacta ninguém. A internet só é necessária para os downloads que tu próprio inicias.
+113|Exatamente a área visível agora no mapa (cerca de {0}).
+114|Não é possível abrir o ficheiro: {0}
+115|Não foi possível mudar o nome do ficheiro
+116|Ficheiro não disponível (HTTP {0})
+117|A procurar os servidores mais rápidos …
+118|Encontrar água, tratá-la e torná-la potável.
+119|A procurar a tua localização …
+120|Primeiro descarrega uma obra de referência, por exemplo a Wikipédia. A versão curta (só introduções) é a mais pequena e chega perfeitamente para a IA.
+121|Por exemplo: “Como torno a água potável?”, “O que ajuda contra uma picada de abelha?” ou “Explica como funciona uma célula solar.”
+122|Livre no telemóvel
+123|Manuais livres, da matemática à culinária.
+124|Receitas livres.
+125|Da galeria
+126|Do catálogo oficial do Kiwix. Tudo é gratuito.
+127|Pesquisa de texto completo: “{0}”
+128|GBIF.org, observações desde 2000 – CC BY / CC0 de cada conjunto de dados
+129|Obter
+130|Descarregar nova edição ({0})
+131|Saúde e primeiros socorros
+132|Local histórico
+133|Conservas caseiras, passo a passo (Departamento de Agricultura dos EUA).
+134|Hospitais, farmácias, drogarias, abrigos, bunkers e pontos de encontro de emergência do OpenStreetMap. Poucos MB por país.
+135|Como funciona: o modelo de imagem BioCLIP 2 (Imageomics Institute, licença MIT) compara a foto com cerca de 90 000 espécies de todo o mundo (iNaturalist); dá-se preferência às espécies comuns e às do país da foto. Acerta muitas vezes, mas não substitui a identificação por um especialista.
+136|Enorme
+137|Primeiro procuro artigos adequados na tua biblioteca offline e cito-os como fontes.
+138|Li este aviso e concordo.
+139|A identificação falhou: {0}
+140|Identificar a natureza
+141|Identifica plantas, fungos e animais por foto – cerca de 90 000 espécies de todo o mundo, offline.
+142|A identificar a espécie …
+143|A identificar …
+144|Se isto acontecer com muitas páginas, o ficheiro pode estar danificado. Podes verificá-lo em “Biblioteca”.
+145|Não foi possível carregar o reconhecimento de imagens.
+146|Reconhecimento de imagens: enviar fotos à IA ({0})
+147|Reconhecimento de imagens: {0}
+148|Manter o ecrã ligado
+149|Nós para corda, tenda, barco e escalada.
+150|Conhecimento, mapas, guia da natureza e IA – no teu telemóvel, sem internet.
+151|Idioma
+152|Modelos de linguagem no telemóvel – MIT
+153|Modelos de linguagem – Apache-2.0 ou licença Gemma
+154|Grande
+155|Aprender
+156|Biblioteca
+157|A vida depois de uma catástrofe: abrigo, higiene, abastecimento.
+158|Claro
+159|Provável
+160|Carregar um continente inteiro
+161|Carregar locais de emergência
+162|Carregar locais de emergência …
+163|Carregar para os meus mapas ({0})
+164|Carregar mais ({0} de {1})
+165|A carregar o reconhecimento de imagens …
+166|A carregar {0}
+167|A carregar {0} …
+168|Carrega todos os países um a seguir ao outro. Conforme o continente, demora de meia hora a várias horas e precisa de Wi-Fi. Europa: cerca de 300 000 locais.
+169|Não é possível mostrar a localização.
+170|A localização está desligada
+171|A analisar a foto …
+172|Página principal
+173|Gerir mapas
+174|Mapa
+175|Dados do mapa © contribuidores do OpenStreetMap – ODbL
+176|Dados do mapa © contribuidores do OpenStreetMap, preparados pela Protomaps. Os tamanhos são estimativas; o tamanho exato só se sabe quando o download começa. Fronteiras: Natural Earth.
+177|Downloads de mapas
+178|Fonte do mapa inacessível
+179|Mapas
+180|Talvez não haja nenhum animal, planta ou fungo na foto, a foto esteja desfocada ou a espécie não esteja na lista. Tenta uma foto mais próxima e nítida.
+181|Manuais médicos do exército dos EUA, incluindo cuidados em condições difíceis.
+182|Modelos
+183|Mais
+184|Mais na biblioteca
+185|Mais modelos
+186|Mais resultados
+187|Sobretudo militar, muitas vezes sem acesso público
+188|Move o mapa para que o centro fique dentro de um país.
+189|A minha localização
+190|Natureza
+191|Nunca comas nada nem o uses como remédio só porque a app o reconheceu. As fotos não mostram todas as características e muitas espécies comestíveis têm sósias venenosas. Manda sempre verificar os cogumelos por um especialista.
+192|Novo
+193|Nenhum endereço Wi-Fi encontrado. Estás ligado a uma rede Wi-Fi ou o hotspot está ativo?
+194|Nenhum artigo encontrado na tua biblioteca.
+195|Nenhuma app de câmara encontrada
+196|Sem resultado claro
+197|Sem ligação aos servidores de download
+198|Nenhum servidor de download acessível
+199|Sem urgência
+200|Ainda não há locais de emergência carregados. Carrega-os para os países de que precisas – depois funcionam offline.
+201|Sem internet
+202|Ainda sem localização. O GPS funciona melhor ao ar livre – não precisa de internet.
+203|Ainda não há mapas offline
+204|Sem acesso público
+205|Sem registos nos dados de distribuição.
+206|Sem resultados
+207|Normal
+208|Espaço insuficiente: são precisos {0} MB
+209|Não encontrado
+210|Nota: os abrigos privados não constam de listas públicas. O teu município sabe que abrigo te está atribuído.
+211|Nada encontrado.
+212|Ainda não há nada
+213|Aviso e consentimento
+214|Aviso e responsabilidade
+215|Eletricidade e energia fora da rede: solar, biogás, fogões.
+216|Mapas offline
+217|No telemóvel
+218|No telemóvel ({0})
+219|Só há {0} livres no telemóvel e o ficheiro precisa de {1}. Tentar mesmo assim?
+220|Só há {0} livres e o modelo precisa de {1}. Tentar mesmo assim?
+221|Só há {0} livres e o modelo de reconhecimento precisa de {1}. Tentar mesmo assim?
+222|Abrir
+223|Abrir num navegador:
+224|Abrir definições
+225|Horário:
+226|Operador:
+227|Outro país
+228|Outros dispositivos na mesma rede Wi-Fi ou hotspot podem abrir a biblioteca num navegador.
+229|Vista geral
+230|Página não encontrada
+231|Pausar
+232|Em pausa
+233|Em pausa – abre a app para continuar
+234|Tel.
+235|Foto
+236|A foto será enviada
+237|Fotografar e identificar plantas, fungos e animais – sem internet.
+238|Locais
+239|Plantas, fungos e animais de um país, dos mais comuns para os menos – com espécies venenosas e perigosas, distribuição no mapa, artigos e IA.
+240|A preparar os mapas …
+241|A preparar {0} …
+242|A preparar …
+243|Privacidade
+244|Pergunta sobre a foto (opcional)
+245|Bastante certo
+246|Artigo aleatório
+247|Ler
+248|Ler na biblioteca
+249|Ler mais
+250|Ler e partilhar ficheiros ZIM – GPL-3.0
+251|A ler a pergunta …
+252|Pronto: {0}
+253|Reconhece cerca de 90 000 plantas, fungos, aves, insetos e outros animais de todo o mundo. O reconhecimento funciona totalmente no telemóvel. É descarregado uma vez um modelo de reconhecimento ({0}).
+254|Recomendado
+255|Registada em {0} países
+256|Registada em {0} países –
+257|Remover
+258|Reparação e culinária
+259|Guias de reparação com imagens para telemóveis, aparelhos, carros e casa.
+260|Resultados
+261|Retomar
+262|Tentar de novo
+263|Nova tentativa dentro de momentos …
+264|O Rucksack é uma ferramenta de autoajuda. O seu conteúdo – manual de emergência, Wikipédia e outras obras de referência, respostas da IA, reconhecimento de espécies e mapas – pode estar incompleto, desatualizado ou errado. A IA e o reconhecimento de espécies podem enganar-se.
+265|Deslizar para baixo
+266|Pesquisar
+267|Pesquisar (p. ex. Wikipédia, medicina, culinária)
+268|Pesquisar país
+269|Pesquisar em {0}
+270|Pesquisar espécie
+271|Pesquisa: “{0}”
+272|A pesquisar na biblioteca offline …
+273|Ver modelos
+274|Selecionar tudo em {0}
+275|Não selecionar nada
+276|Enviar
+277|O servidor não devolveu a parte pedida (HTTP {0}, {1})
+278|O servidor não suporta downloads parciais
+279|Configurar
+280|Configurar o assistente de IA
+281|Configurar o reconhecimento de espécies
+282|Definições
+283|Definições, idioma, aviso e responsabilidade
+284|Partilhar por Wi-Fi
+285|Versão curta (só introduções)
+286|Mostrar também a Wikipédia e outros livros em escuro quando o tema escuro estiver ativo.
+287|Pequeno
+288|Fontes
+289|Fontes e licenças
+290|Distribuição das espécies
+291|Dá-se preferência a espécies de {0} (local da foto ou a tua localização).
+292|Espécies em {0}
+293|Espécies em {0} segundo os dados de distribuição (observações desde 2000, GBIF), das mais comuns para as menos:
+294|Lista de espécies e nomes
+295|Reconhecimento de espécies
+296|Reconhecimento de espécies (BioCLIP 2)
+297|O reconhecimento de espécies não está instalado
+298|Reconhecimento de espécies pronto: fotografa e identifica plantas, fungos e animais.
+299|O reconhecimento de espécies só volta a funcionar depois de descarregares o modelo de novo.
+300|Reconhecimento de espécies – MIT
+301|Reconhecimento de espécies:
+302|Reconhecimento de espécies: sem resultado claro
+303|Espécies com observações desde 2000 (dados: GBIF.org), apenas espécies que o reconhecimento conhece. Uma espécie pode existir mesmo que falte aqui.
+304|Início
+305|Parar
+306|Parado.
+307|Armazenamento
+308|Guardar, conservar e preparar alimentos.
+309|Sistema
+310|Tirar foto
+311|Fala-me de {0} ({1}): como a reconheço, onde vive e é perigosa ou venenosa?
+312|Tamanho do texto
+313|Manuais
+314|A IA não conseguiu processar a pergunta (erro {0}).
+315|Não foi possível iniciar a função da Wikipédia.
+316|Não foi possível iniciar o servidor da Wikipédia.
+317|A app não substitui aconselhamento médico, formação em primeiros socorros nem a identificação de plantas e cogumelos por um especialista. Nunca comas nada só com base na app. Em caso de emergência, liga para o 112 se puderes.
+318|A app nunca contacta ninguém e não envia dados. Tudo funciona no teu dispositivo; a internet só é usada para os downloads que tu próprio inicias.
+319|O ficheiro descarregado está danificado ou incompleto. Descarrega-o de novo.
+320|O ficheiro está danificado. Apaga-o e descarrega-o de novo.
+321|O guia de viagem livre para países e cidades de todo o mundo.
+322|A introdução de cada artigo da Wikipédia em inglês. Ideal como fonte para a IA.
+323|A introdução de cada artigo. Ideal como fonte para a IA.
+324|O modelo de linguagem funciona diretamente no teu telemóvel. As tuas perguntas nunca saem do dispositivo. O teu telemóvel tem cerca de {0} GB de memória.
+325|O mapa ainda está a carregar …
+326|Não foi possível carregar o modelo. Talvez não haja memória livre suficiente – experimenta um modelo mais pequeno.
+327|Os modelos vêm do Hugging Face (licença Apache 2.0). Os modelos pequenos cometem mais erros – com a Wikipédia como fonte, as respostas ficam muito mais fiáveis.
+328|Não é possível ler a foto
+329|Não foi possível abrir a foto.
+330|A pergunta é demasiado longa para o modelo.
+331|Tema
+332|Depois mais {0}
+333|Provavelmente não há espaço livre suficiente no telemóvel ({0}).
+334|Este livro não está (ou já não está) no telemóvel.
+335|Esta página não existe em “{0}”.
+336|Dica: descarrega tudo por Wi-Fi enquanto tens internet. Depois a app funciona totalmente offline.
+337|Dica: o teu telemóvel também consegue executar {0}. Dá respostas claramente melhores.
+338|Dicas para bons resultados
+339|Para o chat
+340|Para o mapa
+341|Viagens e línguas
+342|Guias de viagem
+343|Tenta outra palavra ou uma mais curta.
+344|Tentar de novo
+345|Tentar outra fonte
+346|Liga a localização nas definições do telemóvel. O GPS também funciona sem internet. A app não envia a tua localização para lado nenhum.
+347|Incerto – compara as sugestões
+348|Atualizar
+349|Muito grande
+350|Muitíssimos locais carregados ({0}). O mapa pode ficar mais lento.
+351|Em espera
+352|À espera de Wi-Fi
+353|À espera de internet
+354|À espera de internet …
+355|Em espera …
+356|Aviso:
+357|O que se vê nesta foto?
+358|O que vive aqui?
+359|O que vive onde?
+360|Que espécie é esta? Como a reconheço e com que se pode confundir?
+361|Onde vive?
+362|Enquanto a app estiver aberta, o ecrã não se desliga – útil ao seguir instruções. Gasta mais bateria.
+363|Wikipédia como fonte
+364|Wikipédia como fonte (descarregar primeiro)
+365|Com urgência
+366|Sem a Wikipédia, a IA responde só de memória e os modelos pequenos erram muitas vezes. Com a versão curta da Wikipédia, as respostas ficam muito mais fiáveis.
+367|Sem imagens
+368|Sem autorização, a app não pode mostrar a tua localização.
+369|Mapa-múndi
+370|Mapa geral do mundo
+371|A escrever …
+372|Sim
+373|Sim, iniciar
+374|Não estás em Wi-Fi. O download tem {0} e pode gastar os teus dados móveis. Iniciar mesmo assim?
+375|Não estás em Wi-Fi. O download tem {0}. Iniciar mesmo assim?
+376|Não estás em Wi-Fi. Os mapas podem gastar os teus dados móveis.
+377|Podes apagar conteúdos em cada secção (Biblioteca, Mapa, Natureza, IA).
+378|Usas a app e segues as suas informações sob a tua própria responsabilidade e por tua conta e risco. Na medida permitida pela lei, exclui-se qualquer responsabilidade por danos resultantes da sua utilização.
+379|A tua biblioteca
+380|O teu telemóvel tem cerca de {0} GB de memória. Este modelo precisa de {1} GB – pode falhar ou ficar muito lento. Descarregar mesmo assim?
+381|A tua pergunta …
+382|cerca de {0} resultados
+383|aprox. {0}
+384|aprox. {0} · livre: {1}
+385|pesquisa de texto completo
+386|instalado: {0}
+387|sem pesquisa de texto completo
+388|espaço insuficiente (precisa de {0}, livre {1})
+389|na fila
+390|versão curta
+391|no total aprox. {0}
+392|utilizável pela IA
+393|sem imagens
+394|{0} ({1}) será apagado do telemóvel.
+395|{0} artigos
+396|{0} livro(s):
+397|{0} países em espera
+398|{0} livres de {1}
+399|{0} mapa(s) a descarregar
+400|{0} mapa(s):
+401|faltam {0} min
+402|{0} modelo(s) descarregado(s).
+403|{0} de {1}
+404|{0} locais · atualizado em
+405|{0} selecionados · {1}
+406|{0} espécies · das mais comuns para as menos
+407|{0} · precisa de {1} GB de memória
+408|{0}: a preparar …
+409|{0}{1}: {2} de {3}
+410|© contribuidores do OpenStreetMap, através da API Overpass – ODbL
+411|“Automático” segue o idioma do telemóvel.
+412|• Enquadra o ser vivo grande e nítido no centro – é analisado o quadrado central.\n• Plantas: flor ou folhas de perto. Cogumelos: de lado, com o pé e a parte de baixo do chapéu.\n• Em caso de dúvida, tira várias fotos de ângulos diferentes.
+413|⚠ O reconhecimento de imagens engana-se muitas vezes, sobretudo com plantas e fungos. Nunca comas plantas silvestres, cogumelos ou bagas com base nesta resposta.
+414|⚠ Atenção
+415|✓ Ativo
+416|✓ Já está no telemóvel
+417|✓ O ficheiro está bem
+418|✓ Reconhecimento de imagens instalado
+419|✓ Instalado
+420|✓ No telemóvel
+421|IA
+422|África
+423|Todas as ruas e caminhos, edifícios e locais importantes
+424|Além disso, cada edifício e todas as lojas, restaurantes, etc.
+425|Anfíbio
+426|Antártida
+427|Aracnídeo
+428|Aracnídeos
+429|Ásia
+430|Ave
+431|Aves
+432|Bunker
+433|Da Google, feito para telemóveis. De longe as melhores respostas desta seleção, quase tão rápido como o Qwen 2B.
+434|Perigosas
+435|Detalhado
+436|Drogaria
+437|Ponto de encontro de emergência
+438|Europa
+439|Peixe
+440|Para telemóveis com pouca memória. Melhor com a Wikipédia como fonte.
+441|Fungos
+442|Fungo
+443|Início
+444|Hospital
+445|Inseto
+446|Insetos
+447|Mamífero
+448|Mamíferos
+449|Animal marinho
+450|Máximo
+451|Molusco
+452|América do Norte
+453|Ilhas oceânicas
+454|Oceânia
+455|Outros
+456|Farmácia
+457|Localidades, estradas principais e secundárias, lagos e florestas
+458|Planta
+459|Plantas
+460|Réptil
+461|Répteis e anfíbios
+462|Abrigo
+463|América do Sul
+464|O mais inteligente desta seleção. Só para telemóveis potentes, responde mais devagar.
+465|Muito pequeno e rápido. Para perguntas simples, sobretudo com a Wikipédia como fonte.
+466|bagas venenosas
+467|bagas venenosas quando cruas
+468|pode ser perigoso
+469|pode ser perigoso – mantém a distância
+470|pode transmitir a doença de Chagas
+471|pode transmitir a febre da Crimeia-Congo
+472|pode transmitir a doença de Lyme
+473|pode transmitir a doença de Lyme e outras doenças
+474|pode transmitir a doença de Lyme e a encefalite transmitida por carraças
+475|pode transmitir dengue e outras doenças
+476|pode transmitir dengue, febre-amarela e zika
+477|pode transmitir doenças
+478|pode transmitir doenças e causar alergia à carne
+479|pode transmitir malária
+480|pode transmitir raiva
+481|pode transmitir a doença do sono
+482|lagarta – pelos urticantes dolorosos
+483|lagarta – pelos urticantes com veneno perigoso (hemorragias)
+484|lagarta – pelos urticantes muito dolorosos
+485|seiva cáustica – perigosa para os olhos
+486|cobra-coral – mordedura mortal
+487|perigoso
+488|mordedura perigosa
+489|mordedura perigosa – pode danificar os tecidos
+490|coices perigosos – mantém a distância
+491|picada perigosa
+492|picada perigosa (Irukandji)
+493|pelos urticantes perigosos
+494|picadas perigosas
+495|perigoso – mantém a distância
+496|perigoso – pode atacar pessoas
+497|perigoso, também em rios
+498|perigosamente venenoso – não tocar
+499|mortalmente venenoso
+500|mortalmente venenoso (danos nos rins, muitas vezes só dias depois)
+501|mortalmente venenoso (confunde-se com o alho-de-urso)
+502|mortalmente venenoso se ingerido
+503|mortalmente venenoso – evita tocar
+504|mortalmente venenoso – confunde-se com bolbos comestíveis
+505|pelos urticantes extremamente dolorosos
+506|extremamente venenoso
+507|muito venenoso
+508|muito venenoso (confunde-se com a genciana-amarela)
+509|muito venenoso (confunde-se com o alho-de-urso)
+510|muito venenoso (sementes)
+511|pele muito venenosa – não tocar
+512|muito venenoso – não tocar, nunca comer
+513|muito venenoso – a seiva queima a pele e os olhos, frutos venenosos
+514|mordedura mortal
+515|picada mortal
+516|mordedura com veneno mortal
+517|espinhos com veneno mortal
+518|veneno mortal – não tocar
+519|os machos têm um esporão venenoso
+520|a casca irrita muito a pele (crua)
+521|mordedura dolorosa
+522|picada dolorosa
+523|picadas dolorosas, risco de alergia
+524|venenoso
+525|venenoso (exceto a polpa vermelha)
+526|venenoso (exceto o fruto maduro)
+527|venenoso (confunde-se com o sabugueiro-negro)
+528|venenoso (confunde-se com o alho-de-urso)
+529|bagas venenosas
+530|bagas e folhas venenosas
+531|frutos venenosos
+532|seiva venenosa
+533|seiva venenosa, frutos que explodem
+534|secreção cutânea venenosa
+535|secreção cutânea venenosa – perigosa para animais de estimação
+536|secreção cutânea venenosa – lava as mãos depois de tocar
+537|pele venenosa – não tocar
+538|venenoso se ingerido
+539|venenoso quando cru
+540|venenoso – não tocar
+541|venenoso – danos nos rins
+542|venenoso – a seiva irrita muito a boca e a garganta
+543|o pólen causa alergias fortes
+544|cascavel – mordedura perigosa
+545|cascavel – mordedura mortal
+546|cascavel – mordedura venenosa
+547|a seiva causa queimaduras graves na pele ao sol
+548|a seiva causa queimaduras na pele ao sol
+549|serpente-marinha – muito venenosa
+550|serpente-marinha – mordedura mortal
+551|sementes mortalmente venenosas
+552|sementes venenosas
+553|erupção cutânea forte ao tocar
+554|naja-cuspideira – cospe veneno para os olhos
+555|naja-cuspideira – cospe veneno para os olhos, mordedura perigosa
+556|os pelos urticantes irritam muito a pele, os olhos e as vias respiratórias
+557|mordedura venenosa
+558|mordedura venenosa (viúva-negra)
+559|mordedura venenosa – pode danificar os tecidos
+560|serpente venenosa
+561|serpente venenosa – mordedura perigosa
+562|serpente venenosa – mordedura mortal
+563|serpente venenosa – mordedura mortal, muitas vezes à noite
+564|serpente venenosa – mordedura venenosa
+565|espinhos venenosos
+566|muito perigoso – mantém uma grande distância
+567|muito perigoso – afasta-te da margem da água
+568|picada muito dolorosa, mesmo morta na praia
+569|pelos urticantes muito dolorosos
+570|O manual de emergência e os nomes das espécies só existem em alemão e inglês, por isso aparecem aqui em inglês. Esta tradução foi feita com IA e pode conter erros.

@@ -1,0 +1,186 @@
+package app.rucksack.ui
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.Typeface
+import app.rucksack.core.tr
+import app.rucksack.maps.RegionDef
+import app.rucksack.places.Place
+import app.rucksack.places.PlaceKind
+import app.rucksack.places.PlaceSet
+import org.maplibre.android.style.expressions.Expression.eq
+import org.maplibre.android.style.expressions.Expression.get
+import org.maplibre.android.style.expressions.Expression.interpolate
+import org.maplibre.android.style.expressions.Expression.linear
+import org.maplibre.android.style.expressions.Expression.literal
+import org.maplibre.android.style.expressions.Expression.step
+import org.maplibre.android.style.expressions.Expression.stop
+import org.maplibre.android.style.expressions.Expression.zoom
+import org.maplibre.android.style.layers.FillLayer
+import org.maplibre.android.style.layers.LineLayer
+import org.maplibre.android.style.layers.Property
+import org.maplibre.android.style.layers.PropertyFactory
+import org.maplibre.android.style.layers.SymbolLayer
+import org.maplibre.android.maps.Style
+import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.geojson.Feature
+import org.maplibre.geojson.FeatureCollection
+import org.maplibre.geojson.MultiPolygon
+import org.maplibre.geojson.Point
+
+/** Eigene Ebenen auf der Karte: Notfall-Orte und die Verbreitung einer Art. */
+object MapLayers {
+    private const val PLACES = "rk-places"
+    private const val RANGE = "rk-range"
+    private const val RANGE_FILL = "rk-range-fill"
+    private const val RANGE_LINE = "rk-range-line"
+
+    fun layerId(k: PlaceKind) = "rk-place-${k.code}"
+    private fun iconId(k: PlaceKind) = "rk-icon-${k.code}"
+    val placeLayerIds: Array<String> get() = PlaceKind.entries.map { layerId(it) }.toTypedArray()
+
+    /** Symbol für eine Art von Ort: farbiger Kreis mit Zeichen. */
+    fun icon(k: PlaceKind, size: Int = 72): Bitmap {
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val r = size / 2f
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.color = Color.WHITE
+        c.drawCircle(r, r, r, p)
+        p.color = k.color
+        c.drawCircle(r, r, r * 0.86f, p)
+        p.color = Color.WHITE
+        when (k) {
+            PlaceKind.PHARMACY -> {
+                // Kreuz
+                val w = size * 0.13f
+                val l = size * 0.27f
+                c.drawRect(r - w, r - l, r + w, r + l, p)
+                c.drawRect(r - l, r - w, r + l, r + w, p)
+            }
+            PlaceKind.SHELTER -> {
+                // Internationales Zeichen des Zivilschutzes: blaues Dreieck auf Orange
+                p.color = 0xFF1A3D8F.toInt()
+                val path = Path()
+                val h = size * 0.30f
+                path.moveTo(r, r - h)
+                path.lineTo(r + h * 1.05f, r + h * 0.75f)
+                path.lineTo(r - h * 1.05f, r + h * 0.75f)
+                path.close()
+                c.drawPath(path, p)
+            }
+            else -> {
+                val letter = when (k) {
+                    PlaceKind.HOSPITAL -> "H"
+                    PlaceKind.CHEMIST -> tr("D", "C")
+                    PlaceKind.HELP -> "!"
+                    PlaceKind.BUNKER -> "B"
+                    else -> "?"
+                }
+                p.textSize = size * 0.5f
+                p.typeface = Typeface.DEFAULT_BOLD
+                p.textAlign = Paint.Align.CENTER
+                val y = r - (p.descent() + p.ascent()) / 2
+                c.drawText(letter, r, y, p)
+            }
+        }
+        return bmp
+    }
+
+    fun placeKey(setId: String, index: Int) = "$setId:$index"
+
+    fun findPlace(sets: List<PlaceSet>, key: String): Place? {
+        val id = key.substringBefore(':')
+        val i = key.substringAfter(':').toIntOrNull() ?: return null
+        return sets.firstOrNull { it.id == id }?.places?.getOrNull(i)
+    }
+
+    /**
+     * Orte einzeichnen bzw. aktualisieren. Nach jedem neuen Kartenstil nochmals aufrufen.
+     * Die Orte kommen als GeoJSON vom lokalen Kartenserver; MapLibre liest sie selbst ein
+     * (auch Hunderttausende Punkte, ohne den Speicher der App zu belasten).
+     */
+    fun showPlaces(style: Style, url: String, visible: Set<PlaceKind>, dark: Boolean) {
+        val src = style.getSourceAs<GeoJsonSource>(PLACES)
+        if (src == null) {
+            style.addSource(GeoJsonSource(PLACES, java.net.URI(url)))
+            for (k in PlaceKind.entries) style.addImage(iconId(k), icon(k))
+            // Wichtige Orte zuletzt, damit sie oben liegen
+            for (k in PlaceKind.entries.reversed()) {
+                val layer = SymbolLayer(layerId(k), PLACES)
+                    .withFilter(eq(get("k"), literal(k.code)))
+                    .withProperties(
+                        PropertyFactory.iconImage(iconId(k)),
+                        PropertyFactory.iconSize(interpolate(linear(), zoom(), stop(5, 0.32f), stop(10, 0.45f), stop(15, 0.6f))),
+                        PropertyFactory.iconAllowOverlap(false),
+                        PropertyFactory.textField(step(zoom(), literal(""), stop(13, get("n")))),
+                        PropertyFactory.textFont(arrayOf("Noto Sans Regular")),
+                        PropertyFactory.textSize(11f),
+                        PropertyFactory.textOffset(arrayOf(0f, 1.4f)),
+                        PropertyFactory.textAnchor(Property.TEXT_ANCHOR_TOP),
+                        PropertyFactory.textOptional(true),
+                        PropertyFactory.textColor(if (dark) "#E6E2D9" else "#2B2A26"),
+                        PropertyFactory.textHaloColor(if (dark) "#151513" else "#FFFFFF"),
+                        PropertyFactory.textHaloWidth(1.4f),
+                    )
+                layer.minZoom = k.minZoom
+                style.addLayer(layer)
+            }
+        } else {
+            src.setUri(url)
+        }
+        setVisible(style, visible)
+    }
+
+    fun setVisible(style: Style, visible: Set<PlaceKind>) {
+        for (k in PlaceKind.entries) {
+            style.getLayer(layerId(k))?.setProperties(
+                PropertyFactory.visibility(if (k in visible) Property.VISIBLE else Property.NONE),
+            )
+        }
+    }
+
+    /** Länder einfärben (Verbreitung einer Art). Unter den Ortsnamen, damit sie lesbar bleiben. */
+    fun showRange(style: Style, regions: List<RegionDef>) {
+        val features = regions.map { r ->
+            val polys = r.area.polygons.map { ring ->
+                val pts = (ring.indices step 2).map { Point.fromLngLat(ring[it], ring[it + 1]) }.toMutableList()
+                if (pts.isNotEmpty() && pts.first() != pts.last()) pts += pts.first()
+                listOf(pts)
+            }
+            Feature.fromGeometry(MultiPolygon.fromLngLats(polys))
+        }
+        val fc = FeatureCollection.fromFeatures(features)
+        val src = style.getSourceAs<GeoJsonSource>(RANGE)
+        if (src != null) {
+            src.setGeoJson(fc)
+            return
+        }
+        style.addSource(GeoJsonSource(RANGE, fc))
+        val fill = FillLayer(RANGE_FILL, RANGE).withProperties(
+            PropertyFactory.fillColor("#2E9E6A"),
+            PropertyFactory.fillOpacity(interpolate(linear(), zoom(), stop(2, 0.45f), stop(8, 0.2f))),
+        )
+        val line = LineLayer(RANGE_LINE, RANGE).withProperties(
+            PropertyFactory.lineColor("#1E7A50"),
+            PropertyFactory.lineWidth(1.2f),
+        )
+        val firstSymbol = style.layers.firstOrNull { it is SymbolLayer && !it.id.startsWith("rk-") }?.id
+        if (firstSymbol != null) {
+            style.addLayerBelow(fill, firstSymbol)
+            style.addLayerBelow(line, firstSymbol)
+        } else {
+            style.addLayer(fill)
+            style.addLayer(line)
+        }
+    }
+
+    fun hideRange(style: Style) {
+        style.getLayer(RANGE_FILL)?.let { style.removeLayer(it) }
+        style.getLayer(RANGE_LINE)?.let { style.removeLayer(it) }
+        style.getSource(RANGE)?.let { style.removeSource(it) }
+    }
+}

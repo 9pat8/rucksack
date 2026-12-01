@@ -1,0 +1,4063 @@
+[
+ {
+  "en": " (observations since 2000, GBIF)",
+  "de": " (Beobachtungen seit 2000, GBIF)",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": " (part {0}/{1})",
+  "de": " (Teil {0}/{1})",
+  "files": [
+   "PlacesUi.kt",
+   "MapDownloadService.kt"
+  ]
+ },
+ {
+  "en": " ({0} countries)",
+  "de": " ({0} Länder)",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": " and {0} more",
+  "de": " und {0} weitere",
+  "files": [
+   "Atlas.kt"
+  ]
+ },
+ {
+  "en": " of ",
+  "de": " von ",
+  "files": [
+   "FileDownloadService.kt",
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": " · ",
+  "de": " · noch ",
+  "files": [
+   "FileDownloadService.kt",
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": " · Emergency handbook",
+  "de": " · Notfall-Handbuch",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": " · approx. {0}",
+  "de": " · ca. {0}",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": " · part {0} of {1}",
+  "de": " · Teil {0} von {1}",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": " · {0} downloading",
+  "de": " · {0} im Download",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": " … and {0} more.",
+  "de": " … und {0} weitere.",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "%d h %d min left",
+  "de": "%d Std. %d Min.",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "(server is searching, may take 1–3 minutes)",
+  "de": "(Server sucht, kann 1–3 Minuten dauern)",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "< 1 min left",
+  "de": "< 1 Min.",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "A selection of the most important articles. Small, if little storage is free.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "AI answers can be wrong. For health and safety, always check the sources.",
+  "de": "KI-Antworten können falsch sein. Bei Gesundheit und Sicherheit immer die Quellen prüfen.",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "AI assistant",
+  "de": "KI-Assistent",
+  "files": [
+   "AiScreen.kt",
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "AI model: {0}",
+  "de": "KI-Modell: {0}",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "AI models",
+  "de": "KI-Modelle",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "About",
+  "de": "Über die App",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Add",
+  "de": "Hinzufügen",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Add content",
+  "de": "Inhalte hinzufügen",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Add maps",
+  "de": "Karten hinzufügen",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Agree and continue",
+  "de": "Zustimmen und weiter",
+  "files": [
+   "Consent.kt"
+  ]
+ },
+ {
+  "en": "All",
+  "de": "Alle",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "All articles in full, but without images.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "All countries, major cities and main roads. A good base so the map shows something everywhere.",
+  "de": "Alle Länder, grosse Städte und Hauptverbindungen. Gut als Grundlage, damit die Karte überall etwas zeigt.",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Appearance",
+  "de": "Darstellung",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Applies to the whole app, including articles and the emergency handbook.",
+  "de": "Gilt für die ganze App, auch für Artikel und das Notfall-Handbuch.",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Area too large for the phone's memory – please choose smaller countries",
+  "de": "Gebiet zu gross für den Arbeitsspeicher – bitte kleinere Länder wählen",
+  "files": [
+   "MapLibrary.kt"
+  ]
+ },
+ {
+  "en": "Articles in simple English: easy to read and much smaller.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Ask me something",
+  "de": "Frag mich etwas",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Ask the AI about it",
+  "de": "Die KI dazu fragen",
+  "files": [
+   "SpeciesUi.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Automatic",
+  "de": "Automatisch",
+  "files": [
+   "Consent.kt"
+  ]
+ },
+ {
+  "en": "Back",
+  "de": "Zurück",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Basics",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Books",
+  "de": "Bücher",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Browse all",
+  "de": "Alle durchsuchen",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Built in: {0} short guides for the outdoors and emergencies",
+  "de": "Eingebaut: {0} kurze Anleitungen für draussen und für Notfälle",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "C",
+  "de": "D",
+  "files": [
+   "MapLayers.kt"
+  ]
+ },
+ {
+  "en": "Cancel",
+  "de": "Abbrechen",
+  "files": [
+   "MapManager.kt",
+   "AiScreen.kt",
+   "PlacesUi.kt",
+   "Components.kt",
+   "WikiScreen.kt",
+   "MapScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Catalog not reachable. Are you online?",
+  "de": "Katalog nicht erreichbar. Bist du online?",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Check",
+  "de": "Prüfen",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Checking download …",
+  "de": "Download wird geprüft …",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Checking file … (a few minutes for large files)",
+  "de": "Datei wird geprüft … (bei grossen Dateien einige Minuten)",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Checking previous download … {0} %",
+  "de": "Bisherigen Download prüfen … {0} %",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "Checksum mismatch (piece {0})",
+  "de": "Prüfsumme falsch (Stück {0})",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "Choose a model",
+  "de": "Modell auswählen",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Choose country",
+  "de": "Land wählen",
+  "files": [
+   "SpeciesUi.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Clear",
+  "de": "Leeren",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Close",
+  "de": "Schliessen",
+  "files": [
+   "PlacesUi.kt",
+   "GuideView.kt",
+   "Consent.kt",
+   "SettingsScreen.kt",
+   "MapScreen.kt",
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Collapse",
+  "de": "Zuklappen",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Collection of medical handbooks for self-help.",
+  "de": "Sammlung medizinischer Handbücher für die Selbsthilfe.",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Common medicines: what for, how to take them, side effects (UK National Health Service).",
+  "de": "Gängige Medikamente: wofür, wie einnehmen, Nebenwirkungen (britischer Gesundheitsdienst).",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Complete with images",
+  "de": "Komplett mit Bildern",
+  "files": [
+   "KiwixCatalog.kt"
+  ]
+ },
+ {
+  "en": "Connecting …",
+  "de": "Verbindet …",
+  "files": [
+   "FileDownloadService.kt",
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Connection closed early",
+  "de": "Verbindung vorzeitig beendet",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "Content of the reference works – mostly CC BY-SA",
+  "de": "Inhalte der Nachschlagewerke – meist CC BY-SA",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Continent",
+  "de": "Kontinent",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Country",
+  "de": "Land",
+  "files": [
+   "PlacesUi.kt",
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Country borders – public domain",
+  "de": "Ländergrenzen – gemeinfrei",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Courses and learning material on many topics.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Current map view",
+  "de": "Aktueller Kartenausschnitt",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Currently not found in the catalog.",
+  "de": "Im Katalog gerade nicht gefunden.",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Custom area",
+  "de": "Eigener Ausschnitt",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Dark",
+  "de": "Dunkel",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Dark articles",
+  "de": "Artikel dunkel darstellen",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Data: OpenStreetMap",
+  "de": "Daten: OpenStreetMap",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Delete",
+  "de": "Löschen",
+  "files": [
+   "MapManager.kt",
+   "AiScreen.kt",
+   "PlacesUi.kt",
+   "WikiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Delete map?",
+  "de": "Karte löschen?",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Delete model?",
+  "de": "Modell löschen?",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Delete recognition model",
+  "de": "Erkennungsmodell löschen",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Delete recognition model?",
+  "de": "Erkennungsmodell löschen?",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Delete?",
+  "de": "Löschen?",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Detail level",
+  "de": "Detailstufe",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Dictionary",
+  "de": "Wörterbuch",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Dictionary with meanings, grammar and translations.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Diseases, injuries, medicines and anatomy from Wikipedia.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Diseases, injuries, medicines and anatomy from the English Wikipedia.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Distribution",
+  "de": "Verbreitung",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Distribution data",
+  "de": "Verbreitungsdaten",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Distribution on the map",
+  "de": "Verbreitung auf der Karte",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Distribution: ",
+  "de": "Verbreitung: ",
+  "files": [
+   "AiEngine.kt",
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Disused or abandoned",
+  "de": "Stillgelegt oder verlassen",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "Done",
+  "de": "Erledigt",
+  "files": [
+   "HomeScreen.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Download",
+  "de": "Herunterladen",
+  "files": [
+   "MapManager.kt",
+   "AiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Download (approx. {0})",
+  "de": "Herunterladen (ca. {0})",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Download ({0})",
+  "de": "Herunterladen ({0})",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Download Wikipedia",
+  "de": "Wikipedia herunterladen",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Download Wikipedia or other reference works.",
+  "de": "Lade Wikipedia oder andere Nachschlagewerke herunter.",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Download a language model that runs directly on your phone.",
+  "de": "Lade ein Sprachmodell herunter, das direkt auf dem Handy läuft.",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Download again",
+  "de": "Nochmals herunterladen",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Download anyway?",
+  "de": "Trotzdem herunterladen?",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Download area",
+  "de": "Ausschnitt herunterladen",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Download failed ({0}). Are you online? Try again later.",
+  "de": "Laden fehlgeschlagen ({0}). Bist du online? Später nochmals versuchen.",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "Download incomplete",
+  "de": "Download unvollständig",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "Download maps",
+  "de": "Karten herunterladen",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Download the world map and the countries you need.",
+  "de": "Lade die Weltkarte und die Länder herunter, die du brauchst.",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Download the world overview and the countries you need. After that the map works without internet.",
+  "de": "Lade die Weltkarte als Übersicht und die Länder, die du brauchst. Danach funktioniert die Karte ohne Internet.",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Download?",
+  "de": "Herunterladen?",
+  "files": [
+   "AiScreen.kt",
+   "WikiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Downloading",
+  "de": "Wird heruntergeladen",
+  "files": [
+   "AiScreen.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Downloading …",
+  "de": "Wird heruntergeladen …",
+  "files": [
+   "AiScreen.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Emergency & self-sufficiency",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Emergency handbook",
+  "de": "Notfall-Handbuch",
+  "files": [
+   "GuideView.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Emergency places",
+  "de": "Notfall-Orte",
+  "files": [
+   "PlacesUi.kt",
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "English",
+  "de": "Deutsch",
+  "files": [
+   "Lang.kt"
+  ]
+ },
+ {
+  "en": "Error ({0})",
+  "de": "Fehler ({0})",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Error while loading: {0}",
+  "de": "Fehler beim Laden: {0}",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Error: connection lost",
+  "de": "Fehler: Verbindung abgebrochen",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Error: not enough storage",
+  "de": "Fehler: zu wenig Speicher",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Error: {0}",
+  "de": "Fehler: {0}",
+  "files": [
+   "AiEngine.kt",
+   "MapManager.kt",
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Everything",
+  "de": "Alles",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Everything stays on your device: questions to the AI, photos, location and searches are not sent anywhere. The app never contacts anyone. Internet is only needed for downloads you start yourself.",
+  "de": "Alles bleibt auf deinem Gerät: Fragen an die KI, Fotos, Standort und Suchen werden nirgends hin gesendet. Die App kontaktiert niemanden. Internet braucht es nur für Downloads, die du selbst startest.",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Exactly the area currently visible on the map (roughly {0}).",
+  "de": "Genau den Bereich, der gerade auf der Karte zu sehen ist (grob {0}).",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "File cannot be opened: {0}",
+  "de": "Datei kann nicht geöffnet werden: {0}",
+  "files": [
+   "WikiLibrary.kt"
+  ]
+ },
+ {
+  "en": "File could not be renamed",
+  "de": "Datei konnte nicht umbenannt werden",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "File not available (HTTP {0})",
+  "de": "Datei nicht verfügbar (HTTP {0})",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "Finding the fastest servers …",
+  "de": "Sucht die schnellsten Server …",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "Finding water, treating it and making it drinkable.",
+  "de": "Wasser finden, aufbereiten und trinkbar machen.",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Finding your location …",
+  "de": "Standort wird gesucht …",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "First download a reference work, for example Wikipedia. The short version (introductions only) is the smallest and fully sufficient for the AI.",
+  "de": "Lade zuerst ein Nachschlagewerk herunter, zum Beispiel die deutsche Wikipedia. Die Kurzfassung (nur Einleitungen) ist am kleinsten und reicht für die KI völlig.",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "For example: “How do I make water safe to drink?”, “What helps with a bee sting?” or “Explain how a solar cell works.”",
+  "de": "Zum Beispiel: «Wie reinige ich Wasser zum Trinken?», «Was hilft bei einem Bienenstich?» oder «Erkläre mir, wie eine Solarzelle funktioniert.»",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Free on the phone",
+  "de": "Frei auf dem Handy",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Free textbooks, from mathematics to cooking.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Freely available recipes.",
+  "de": "Frei verfügbare Kochrezepte.",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "From gallery",
+  "de": "Aus der Galerie",
+  "files": [
+   "AiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "From the official Kiwix catalog. Everything is free.",
+  "de": "Aus dem offiziellen Kiwix-Katalog. Alles ist frei und kostenlos.",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Full-text search: “{0}”",
+  "de": "Volltextsuche: «{0}»",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "GBIF.org, observations since 2000 – CC BY / CC0 of the respective datasets",
+  "de": "GBIF.org, Beobachtungen seit 2000 – CC BY / CC0 der jeweiligen Datensätze",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Get",
+  "de": "Laden",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Get new edition ({0})",
+  "de": "Neue Ausgabe laden ({0})",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Health & first aid",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Historic site",
+  "de": "Historische Anlage",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "Home canning, step by step (US Department of Agriculture).",
+  "de": "Einmachen und Einkochen, Schritt für Schritt (US-Landwirtschaftsministerium).",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Hospitals, pharmacies, drugstores, shelters, bunkers and emergency meeting points from OpenStreetMap. A few MB per country.",
+  "de": "Spitäler, Apotheken, Drogerien, Schutzräume, Bunker und Notfalltreffpunkte aus OpenStreetMap. Pro Land wenige MB.",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "How it works: the image model BioCLIP 2 (Imageomics Institute, MIT license) compares the photo with about 90,000 species from around the world (iNaturalist); common species and species from the photo's country are preferred. It is often right, but it does not replace identification by an expert.",
+  "de": "So funktioniert es: Das Bildmodell BioCLIP 2 (Imageomics Institute, MIT-Lizenz) vergleicht das Foto mit rund 90 000 Arten aus aller Welt (iNaturalist); häufige Arten und Arten aus dem Land des Fotos werden bevorzugt. Die Erkennung liegt oft richtig, ersetzt aber keine Bestimmung durch Fachleute.",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Huge",
+  "de": "Riesig",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "I first look for matching articles in your offline library and cite them as sources.",
+  "de": "Ich suche dafür zuerst passende Artikel in deiner Offline-Bibliothek und nenne sie als Quellen.",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "I have read this notice and agree.",
+  "de": "Ich habe den Hinweis gelesen und bin einverstanden.",
+  "files": [
+   "Consent.kt"
+  ]
+ },
+ {
+  "en": "Identification failed: {0}",
+  "de": "Die Bestimmung ist fehlgeschlagen: {0}",
+  "files": [
+   "NatureEngine.kt"
+  ]
+ },
+ {
+  "en": "Identify nature",
+  "de": "Natur bestimmen",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Identify plants, fungi and animals by photo – about 90,000 species worldwide, offline.",
+  "de": "Pflanzen, Pilze und Tiere per Foto bestimmen – rund 90 000 Arten weltweit, offline.",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Identifying the species …",
+  "de": "Bestimmt die Art …",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Identifying …",
+  "de": "Wird bestimmt …",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "If this happens with many pages, the file may be damaged. You can check it under “Library”.",
+  "de": "Wenn das bei vielen Seiten passiert, ist die Datei vielleicht beschädigt. Unter «Bibliothek» kannst du sie prüfen.",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Image recognition could not be loaded.",
+  "de": "Die Bilderkennung konnte nicht geladen werden.",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Image recognition: send photos to the AI ({0})",
+  "de": "Bilderkennung: Fotos an die KI schicken ({0})",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Image recognition: {0}",
+  "de": "Bilderkennung: {0}",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Keep screen on",
+  "de": "Bildschirm anlassen",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Knots for rope, tent, boat and climbing.",
+  "de": "Knoten für Seil, Zelt, Boot und Klettern.",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Knowledge, maps, nature guide and AI – on your phone, without internet.",
+  "de": "Wissen, Karten, Naturführer und KI – auf deinem Handy, ohne Internet.",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Language",
+  "de": "Sprache",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Language models on the phone – MIT",
+  "de": "Sprachmodelle auf dem Handy – MIT",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Language models – Apache-2.0 or Gemma license",
+  "de": "Sprachmodelle – Apache-2.0 bzw. Gemma-Lizenz",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Large",
+  "de": "Gross",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Learning",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Library",
+  "de": "Wissen",
+  "files": [
+   "SettingsScreen.kt",
+   "HomeScreen.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Life after a disaster: shelter, hygiene, supplies.",
+  "de": "Leben nach einer Katastrophe: Unterkunft, Hygiene, Versorgung.",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Light",
+  "de": "Hell",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Likely",
+  "de": "Wahrscheinlich",
+  "files": [
+   "SpeciesTable.kt"
+  ]
+ },
+ {
+  "en": "Load a whole continent",
+  "de": "Ganzen Kontinent laden",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Load emergency places",
+  "de": "Notfall-Orte laden",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Load emergency places …",
+  "de": "Notfall-Orte laden …",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Load for my maps ({0})",
+  "de": "Für meine Karten laden ({0})",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Load more ({0} of {1})",
+  "de": "Mehr laden ({0} von {1})",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Loading image recognition …",
+  "de": "Lade Bilderkennung …",
+  "files": [
+   "AiEngine.kt",
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Loading {0}",
+  "de": "{0} wird geladen",
+  "files": [
+   "PlacesUi.kt",
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Loading {0} …",
+  "de": "Lade {0} …",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Loads all countries one after another. Depending on the continent this takes half an hour to several hours and needs Wi-Fi. Europe: about 300,000 places.",
+  "de": "Lädt alle Länder nacheinander. Das dauert je nach Kontinent eine halbe bis mehrere Stunden und braucht WLAN. Europa: etwa 300 000 Orte.",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Location cannot be shown.",
+  "de": "Standort kann nicht angezeigt werden.",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Location is off",
+  "de": "Standort ist ausgeschaltet",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Looking at the photo …",
+  "de": "Schaut sich das Foto an …",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Main page",
+  "de": "Startseite",
+  "files": [
+   "WikiScreen.kt",
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Manage maps",
+  "de": "Karten verwalten",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Map",
+  "de": "Karte",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Map data © OpenStreetMap contributors – ODbL",
+  "de": "Kartendaten © OpenStreetMap-Mitwirkende – ODbL",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Map data © OpenStreetMap contributors, prepared by Protomaps. Sizes are estimates; the exact size is known once the download has started. Borders: Natural Earth.",
+  "de": "Kartendaten © OpenStreetMap-Mitwirkende, aufbereitet von Protomaps. Die Grössen sind Schätzungen; die genaue Grösse steht nach dem Start des Downloads fest. Ländergrenzen: Natural Earth.",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Map downloads",
+  "de": "Karten-Downloads",
+  "files": [
+   "MapDownloadService.kt"
+  ]
+ },
+ {
+  "en": "Map source not reachable",
+  "de": "Kartenquelle nicht erreichbar",
+  "files": [
+   "MapLibrary.kt"
+  ]
+ },
+ {
+  "en": "Maps",
+  "de": "Karten",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Maybe there is no animal, plant or fungus in the photo, it is blurry, or the species is not in the list. Try a closer, sharper photo.",
+  "de": "Vielleicht ist kein Tier, keine Pflanze und kein Pilz zu sehen, das Foto ist unscharf, oder die Art ist nicht in der Liste. Versuche ein näheres, scharfes Foto.",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Medical handbooks of the US military, including care under difficult conditions.",
+  "de": "Medizinische Handbücher des US-Militärs, u.a. Versorgung unter schwierigen Bedingungen.",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Models",
+  "de": "Modelle",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "More",
+  "de": "Mehr",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "More in the library",
+  "de": "Mehr dazu in der Bibliothek",
+  "files": [
+   "GuideView.kt"
+  ]
+ },
+ {
+  "en": "More models",
+  "de": "Weitere Modelle",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "More results",
+  "de": "Weitere Treffer",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Mostly military, often not publicly accessible",
+  "de": "Meist militärisch, oft nicht öffentlich zugänglich",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "Move the map so that its centre is inside a country.",
+  "de": "Verschiebe die Karte so, dass die Mitte in einem Land liegt.",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "My location",
+  "de": "Mein Standort",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Nature",
+  "de": "Natur",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Never eat anything or use it as a remedy just because the app recognised it. Photos do not show every feature, and many edible species have poisonous look-alikes. Always have mushrooms checked by a mushroom expert.",
+  "de": "Nie etwas essen oder als Heilmittel verwenden, nur weil die App es erkannt hat. Fotos zeigen nicht alle Merkmale, und viele essbare Arten haben giftige Doppelgänger. Pilze immer von einer Pilzkontrolle oder Pilzberatung prüfen lassen.",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "New",
+  "de": "Neu",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "No Wi-Fi address found. Are you connected to Wi-Fi or is the hotspot on?",
+  "de": "Keine WLAN-Adresse gefunden. Bist du mit einem WLAN verbunden oder ist der Hotspot an?",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "No article found in your library.",
+  "de": "Kein Artikel in deiner Bibliothek gefunden.",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "No camera app found",
+  "de": "Keine Kamera-App gefunden",
+  "files": [
+   "AiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "No clear result",
+  "de": "Kein eindeutiges Ergebnis",
+  "files": [
+   "SpeciesTable.kt"
+  ]
+ },
+ {
+  "en": "No connection to the download servers",
+  "de": "Keine Verbindung zu den Download-Servern",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "No download server reachable",
+  "de": "Kein Download-Server erreichbar",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "No emergency department",
+  "de": "Ohne Notfallstation",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "No emergency places loaded yet. Load them for the countries you need – after that they work offline.",
+  "de": "Noch keine Notfall-Orte geladen. Lade sie für die Länder, die du brauchst – danach funktionieren sie offline.",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "No internet",
+  "de": "Kein Internet",
+  "files": [
+   "MapLibrary.kt"
+  ]
+ },
+ {
+  "en": "No location yet. GPS works best outdoors – it does not need internet.",
+  "de": "Noch kein Standort. Im Freien klappt es mit GPS am besten – das braucht kein Internet.",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "No offline maps yet",
+  "de": "Noch keine Offline-Karten",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "No public access",
+  "de": "Kein öffentlicher Zugang",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "No records in the distribution data.",
+  "de": "Keine Nachweise in den Verbreitungsdaten.",
+  "files": [
+   "Atlas.kt"
+  ]
+ },
+ {
+  "en": "No results",
+  "de": "Keine Treffer",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Normal",
+  "de": "Normal",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Not enough storage: needs {0} MB",
+  "de": "Zu wenig Speicher: braucht {0} MB",
+  "files": [
+   "MapLibrary.kt"
+  ]
+ },
+ {
+  "en": "Not found",
+  "de": "Nicht gefunden",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Note: private shelters are not publicly listed. Your municipality knows which shelter is assigned to you.",
+  "de": "Hinweis: Private Schutzräume sind nicht öffentlich verzeichnet. Welcher Schutzraum für dich vorgesehen ist, weiss deine Gemeinde.",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Nothing found.",
+  "de": "Nichts gefunden.",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Nothing here yet",
+  "de": "Noch nichts da",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Notice and consent",
+  "de": "Hinweis und Einverständnis",
+  "files": [
+   "Consent.kt"
+  ]
+ },
+ {
+  "en": "Notice and liability",
+  "de": "Hinweis und Haftung",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Off-grid power and energy: solar, biogas, cookstoves.",
+  "de": "Strom und Energie abseits des Netzes: Solar, Biogas, Kochherde.",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Offline maps",
+  "de": "Offline-Karten",
+  "files": [
+   "MapManager.kt",
+   "MapDownloadService.kt"
+  ]
+ },
+ {
+  "en": "On the phone",
+  "de": "Auf dem Handy",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "On the phone ({0})",
+  "de": "Auf dem Handy ({0})",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Only {0} free on the phone, the file needs {1}. Try anyway?",
+  "de": "Auf dem Handy sind nur noch {0} frei, die Datei braucht {1}. Trotzdem versuchen?",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Only {0} free, the model needs {1}. Try anyway?",
+  "de": "Nur noch {0} frei, das Modell braucht {1}. Trotzdem versuchen?",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Only {0} free, the recognition model needs {1}. Try anyway?",
+  "de": "Nur noch {0} frei, das Erkennungsmodell braucht {1}. Trotzdem versuchen?",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Open",
+  "de": "Öffnen",
+  "files": [
+   "HomeScreen.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Open in a browser:",
+  "de": "Im Browser öffnen:",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Open settings",
+  "de": "Einstellungen öffnen",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Opening hours: ",
+  "de": "Öffnungszeiten: ",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "Operator: ",
+  "de": "Betreiber: ",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "Other country",
+  "de": "Anderes Land",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Other devices on the same Wi-Fi or hotspot can open the library in a browser.",
+  "de": "Andere Geräte im gleichen WLAN oder Hotspot können die Bibliothek im Browser öffnen.",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Overview",
+  "de": "Übersicht",
+  "files": [
+   "MapLibrary.kt"
+  ]
+ },
+ {
+  "en": "Page not found",
+  "de": "Seite nicht gefunden",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Pause",
+  "de": "Pausieren",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Paused",
+  "de": "Pausiert",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Paused – open the app to continue",
+  "de": "Pausiert – öffne die App zum Fortsetzen",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Phone ",
+  "de": "Tel. ",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "Photo",
+  "de": "Foto",
+  "files": [
+   "AiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Photo will be sent",
+  "de": "Foto wird mitgeschickt",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Photograph and identify plants, fungi and animals – without internet.",
+  "de": "Pflanzen, Pilze und Tiere fotografieren und bestimmen – ohne Internet.",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Places",
+  "de": "Orte",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Plants, fungi and animals of a country, most common first – with poisonous and dangerous species, distribution on the map, articles and AI.",
+  "de": "Pflanzen, Pilze und Tiere eines Landes, häufigste zuerst – mit giftigen und gefährlichen Arten, Verbreitung auf der Karte, Artikel und KI.",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Preparing maps …",
+  "de": "Karten werden vorbereitet …",
+  "files": [
+   "MapDownloadService.kt"
+  ]
+ },
+ {
+  "en": "Preparing {0} …",
+  "de": "{0} wird vorbereitet …",
+  "files": [
+   "MapDownloadService.kt"
+  ]
+ },
+ {
+  "en": "Preparing …",
+  "de": "Wird vorbereitet …",
+  "files": [
+   "MapManager.kt",
+   "FileDownloadService.kt"
+  ]
+ },
+ {
+  "en": "Privacy",
+  "de": "Datenschutz",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Question about the photo (optional)",
+  "de": "Frage zum Foto (optional)",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Quite sure",
+  "de": "Ziemlich sicher",
+  "files": [
+   "SpeciesTable.kt"
+  ]
+ },
+ {
+  "en": "Random article",
+  "de": "Zufälliger Artikel",
+  "files": [
+   "WikiScreen.kt",
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Read",
+  "de": "Lesen",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Read in the library",
+  "de": "In der Bibliothek lesen",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Read more",
+  "de": "Nachlesen",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Reading and sharing ZIM files – GPL-3.0",
+  "de": "ZIM-Dateien lesen und teilen – GPL-3.0",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Reading the question …",
+  "de": "Liest die Frage …",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Ready: {0}",
+  "de": "Bereit: {0}",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Recognises about 90,000 plants, fungi, birds, insects and other animals from around the world. Recognition runs entirely on the phone. A recognition model is downloaded once ({0}).",
+  "de": "Erkennt rund 90 000 Pflanzen, Pilze, Vögel, Insekten und andere Tiere aus aller Welt. Die Erkennung läuft komplett auf dem Handy. Dafür wird einmalig ein Erkennungsmodell geladen ({0}).",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Recommended",
+  "de": "Empfohlen",
+  "files": [
+   "AiScreen.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Recorded in {0} countries",
+  "de": "Nachgewiesen in {0} Ländern",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Recorded in {0} countries – ",
+  "de": "Nachgewiesen in {0} Ländern – ",
+  "files": [
+   "Atlas.kt"
+  ]
+ },
+ {
+  "en": "Remove",
+  "de": "Entfernen",
+  "files": [
+   "MapManager.kt",
+   "AiScreen.kt",
+   "Components.kt"
+  ]
+ },
+ {
+  "en": "Repair & cooking",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Repair guides with pictures for phones, devices, cars and household.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Results",
+  "de": "Treffer",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Resume",
+  "de": "Fortsetzen",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Retry",
+  "de": "Erneut",
+  "files": [
+   "Components.kt"
+  ]
+ },
+ {
+  "en": "Retrying shortly …",
+  "de": "Neuer Versuch gleich …",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.",
+  "de": "Rucksack ist ein Hilfsmittel zur Selbsthilfe. Die Inhalte – Notfall-Handbuch, Wikipedia und andere Nachschlagewerke, Antworten der KI, Arterkennung und Karten – können unvollständig, veraltet oder falsch sein. Die KI und die Arterkennung können sich irren.",
+  "files": [
+   "Consent.kt"
+  ]
+ },
+ {
+  "en": "Scroll down",
+  "de": "Nach unten",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Search",
+  "de": "Suche",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Search (e.g. Wikipedia, medicine, cooking)",
+  "de": "Suchen (z.B. Wikipedia, Medizin, Kochen)",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Search country",
+  "de": "Land suchen",
+  "files": [
+   "MapManager.kt",
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Search in {0}",
+  "de": "Suchen in {0}",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Search species",
+  "de": "Art suchen",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Search: “{0}”",
+  "de": "Suche: «{0}»",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Searching the offline library …",
+  "de": "Sucht in der Offline-Bibliothek …",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "See models",
+  "de": "Modelle ansehen",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Select all in {0}",
+  "de": "Alle in {0} auswählen",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Select none",
+  "de": "Keine auswählen",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Send",
+  "de": "Senden",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Server did not return the requested part (HTTP {0}, {1})",
+  "de": "Server liefert keinen passenden Teil (HTTP {0}, {1})",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "Server does not support partial downloads",
+  "de": "Server unterstützt keine Teil-Downloads",
+  "files": [
+   "SegmentedDownload.kt"
+  ]
+ },
+ {
+  "en": "Set up",
+  "de": "Einrichten",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Set up AI assistant",
+  "de": "KI-Assistent einrichten",
+  "files": [
+   "SpeciesUi.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Set up species recognition",
+  "de": "Arterkennung einrichten",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Settings",
+  "de": "Einstellungen",
+  "files": [
+   "SettingsScreen.kt",
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Settings, language, notice and liability",
+  "de": "Einstellungen, Sprache, Hinweis und Haftung",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Share over Wi-Fi",
+  "de": "Im WLAN teilen",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Short version (introductions only)",
+  "de": "Kurzfassung (nur Einleitungen)",
+  "files": [
+   "KiwixCatalog.kt"
+  ]
+ },
+ {
+  "en": "Show Wikipedia and other books dark as well when the dark theme is on.",
+  "de": "Wikipedia und andere Bücher im dunklen Design ebenfalls dunkel anzeigen.",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Small",
+  "de": "Klein",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Sources",
+  "de": "Quellen",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Sources and licenses",
+  "de": "Quellen und Lizenzen",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Species distribution",
+  "de": "Verbreitung der Arten",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Species from {0} are preferred (photo location or your location).",
+  "de": "Arten aus {0} werden bevorzugt (Ort des Fotos oder Standort).",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Species in {0}",
+  "de": "Arten in {0}",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Species in {0} according to distribution data (observations since 2000, GBIF), most common first: ",
+  "de": "Arten in {0} laut Verbreitungsdaten (Beobachtungen seit 2000, GBIF), häufigste zuerst: ",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Species list and names",
+  "de": "Artenliste und Namen",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Species recognition",
+  "de": "Arterkennung",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Species recognition (BioCLIP 2)",
+  "de": "Arterkennung (BioCLIP 2)",
+  "files": [
+   "NatureEngine.kt"
+  ]
+ },
+ {
+  "en": "Species recognition is not installed",
+  "de": "Arterkennung ist nicht installiert",
+  "files": [
+   "NatureEngine.kt"
+  ]
+ },
+ {
+  "en": "Species recognition ready: photograph and identify plants, fungi and animals.",
+  "de": "Arterkennung bereit: Pflanzen, Pilze und Tiere fotografieren und bestimmen.",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Species recognition will only work again after you download the model again.",
+  "de": "Die Arterkennung funktioniert danach erst wieder, wenn du das Modell neu herunterlädst.",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Species recognition – MIT",
+  "de": "Arterkennung – MIT",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Species recognition: ",
+  "de": "Arterkennung: ",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Species recognition: no clear result",
+  "de": "Arterkennung: kein eindeutiges Ergebnis",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Species with observations since 2000 (data: GBIF.org), only species known to the recognition. A species may occur even if it is missing here.",
+  "de": "Arten mit Beobachtungen seit 2000 (Daten: GBIF.org), nur Arten, die die Arterkennung kennt. Eine Art kann auch vorkommen, wenn sie hier fehlt.",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Start",
+  "de": "Starten",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Stop",
+  "de": "Beenden",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Stopped.",
+  "de": "Abgebrochen.",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Storage",
+  "de": "Speicher",
+  "files": [
+   "SettingsScreen.kt",
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Storing, preserving and preparing food.",
+  "de": "Lebensmittel lagern, haltbar machen und zubereiten.",
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "System",
+  "de": "Wie Handy",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Take photo",
+  "de": "Foto aufnehmen",
+  "files": [
+   "AiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Tell me about {0} ({1}): how do I recognise it, where does it occur, and is it dangerous or poisonous?",
+  "de": "Erzähl mir über {0} ({1}): Woran erkenne ich die Art, wo kommt sie vor, und ist sie gefährlich oder giftig?",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "Text size",
+  "de": "Schriftgrösse",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Textbooks",
+  "de": "Lehrbücher",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "The AI could not process the question (error {0}).",
+  "de": "Die KI konnte die Frage nicht verarbeiten (Fehler {0}).",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "The Wikipedia feature could not be started.",
+  "de": "Die Wikipedia-Funktion konnte nicht gestartet werden.",
+  "files": [
+   "WikiLibrary.kt"
+  ]
+ },
+ {
+  "en": "The Wikipedia server could not start.",
+  "de": "Der Wikipedia-Server konnte nicht starten.",
+  "files": [
+   "WikiLibrary.kt"
+  ]
+ },
+ {
+  "en": "The app does not replace medical advice, first-aid training or an expert identification of plants and mushrooms. Never eat anything based on the app alone. In an emergency, call 112 if you can.",
+  "de": "Die App ersetzt keine ärztliche Beratung, keine Erste-Hilfe-Ausbildung und keine fachkundige Bestimmung von Pflanzen und Pilzen. Iss nie etwas allein aufgrund der App. Im Notfall wenn möglich den Notruf 112 wählen.",
+  "files": [
+   "Consent.kt"
+  ]
+ },
+ {
+  "en": "The app never contacts anyone and sends no data. Everything runs on your device; the internet is only used for downloads you start yourself.",
+  "de": "Die App kontaktiert niemanden und sendet keine Daten. Alles läuft auf deinem Gerät; das Internet wird nur für Downloads gebraucht, die du selbst startest.",
+  "files": [
+   "Consent.kt"
+  ]
+ },
+ {
+  "en": "The downloaded file is damaged or incomplete. Please download it again.",
+  "de": "Die heruntergeladene Datei ist beschädigt oder unvollständig. Bitte nochmals herunterladen.",
+  "files": [
+   "NatureEngine.kt"
+  ]
+ },
+ {
+  "en": "The file is damaged. Please delete it and download it again.",
+  "de": "Die Datei ist beschädigt. Bitte löschen und neu herunterladen.",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "The free travel guide for countries and cities worldwide.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "The introduction of every article of the English Wikipedia. Ideal as a source for the AI.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "The introduction of every article. Ideal as a source for the AI.",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "The language model runs directly on your phone. Your questions never leave the device. Your phone has about {0} GB of memory.",
+  "de": "Das Sprachmodell läuft direkt auf deinem Handy. Deine Fragen verlassen das Gerät nicht. Dein Handy hat etwa {0} GB Arbeitsspeicher.",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "The map is still loading …",
+  "de": "Die Karte lädt noch …",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "The model could not be loaded. Maybe there is not enough free memory – try a smaller model.",
+  "de": "Das Modell konnte nicht geladen werden. Vielleicht ist zu wenig Arbeitsspeicher frei – versuche ein kleineres Modell.",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "The models come from Hugging Face (Apache 2.0 license). Small models make more mistakes – with Wikipedia as a source the answers become much more reliable.",
+  "de": "Die Modelle stammen von Hugging Face (Apache-2.0-Lizenz). Kleine Modelle machen mehr Fehler – mit Wikipedia als Quelle werden die Antworten deutlich zuverlässiger.",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "The photo cannot be read",
+  "de": "Das Foto kann nicht gelesen werden",
+  "files": [
+   "NatureEngine.kt"
+  ]
+ },
+ {
+  "en": "The photo could not be opened.",
+  "de": "Das Foto konnte nicht geöffnet werden.",
+  "files": [
+   "NatureEngine.kt"
+  ]
+ },
+ {
+  "en": "The question is too long for the model.",
+  "de": "Die Frage ist zu lang für das Modell.",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Theme",
+  "de": "Design",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Then {0} more",
+  "de": "Danach noch {0} weitere",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "There is probably not enough free storage on the phone ({0}).",
+  "de": "Auf dem Handy ist dafür wahrscheinlich nicht genug Speicher frei ({0}).",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "This book is not (or no longer) on the phone.",
+  "de": "Dieses Buch ist nicht (mehr) auf dem Handy.",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "This page does not exist in “{0}”.",
+  "de": "Diese Seite gibt es in «{0}» nicht.",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Tip: download everything over Wi-Fi while you have internet. After that the app works completely offline.",
+  "de": "Tipp: Lade alles im WLAN herunter, solange du Internet hast. Danach funktioniert die App komplett offline.",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "Tip: your phone can also run {0}. It gives clearly better answers.",
+  "de": "Tipp: Auf deinem Handy läuft auch {0}. Es antwortet auf Deutsch deutlich besser.",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Tips for good results",
+  "de": "Tipps für gute Ergebnisse",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "To chat",
+  "de": "Zum Chat",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "To map",
+  "de": "Zur Karte",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Travel & language",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "Travel guides",
+  "de": "Reiseführer",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Try a different or shorter word.",
+  "de": "Versuche ein anderes oder kürzeres Wort.",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "Try again",
+  "de": "Nochmals versuchen",
+  "files": [
+   "PlacesUi.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Try another source",
+  "de": "Andere Quelle versuchen",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Turn on location in the phone settings. GPS also works without internet. The app does not send your location anywhere.",
+  "de": "Schalte den Standort in den Einstellungen des Handys ein. GPS funktioniert auch ohne Internet. Die App sendet deinen Standort nirgends hin.",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "Unsure – compare the suggestions",
+  "de": "Unsicher – vergleiche die Vorschläge",
+  "files": [
+   "SpeciesTable.kt"
+  ]
+ },
+ {
+  "en": "Update",
+  "de": "Aktualisieren",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Very large",
+  "de": "Sehr gross",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Very many places loaded ({0}). The map may become slower.",
+  "de": "Sehr viele Orte geladen ({0}). Die Karte kann dadurch langsamer werden.",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "Waiting",
+  "de": "Wartet",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Waiting for Wi-Fi",
+  "de": "Wartet auf WLAN",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Waiting for internet",
+  "de": "Wartet auf Internet",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Waiting for internet …",
+  "de": "Wartet auf Internet …",
+  "files": [
+   "FileDownloadService.kt"
+  ]
+ },
+ {
+  "en": "Waiting …",
+  "de": "Wartet …",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "Warning: ",
+  "de": "Warnung: ",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "What can be seen in this photo?",
+  "de": "Was ist auf diesem Foto zu sehen?",
+  "files": [
+   "AiEngine.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "What lives here?",
+  "de": "Was lebt hier?",
+  "files": [
+   "MapScreen.kt",
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "What lives where?",
+  "de": "Was lebt wo?",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "What species is this? How do I recognise it, and what can it be confused with?",
+  "de": "Was ist das für eine Art? Woran erkenne ich sie, und womit kann man sie verwechseln?",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Where does it occur?",
+  "de": "Wo kommt sie vor?",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "While the app is open, the screen stays on – handy when following instructions. Uses more battery.",
+  "de": "Solange die App offen ist, schaltet sich der Bildschirm nicht aus – praktisch beim Lesen einer Anleitung. Braucht mehr Akku.",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Wikipedia as source",
+  "de": "Wikipedia als Quelle",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Wikipedia as source (download first)",
+  "de": "Wikipedia als Quelle (erst herunterladen)",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "With emergency department",
+  "de": "Mit Notfallstation",
+  "files": [
+   "Places.kt"
+  ]
+ },
+ {
+  "en": "Without Wikipedia the AI answers from memory only, and small models are often wrong. With the short Wikipedia edition the answers become much more reliable.",
+  "de": "Ohne Wikipedia antwortet die KI nur aus dem Gedächtnis. Kleine Modelle liegen dabei oft daneben. Mit der Wikipedia-Kurzfassung (4,7 GB) werden die Antworten deutlich zuverlässiger.",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Without images",
+  "de": "Ohne Bilder",
+  "files": [
+   "KiwixCatalog.kt"
+  ]
+ },
+ {
+  "en": "Without permission the app cannot show your location.",
+  "de": "Ohne Erlaubnis kann die App den Standort nicht zeigen.",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "World map",
+  "de": "Weltkarte",
+  "files": [
+   "MapLibrary.kt"
+  ]
+ },
+ {
+  "en": "World overview map",
+  "de": "Weltkarte als Übersicht",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Writing …",
+  "de": "Schreibt …",
+  "files": [
+   "AiEngine.kt"
+  ]
+ },
+ {
+  "en": "Yes",
+  "de": "Ja",
+  "files": [
+   "MapManager.kt",
+   "AiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "Yes, start",
+  "de": "Ja, starten",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "You are not on Wi-Fi. The download is {0} and may use up your mobile data. Start anyway?",
+  "de": "Du bist nicht im WLAN. Der Download ist {0} gross und kann dein Datenvolumen aufbrauchen. Trotzdem starten?",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "You are not on Wi-Fi. The download is {0}. Start anyway?",
+  "de": "Du bist nicht im WLAN. Der Download ist {0} gross. Trotzdem starten?",
+  "files": [
+   "AiScreen.kt",
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "You are not on Wi-Fi. The maps may use up your mobile data.",
+  "de": "Du bist nicht im WLAN. Die Karten können dein Datenvolumen aufbrauchen.",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "You can delete content in each section (Library, Map, Nature, AI).",
+  "de": "Löschen kannst du Inhalte im jeweiligen Bereich (Wissen → Bibliothek, Karte, Natur, KI).",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "You use the app and follow its information on your own responsibility and at your own risk. To the extent permitted by law, no liability is accepted for any damage resulting from its use.",
+  "de": "Die Nutzung der App und das Befolgen ihrer Informationen erfolgen auf eigene Verantwortung und auf eigenes Risiko. Eine Haftung für Schäden, die aus der Nutzung entstehen, ist ausgeschlossen, soweit das Gesetz es zulässt.",
+  "files": [
+   "Consent.kt"
+  ]
+ },
+ {
+  "en": "Your library",
+  "de": "Deine Bibliothek",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "Your phone has about {0} GB of memory. This model needs {1} GB – it may crash or be very slow. Download anyway?",
+  "de": "Dein Handy hat etwa {0} GB Arbeitsspeicher. Für dieses Modell werden {1} GB empfohlen – es kann abstürzen oder sehr langsam sein. Trotzdem herunterladen?",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "Your question …",
+  "de": "Deine Frage …",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "about {0} results",
+  "de": "etwa {0} Treffer",
+  "files": [
+   "ZimWeb.kt"
+  ]
+ },
+ {
+  "en": "approx. {0}",
+  "de": "ca. {0}",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "approx. {0} · free: {1}",
+  "de": "ca. {0} · frei: {1}",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "full-text search",
+  "de": "Volltextsuche",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "installed: {0}",
+  "de": "vorhanden: {0}",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "no full-text search",
+  "de": "ohne Volltextsuche",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "not enough storage ({0} needed, {1} free)",
+  "de": "zu wenig Speicher ({0} nötig, {1} frei)",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "queued",
+  "de": "in der Warteschlange",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "short version",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "together approx. {0}",
+  "de": "zusammen ca. {0}",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "usable by the AI",
+  "de": "für KI nutzbar",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "without images",
+  "de": null,
+  "files": [
+   "Recommendations.kt"
+  ]
+ },
+ {
+  "en": "{0} ({1}) will be deleted from the phone.",
+  "de": "{0} ({1}) wird vom Handy gelöscht.",
+  "files": [
+   "MapManager.kt",
+   "AiScreen.kt",
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "{0} articles",
+  "de": "{0} Artikel",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "{0} book(s): ",
+  "de": "{0} Bibliothek(en): ",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "{0} countries waiting",
+  "de": "{0} Länder warten",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "{0} free of {1}",
+  "de": "{0} frei von {1}",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "{0} map(s) downloading",
+  "de": "{0} Karte(n) im Download",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "{0} map(s): ",
+  "de": "{0} Karte(n): ",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "{0} min left",
+  "de": "{0} Min.",
+  "files": [
+   "Downloads.kt"
+  ]
+ },
+ {
+  "en": "{0} model(s) downloaded.",
+  "de": "{0} Modell(e) heruntergeladen.",
+  "files": [
+   "HomeScreen.kt"
+  ]
+ },
+ {
+  "en": "{0} of {1}",
+  "de": "{0} von {1}",
+  "files": [
+   "MapManager.kt",
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "{0} places · as of ",
+  "de": "{0} Orte · Stand ",
+  "files": [
+   "PlacesUi.kt"
+  ]
+ },
+ {
+  "en": "{0} selected · {1}",
+  "de": "{0} ausgewählt · {1}",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "{0} species · most common first",
+  "de": "{0} Arten · häufigste zuerst",
+  "files": [
+   "SpeciesUi.kt"
+  ]
+ },
+ {
+  "en": "{0} · needs {1} GB of memory",
+  "de": "{0} · ab {1} GB Arbeitsspeicher",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "{0}: preparing …",
+  "de": "{0}: wird vorbereitet …",
+  "files": [
+   "MapScreen.kt"
+  ]
+ },
+ {
+  "en": "{0}{1}: {2} of {3}",
+  "de": "{0}{1}: {2} von {3}",
+  "files": [
+   "MapDownloadService.kt"
+  ]
+ },
+ {
+  "en": "© OpenStreetMap contributors, via the Overpass API – ODbL",
+  "de": "© OpenStreetMap-Mitwirkende, über die Overpass-API – ODbL",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "“Automatic” follows the phone's language.",
+  "de": "«Automatisch» folgt der Sprache des Handys.",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "• Fill the frame with the organism and keep it sharp – the square area in the centre is analysed.\n• Plants: flower or leaves up close. Mushrooms: from the side, with stem and underside of the cap.\n• If unsure, take several photos from different angles.",
+  "de": "• Das Lebewesen gross und scharf in die Bildmitte nehmen – ausgewertet wird der quadratische Ausschnitt in der Mitte.\n• Pflanzen: Blüte oder Blätter von nahem. Pilze: von der Seite, mit Stiel und Hutunterseite.\n• Bei Unsicherheit mehrere Fotos aus verschiedenen Blickwinkeln machen.",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "⚠ Image recognition is often wrong, especially with plants and fungi. Never eat wild plants, mushrooms or berries based on this answer.",
+  "de": "⚠ Die Bilderkennung irrt sich oft, besonders bei Pflanzen und Pilzen. Wilde Pflanzen, Pilze und Beeren nie aufgrund dieser Antwort essen.",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "⚠ Warning",
+  "de": "⚠ Achtung",
+  "files": [
+   "NatureScreen.kt"
+  ]
+ },
+ {
+  "en": "✓ Active",
+  "de": "✓ Aktiv",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "✓ Already on the phone",
+  "de": "✓ Bereits auf dem Handy",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "✓ File is OK",
+  "de": "✓ Datei ist in Ordnung",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "✓ Image recognition installed",
+  "de": "✓ Bilderkennung installiert",
+  "files": [
+   "AiScreen.kt"
+  ]
+ },
+ {
+  "en": "✓ Installed",
+  "de": "✓ Vorhanden",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "✓ On the phone",
+  "de": "✓ Auf dem Handy",
+  "files": [
+   "WikiScreen.kt"
+  ]
+ },
+ {
+  "en": "AI",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Africa",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "All roads and paths, important buildings and places",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Also every building and all shops, restaurants etc.",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Amphibian",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Antarctica",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Arachnid",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Arachnids",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Asia",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Bird",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Birds",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Bunker",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "By Google, built for phones. Clearly the best answers of this selection, about as fast as Qwen 2B.",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Dangerous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Detailed",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Drugstore",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Emergency meeting point",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Europe",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Fish",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "For phones with little memory. Better with Wikipedia as a source.",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Fungi",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Fungus",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Home",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Hospital",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Insect",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Insects",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Mammal",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Mammals",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Marine animal",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Maximum",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Mollusc",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "North America",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Ocean islands",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Oceania",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Other",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Pharmacy",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Places, main and minor roads, lakes and forests",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Plant",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Plants",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Reptile",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Reptiles & amphibians",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Shelter",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "South America",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "The smartest of this selection. Only for powerful phones, answers more slowly.",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "Very small and fast. For simple questions, especially with Wikipedia as a source.",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "berries poisonous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "berries poisonous when raw",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can be dangerous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can be dangerous – keep your distance",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit Chagas disease",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit Crimean-Congo fever",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit Lyme disease",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit Lyme disease and other diseases",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit Lyme disease and tick-borne encephalitis",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit dengue and other diseases",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit dengue, yellow fever and Zika",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit diseases",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit diseases and cause a meat allergy",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit malaria",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit rabies",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "can transmit sleeping sickness",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "caterpillar – painful stinging hairs",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "caterpillar – stinging hairs with dangerous venom (bleeding)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "caterpillar – very painful stinging hairs",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "caustic sap – dangerous for the eyes",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "coral snake – life-threatening bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous bite – may damage tissue",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous kicks – keep your distance",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous sting",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous sting (Irukandji)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous stinging hairs",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous stings",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous – keep your distance",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous – may attack people",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerous, also in rivers",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "dangerously venomous – do not touch",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "deadly poisonous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "deadly poisonous (kidney damage, often only days later)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "deadly poisonous (mistaken for wild garlic)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "deadly poisonous to eat",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "deadly poisonous – avoid touching",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "deadly poisonous – mistaken for edible bulbs",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "extremely painful stinging hairs",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "extremely poisonous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "highly poisonous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "highly poisonous (mistaken for great yellow gentian)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "highly poisonous (mistaken for wild garlic)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "highly poisonous (seeds)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "highly poisonous skin – do not touch",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "highly poisonous – do not touch, never eat",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "highly poisonous – sap burns skin and eyes, fruit poisonous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "life-threatening bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "life-threatening sting",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "life-threateningly venomous bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "life-threateningly venomous spines",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "life-threateningly venomous – do not touch",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "males have a venomous spur",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "nut shell strongly irritates the skin (raw)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "painful bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "painful sting",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "painful stings, risk of allergy",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous (except the red flesh)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous (except the ripe fruit)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous (mistaken for elderberry)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous (mistaken for wild garlic)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous berries",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous berries and leaves",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous fruit",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous sap",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous sap, exploding fruit",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous skin secretion",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous skin secretion – dangerous for pets",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous skin secretion – wash hands after touching",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous skin – do not touch",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous to eat",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous when raw",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous – do not touch",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous – kidney damage",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "poisonous – sap strongly irritates mouth and throat",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "pollen causes strong allergies",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "rattlesnake – dangerous bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "rattlesnake – life-threatening bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "rattlesnake – venomous bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "sap causes severe skin burns in sunlight",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "sap causes skin burns in sunlight",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "sea krait – highly venomous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "sea snake – life-threatening bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "seeds deadly poisonous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "seeds poisonous",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "severe skin rash on contact",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "spitting cobra – spits venom into the eyes",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "spitting cobra – spits venom into the eyes, dangerous bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "stinging hairs severely irritate skin, eyes and airways",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous bite (black widow)",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous bite – may damage tissue",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous snake",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous snake – dangerous bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous snake – life-threatening bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous snake – life-threatening bite, often at night",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous snake – venomous bite",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "venomous spines",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "very dangerous – keep a large distance",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "very dangerous – stay away from the water's edge",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "very painful sting, even when dead on the beach",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "very painful stinging hairs",
+  "de": null,
+  "files": [
+   "extras"
+  ]
+ },
+ {
+  "en": "The emergency handbook and the species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.",
+  "de": null,
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ }
+]
