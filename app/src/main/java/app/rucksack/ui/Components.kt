@@ -59,8 +59,19 @@ fun DownloadRow(d: DownloadInfo, onRetry: (() -> Unit)? = null, onCancel: () -> 
             TextButton(onClick = onCancel) { Text(if (d.failed) tr("Entfernen", "Remove") else tr("Abbrechen", "Cancel")) }
         }
         if (!d.failed) {
-            if (d.total > 0) LinearProgressIndicator(progress = { d.progress }, modifier = Modifier.fillMaxWidth())
+            if (d.total > 0) ProgressBar({ d.progress }, Modifier.fillMaxWidth())
             else LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         }
     }
+}
+
+/** Fortschrittsbalken ohne den Punkt am Ende und ohne Lücke (Material 3 zeichnet sonst beides) */
+@androidx.compose.runtime.Composable
+fun ProgressBar(progress: () -> Float, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
+    androidx.compose.material3.LinearProgressIndicator(
+        progress = progress,
+        modifier = modifier,
+        gapSize = 0.dp,
+        drawStopIndicator = {},
+    )
 }

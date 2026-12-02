@@ -4269,5 +4269,33 @@
   "files": [
    "0.12.0"
   ]
+ },
+ {
+  "en": "Delete maps?",
+  "de": "Karten löschen?",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Delete {0} maps ({1})",
+  "de": "{0} Karten löschen ({1})",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "Select",
+  "de": "Auswählen",
+  "files": [
+   "MapManager.kt"
+  ]
+ },
+ {
+  "en": "{0} maps ({1}) will be deleted from the phone: ",
+  "de": "{0} Karten ({1}) werden vom Handy gelöscht: ",
+  "files": [
+   "MapManager.kt"
+  ]
  }
 ]

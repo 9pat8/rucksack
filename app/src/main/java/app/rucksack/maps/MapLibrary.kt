@@ -166,8 +166,11 @@ class MapLibrary(private val ctx: Context) {
         _version.value = server.version
     }
 
-    fun delete(file: MapFile) {
-        for (f in file.files) {
+    fun delete(file: MapFile) = deleteAll(listOf(file))
+
+    /** Mehrere Karten löschen, danach nur einmal neu einlesen */
+    fun deleteAll(list: List<MapFile>) {
+        for (file in list) for (f in file.files) {
             f.delete()
             File(dir, f.nameWithoutExtension + ".json").delete()
         }

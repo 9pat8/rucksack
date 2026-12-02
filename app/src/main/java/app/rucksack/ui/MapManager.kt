@@ -2,6 +2,10 @@
 
 package app.rucksack.ui
 
+import androidx.compose.foundation.layout.Box
+
+import androidx.compose.foundation.combinedClickable
+
 import app.rucksack.core.tr
 import app.rucksack.maps.continentLabel
 
@@ -82,6 +86,10 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
     val selected = remember { mutableStateListOf<String>() }
     var confirm by remember { mutableStateOf<String?>(null) }
     var toDelete by remember { mutableStateOf<MapFile?>(null) }
+    // Mehrfachauswahl zum Löschen
+    var selecting by remember { mutableStateOf(false) }
+    val marked = remember { androidx.compose.runtime.mutableStateListOf<String>() }
+    var deleteMarked by remember { mutableStateOf(false) }
 
     val langCode = app.rucksack.core.Lang.code
     val collator = remember(langCode) { Collator.getInstance(Locale(langCode)) }
@@ -149,10 +157,40 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
             }
 
             if (files.isNotEmpty()) {
-                item { SectionTitle(tr("Auf dem Handy (${formatBytes(files.sumOf { it.bytes })})", "On the phone (${formatBytes(files.sumOf { it.bytes })})")) }
-                items(files, key = { "file-" + it.id }) { f ->
+                item {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
+                        Box(Modifier.weight(1f)) {
+                            SectionTitle(tr("Auf dem Handy (${formatBytes(files.sumOf { it.bytes })})", "On the phone (${formatBytes(files.sumOf { it.bytes })})"))
+                        }
+                        if (selecting) {
+                            TextButton(onClick = {
+                                if (marked.size == files.size) marked.clear() else { marked.clear(); marked.addAll(files.map { it.id }) }
+                            }) { Text(tr("Alle", "All")) }
+                            TextButton(onClick = { selecting = false; marked.clear() }) { Text(tr("Fertig", "Done")) }
+                        } else {
+                            TextButton(onClick = { selecting = true }) { Text(tr("Auswählen", "Select")) }
+                        }
+                    }
+                }
+                if (selecting && marked.isNotEmpty()) {
+                    item {
+                        val bytes = files.filter { it.id in marked }.sumOf { it.bytes }
+                        Button(onClick = { deleteMarked = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text(tr("${marked.size} Karten löschen (${formatBytes(bytes)})", "Delete ${marked.size} maps (${formatBytes(bytes)})"))
+                        }
+                    }
+                }
+                items(files, key = { "file-" + it.id }) { f ->
+                    val toggle = { if (f.id in marked) marked.remove(f.id) else marked.add(f.id) }
+                    Row(
+                        Modifier.fillMaxWidth().combinedClickable(
+                            onClick = { if (selecting) toggle() },
+                            onLongClick = { selecting = true; if (f.id !in marked) marked.add(f.id) },
+                        ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (selecting) Checkbox(checked = f.id in marked, onCheckedChange = { toggle() })
+                        Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                             Text(f.name, fontWeight = FontWeight.Medium)
                             Text(
                                 "${f.detail} · ${formatBytes(f.bytes)}",
@@ -160,7 +198,7 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        TextButton(onClick = { toDelete = f }) { Text(tr("Löschen", "Delete")) }
+                        if (!selecting) TextButton(onClick = { toDelete = f }) { Text(tr("Löschen", "Delete")) }
                     }
                 }
             }
@@ -340,6 +378,30 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
         )
     }
 
+    if (deleteMarked) {
+        val list = files.filter { it.id in marked }
+        val bytes = list.sumOf { it.bytes }
+        AlertDialog(
+            onDismissRequest = { deleteMarked = false },
+            title = { Text(tr("Karten löschen?", "Delete maps?")) },
+            text = {
+                Text(
+                    tr("${list.size} Karten (${formatBytes(bytes)}) werden vom Handy gelöscht: ", "${list.size} maps (${formatBytes(bytes)}) will be deleted from the phone: ") +
+                        list.joinToString(", ") { it.name },
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    lib.deleteAll(list)
+                    marked.clear()
+                    selecting = false
+                    deleteMarked = false
+                }) { Text(tr("Löschen", "Delete")) }
+            },
+            dismissButton = { TextButton(onClick = { deleteMarked = false }) { Text(tr("Abbrechen", "Cancel")) } },
+        )
+    }
+
     toDelete?.let { f ->
         AlertDialog(
             onDismissRequest = { toDelete = null },
@@ -382,7 +444,7 @@ private fun JobRow(j: MapJob) {
             TextButton(onClick = { lib.remove(j) }) { Text(tr("Entfernen", "Remove")) }
         }
         when (j.state) {
-            JobState.DOWNLOADING -> LinearProgressIndicator(progress = { j.progress }, modifier = Modifier.fillMaxWidth())
+            JobState.DOWNLOADING -> ProgressBar({ j.progress }, Modifier.fillMaxWidth())
             JobState.PLANNING -> LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
             else -> {}
         }

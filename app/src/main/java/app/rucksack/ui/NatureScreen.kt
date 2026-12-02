@@ -376,7 +376,7 @@ private fun HitCard(h: SpeciesHit, article: RagSource?) {
             }
             Text(percent(h.probability), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         }
-        LinearProgressIndicator(progress = { h.probability }, modifier = Modifier.fillMaxWidth())
+        ProgressBar({ h.probability }, Modifier.fillMaxWidth())
         if (s.danger.isNotBlank()) {
             Text("⚠ ${s.dangerText}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.error)
         }

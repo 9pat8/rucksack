@@ -13,8 +13,13 @@ android {
         applicationId = "app.rucksack"
         minSdk = 29
         targetSdk = 36
-        versionCode = 18
-        versionName = "0.12.0"
+        versionCode = 19
+        versionName = "0.13.0"
+
+        // Fertige Notfall-Orte pro Land (GitHub-Release «places», siehe tools/places/README.md).
+        // Leer = nur die öffentlichen Overpass-Server. Setzen mit -PplacesUrl=… oder in gradle.properties.
+        val placesUrl = (project.findProperty("placesUrl") as String?)?.trimEnd('/') ?: ""
+        buildConfigField("String", "PLACES_URL", "\"$placesUrl\"")
 
         ndk {
             abiFilters += listOf("arm64-v8a")

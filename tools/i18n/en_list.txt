@@ -599,3 +599,7 @@
 598|House number not found. Only maps with the detail level “Maximum” contain house numbers.
 599|Download failed ({0}). The public servers are often overloaded – try again later.
 600|Only partly loaded – the servers were overloaded. Tap “Update” again later.
+601|Delete maps?
+602|Delete {0} maps ({1})
+603|Select
+604|{0} maps ({1}) will be deleted from the phone: 

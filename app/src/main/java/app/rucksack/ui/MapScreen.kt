@@ -378,7 +378,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                     fontWeight = FontWeight.SemiBold,
                 )
                 if (running.total > 0) {
-                    LinearProgressIndicator(progress = { running.progress }, modifier = Modifier.fillMaxWidth())
+                    ProgressBar({ running.progress }, Modifier.fillMaxWidth())
                     Text(tr("${formatBytes(running.done)} von ${formatBytes(running.total)}", "${formatBytes(running.done)} of ${formatBytes(running.total)}"), style = MaterialTheme.typography.bodySmall)
                 } else {
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth())

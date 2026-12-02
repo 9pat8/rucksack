@@ -81,10 +81,7 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
         InfoCard {
             Text(tr("Speicher", "Storage"), fontWeight = FontWeight.SemiBold)
             if (total > 0) {
-                LinearProgressIndicator(
-                    progress = { (1f - free.toFloat() / total).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                ProgressBar({ (1f - free.toFloat() / total).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
             }
             Text(tr("${formatBytes(free)} frei von ${formatBytes(total)}", "${formatBytes(free)} free of ${formatBytes(total)}"), style = MaterialTheme.typography.bodySmall)
         }

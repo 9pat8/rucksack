@@ -599,3 +599,7 @@
 598|Número no encontrado. Solo los mapas con el nivel de detalle «Máximo» contienen números de casa.
 599|La descarga falló ({0}). Los servidores públicos suelen estar saturados: inténtalo más tarde.
 600|Cargado solo en parte: los servidores estaban saturados. Pulsa «Actualizar» de nuevo más tarde.
+601|¿Borrar mapas?
+602|Borrar {0} mapas ({1})
+603|Seleccionar
+604|Se borrarán del teléfono {0} mapas ({1}): 

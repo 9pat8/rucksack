@@ -107,7 +107,7 @@ fun MapSearchPanel(
                     tr("Suchindex wird erstellt: ${b.name} (${(b.progress * 100).toInt()} %)", "Building search index: ${b.name} (${(b.progress * 100).toInt()} %)"),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                LinearProgressIndicator(progress = { b.progress }, modifier = Modifier.fillMaxWidth())
+                ProgressBar({ b.progress }, Modifier.fillMaxWidth())
             }
             when {
                 !hasMaps -> Hint(tr("Für die Suche zuerst eine Karte herunterladen.", "Download a map first to search it."))

@@ -35,6 +35,24 @@ class PlacesTest {
     }
 
     @Test
+    fun preparedCountryFile() {
+        // Datei aus tools/places/build_places.py (gzip, gleiches Format wie Overpass)
+        Lang.select(Lang.Choice.DE)
+        val found = LinkedHashMap<String, Place>()
+        java.util.zip.GZIPInputStream(javaClass.getResourceAsStream("/places_LI.json.gz")!!).use {
+            PlaceParser.parseOverpass(it) { key, p -> found[key] = p }
+        }
+        val kinds = found.values.groupingBy { it.kind }.eachCount()
+        assertTrue(found.size.toString(), found.size > 300)
+        assertTrue(kinds.toString(), kinds.getValue(PlaceKind.HOSPITAL) >= 2)
+        assertTrue(kinds.toString(), kinds.getValue(PlaceKind.AED) >= 20)
+        assertTrue(kinds.toString(), kinds.getValue(PlaceKind.PHARMACY) >= 5)
+        // Wege und Relationen haben einen Mittelpunkt
+        assertTrue(found.keys.any { it.startsWith("w") || it.startsWith("way") })
+        assertTrue(found.values.all { it.lat in 46.9..47.4 && it.lon in 9.3..9.8 })
+    }
+
+    @Test
     fun kinds() {
         Lang.select(Lang.Choice.DE)
         assertEquals(PlaceKind.SHELTER, PlaceParser.kindOf(mapOf("amenity" to "shelter", "shelter_type" to "bomb_shelter")))

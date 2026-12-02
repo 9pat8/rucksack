@@ -427,6 +427,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     }
 
     private fun fetch(r: RegionDef) {
+        if (fetchPrepared(r)) return
         val parts: List<DoubleArray?> = PlaceParser.tiles(r) ?: listOf(null)
         val found = LinkedHashMap<String, Place>()
         var bytes = 0L
@@ -451,13 +452,51 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
             }
             return
         }
-        val set = PlaceSet(r.id, r.name, System.currentTimeMillis(), found.values.toList(), partial = failed > 0)
-        val tmp = File(dir, "${r.id}.tmp")
+        save(PlaceSet(r.id, r.name, System.currentTimeMillis(), found.values.toList(), partial = failed > 0))
+    }
+
+    private fun save(set: PlaceSet) {
+        val tmp = File(dir, "${set.id}.tmp")
         tmp.writeText(PlaceParser.toJson(set))
-        tmp.renameTo(fileFor(r.id))
-        _sets.update { l -> (l.filter { it.id != r.id } + set).sortedBy { it.name } }
-        _status.update { it - r.id }
+        tmp.renameTo(fileFor(set.id))
+        _sets.update { l -> (l.filter { it.id != set.id } + set).sortedBy { it.name } }
+        _status.update { it - set.id }
         writeMapFile()
+    }
+
+    /**
+     * Fertig vorbereitete Datei für das ganze Land holen (eine kleine Datei pro Land, monatlich aus
+     * OpenStreetMap erstellt). Schont die Overpass-Server und ist viel schneller. false = nicht vorhanden.
+     */
+    private fun fetchPrepared(r: RegionDef): Boolean {
+        val base = placesUrl
+        if (base.isBlank() || r.iso.length != 2) return false
+        _status.update { it + (r.id to Status.Running(0, 1, 1)) }
+        try {
+            val c = URL("$base/${r.iso.uppercase()}.json.gz").openConnection() as HttpURLConnection
+            c.connectTimeout = 20_000
+            c.readTimeout = 60_000
+            c.instanceFollowRedirects = true
+            c.setRequestProperty("User-Agent", USER_AGENT)
+            if (c.responseCode != 200) {
+                Log.i(TAG, "Keine fertige Datei für ${r.iso}: HTTP ${c.responseCode}")
+                c.disconnect()
+                return false
+            }
+            val found = LinkedHashMap<String, Place>()
+            CountingStream(c.inputStream) { b -> _status.update { it + (r.id to Status.Running(b, 1, 1)) } }.use { raw ->
+                java.util.zip.GZIPInputStream(raw).use { PlaceParser.parseOverpass(it) { key, p -> found[key] = p } }
+            }
+            c.disconnect()
+            if (found.isEmpty()) return false
+            save(PlaceSet(r.id, r.name, System.currentTimeMillis(), found.values.toList()))
+            return true
+        } catch (e: InterruptedException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Fertige Datei ${r.iso}", e)
+            return false
+        }
     }
 
     @Volatile
@@ -581,7 +620,10 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     companion object {
         private const val TAG = "Places"
         // Öffentliche Overpass-Server; bei Überlastung der nächste
-        private const val USER_AGENT = "Rucksack-Android/0.12 (offline emergency app)"
+        private const val USER_AGENT = "Rucksack-Android/0.13 (offline emergency app)"
+        /** Adresse der fertigen Länderdateien (leer = keine); für Tests änderbar */
+        @Volatile
+        internal var placesUrl: String = app.rucksack.BuildConfig.PLACES_URL
         private val SERVERS = listOf(
             "https://overpass-api.de/api/interpreter",
             "https://maps.mail.ru/osm/tools/overpass/api/interpreter",

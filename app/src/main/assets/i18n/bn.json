@@ -599,5 +599,9 @@
 "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "যেমন “Laufen”, “Bahnhofstrasse 12” বা “ফার্মেসি”",
 "House number not found. Only maps with the detail level “Maximum” contain house numbers.": "বাড়ির নম্বর পাওয়া যায়নি। শুধু “সর্বোচ্চ” বিস্তারিত স্তরের মানচিত্রে বাড়ির নম্বর থাকে।",
 "Download failed ({0}). The public servers are often overloaded – try again later.": "ডাউনলোড ব্যর্থ ({0})। সার্বজনীন সার্ভারগুলো প্রায়ই ব্যস্ত থাকে – পরে আবার চেষ্টা করুন।",
-"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "শুধু আংশিক লোড হয়েছে – সার্ভার ব্যস্ত ছিল। পরে আবার “আপডেট করুন” চাপুন।"
+"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "শুধু আংশিক লোড হয়েছে – সার্ভার ব্যস্ত ছিল। পরে আবার “আপডেট করুন” চাপুন।",
+"Delete maps?": "ম্যাপ মুছবেন?",
+"Delete {0} maps ({1})": "{0}টি ম্যাপ মুছুন ({1})",
+"Select": "বাছাই করুন",
+"{0} maps ({1}) will be deleted from the phone: ": "{0}টি ম্যাপ ({1}) ফোন থেকে মুছে ফেলা হবে: "
 }

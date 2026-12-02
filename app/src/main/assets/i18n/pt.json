@@ -599,5 +599,9 @@
 "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "p. ex. «Laufen», «Bahnhofstrasse 12» ou «farmácia»",
 "House number not found. Only maps with the detail level “Maximum” contain house numbers.": "Número de porta não encontrado. Só os mapas com o nível de detalhe «Máximo» contêm números de porta.",
 "Download failed ({0}). The public servers are often overloaded – try again later.": "O download falhou ({0}). Os servidores públicos estão muitas vezes sobrecarregados – tenta mais tarde.",
-"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "Carregado só em parte – os servidores estavam sobrecarregados. Toca em «Atualizar» mais tarde."
+"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "Carregado só em parte – os servidores estavam sobrecarregados. Toca em «Atualizar» mais tarde.",
+"Delete maps?": "Apagar mapas?",
+"Delete {0} maps ({1})": "Apagar {0} mapas ({1})",
+"Select": "Selecionar",
+"{0} maps ({1}) will be deleted from the phone: ": "{0} mapas ({1}) serão apagados do telemóvel: "
 }

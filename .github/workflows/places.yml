@@ -1,0 +1,58 @@
+# Notfall-Orte für alle Länder einmal im Monat vorbereiten und als Release «places» veröffentlichen.
+# Kostenlos bei öffentlichen Repos. Die App lädt danach pro Land eine kleine Datei von hier
+# statt jedes Handy einzeln die überlasteten Overpass-Server zu fragen.
+name: places
+
+on:
+  schedule:
+    - cron: "17 3 2 * *"   # am 2. jedes Monats
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: places
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release «places» anlegen (falls nötig)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view places -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create places -R "$GITHUB_REPOSITORY" --title "Notfall-Orte (OpenStreetMap)" \
+              --notes "Wird monatlich neu erstellt. Daten © OpenStreetMap-Mitwirkende, ODbL. Quelle: Geofabrik-Auszüge." --latest=false
+
+  build:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3   # Geofabrik schonen
+      matrix:
+        part: [europe, asia, africa, north-america, south-america, central-america, australia-oceania, russia]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Platz schaffen
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+          pip install "osmium>=4"
+      - name: Orte filtern
+        run: |
+          python3 tools/places/build_places.py --part ${{ matrix.part }} \
+            --regions app/src/main/assets/maps/regions.json --out out --tmp "$RUNNER_TEMP/osm"
+      - name: Hochladen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la out
+          gh release upload places out/*.json.gz -R "$GITHUB_REPOSITORY" --clobber

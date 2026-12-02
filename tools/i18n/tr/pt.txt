@@ -599,3 +599,7 @@
 598|Número de porta não encontrado. Só os mapas com o nível de detalhe «Máximo» contêm números de porta.
 599|O download falhou ({0}). Os servidores públicos estão muitas vezes sobrecarregados – tenta mais tarde.
 600|Carregado só em parte – os servidores estavam sobrecarregados. Toca em «Atualizar» mais tarde.
+601|Apagar mapas?
+602|Apagar {0} mapas ({1})
+603|Selecionar
+604|{0} mapas ({1}) serão apagados do telemóvel: 
