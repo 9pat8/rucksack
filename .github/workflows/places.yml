@@ -25,34 +25,26 @@ jobs:
         run: |
           gh release view places -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create places -R "$GITHUB_REPOSITORY" --title "Notfall-Orte (OpenStreetMap)" \
-              --notes "Wird monatlich neu erstellt. Daten © OpenStreetMap-Mitwirkende, ODbL. Quelle: Geofabrik-Auszüge." --latest=false
+              --notes "Wird monatlich neu erstellt. Daten © OpenStreetMap-Mitwirkende, ODbL. Quelle: planet.openstreetmap.org." --latest=false
 
   build:
     needs: release
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      max-parallel: 3   # Geofabrik schonen
-      matrix:
-        part: [europe, asia, africa, north-america, south-america, central-america, australia-oceania, russia]
     steps:
       - uses: actions/checkout@v4
-      - name: Platz schaffen
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
-          df -h /
       - name: Werkzeuge
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
-          pip install "osmium>=4"
-      - name: Orte filtern
+          pip install "osmium>=4" shapely numpy
+      - name: Orte aus der Weltdatei filtern
+        # Weltdatei (~85 GB) von planet.openstreetmap.org bzw. Amazon S3, gestreamt in bis zu drei Durchgängen
         run: |
-          python3 tools/places/build_places.py --part ${{ matrix.part }} \
+          python3 tools/places/build_places.py --planet \
             --regions app/src/main/assets/maps/regions.json --out out --tmp "$RUNNER_TEMP/osm"
       - name: Hochladen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ls -la out
+          ls out | wc -l && du -sh out
           gh release upload places out/*.json.gz -R "$GITHUB_REPOSITORY" --clobber
