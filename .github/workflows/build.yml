@@ -38,7 +38,7 @@ jobs:
           RUCKSACK_KEYSTORE_PASSWORD: ${{ secrets.RUCKSACK_KEYSTORE_PASSWORD }}
           RUCKSACK_KEY_ALIAS: ${{ secrets.RUCKSACK_KEY_ALIAS }}
           RUCKSACK_KEY_PASSWORD: ${{ secrets.RUCKSACK_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:assembleRelease :app:assembleDebug
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
