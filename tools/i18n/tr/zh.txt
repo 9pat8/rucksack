@@ -603,3 +603,6 @@
 602|删除 {0} 张地图（{1}）
 603|选择
 604|将从手机中删除 {0} 张地图（{1}）：
+605|可食用性及毒蘑菇提示 – CC0
+606|语言模型 – Apache-2.0
+607|© OpenStreetMap 贡献者（planet.openstreetmap.org 或 Overpass API）– ODbL

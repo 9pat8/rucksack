@@ -603,5 +603,8 @@
 "Delete maps?": "ম্যাপ মুছবেন?",
 "Delete {0} maps ({1})": "{0}টি ম্যাপ মুছুন ({1})",
 "Select": "বাছাই করুন",
-"{0} maps ({1}) will be deleted from the phone: ": "{0}টি ম্যাপ ({1}) ফোন থেকে মুছে ফেলা হবে: "
+"{0} maps ({1}) will be deleted from the phone: ": "{0}টি ম্যাপ ({1}) ফোন থেকে মুছে ফেলা হবে: ",
+"Edibility and poisonous mushroom notes – CC0": "খাওয়ার যোগ্যতা ও বিষাক্ত মাশরুমের সতর্কতা – CC0",
+"Language models – Apache-2.0": "ভাষা মডেল – Apache-2.0",
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© OpenStreetMap অবদানকারীরা (planet.openstreetmap.org বা Overpass API) – ODbL"
 }

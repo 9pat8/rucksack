@@ -603,3 +603,6 @@
 602|Supprimer {0} cartes ({1})
 603|Sélectionner
 604|{0} cartes ({1}) seront supprimées du téléphone : 
+605|Comestibilité et avertissements sur les champignons vénéneux – CC0
+606|Modèles de langage – Apache-2.0
+607|© contributeurs d'OpenStreetMap (planet.openstreetmap.org ou l'API Overpass) – ODbL

@@ -4297,5 +4297,26 @@
   "files": [
    "MapManager.kt"
   ]
+ },
+ {
+  "en": "Edibility and poisonous mushroom notes – CC0",
+  "de": "Essbarkeit und Giftpilz-Hinweise – CC0",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Language models – Apache-2.0",
+  "de": "Sprachmodelle – Apache-2.0",
+  "files": [
+   "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL",
+  "de": "© OpenStreetMap-Mitwirkende (planet.openstreetmap.org bzw. Overpass-API) – ODbL",
+  "files": [
+   "SettingsScreen.kt"
+  ]
  }
 ]

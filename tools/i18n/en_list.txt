@@ -603,3 +603,6 @@
 602|Delete {0} maps ({1})
 603|Select
 604|{0} maps ({1}) will be deleted from the phone: 
+605|Edibility and poisonous mushroom notes – CC0
+606|Language models – Apache-2.0
+607|© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL

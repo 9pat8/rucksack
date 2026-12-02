@@ -9,6 +9,15 @@ and German only; the other languages show them in English. The AI answers in the
 **Everything stays on the device.** The app never contacts anyone and sends no data – no emergency calls, no
 messages, no tracking. The internet is only used for downloads that you start yourself.
 
+## Download
+
+Get the APK from [Releases](https://github.com/9pat8/rucksack/releases/latest) and install it on your phone
+(Android 10 or newer, 64-bit ARM – practically every phone from the last years; Android asks once whether your browser may install apps). To be notified about updates
+automatically, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium). Always install updates
+over the existing app – uninstalling first deletes your downloaded maps and libraries.
+
+## Features
+
 | Area | What it does | Technology |
 |---|---|---|
 | **Knowledge** | Download Wikipedia, Wikivoyage, dictionaries, Gutenberg books and much more from the official Kiwix catalog and read them offline, including full-text search. Optionally share them over Wi-Fi or hotspot with other devices. | [libzim/libkiwix](https://github.com/kiwix/libkiwix) (ZIM files read directly into the WebView; the Kiwix server is only used for Wi-Fi sharing) |

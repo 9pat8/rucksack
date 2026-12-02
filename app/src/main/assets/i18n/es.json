@@ -603,5 +603,8 @@
 "Delete maps?": "¿Borrar mapas?",
 "Delete {0} maps ({1})": "Borrar {0} mapas ({1})",
 "Select": "Seleccionar",
-"{0} maps ({1}) will be deleted from the phone: ": "Se borrarán del teléfono {0} mapas ({1}): "
+"{0} maps ({1}) will be deleted from the phone: ": "Se borrarán del teléfono {0} mapas ({1}): ",
+"Edibility and poisonous mushroom notes – CC0": "Comestibilidad y avisos de setas venenosas – CC0",
+"Language models – Apache-2.0": "Modelos de lenguaje – Apache-2.0",
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© colaboradores de OpenStreetMap (planet.openstreetmap.org o la API Overpass) – ODbL"
 }

@@ -603,5 +603,8 @@
 "Delete maps?": "Удалить карты?",
 "Delete {0} maps ({1})": "Удалить карты: {0} ({1})",
 "Select": "Выбрать",
-"{0} maps ({1}) will be deleted from the phone: ": "Карты ({0}, {1}) будут удалены с телефона: "
+"{0} maps ({1}) will be deleted from the phone: ": "Карты ({0}, {1}) будут удалены с телефона: ",
+"Edibility and poisonous mushroom notes – CC0": "Съедобность и предупреждения о ядовитых грибах – CC0",
+"Language models – Apache-2.0": "Языковые модели – Apache-2.0",
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© участники OpenStreetMap (planet.openstreetmap.org или Overpass API) – ODbL"
 }

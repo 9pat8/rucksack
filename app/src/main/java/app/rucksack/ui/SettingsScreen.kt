@@ -180,13 +180,15 @@ private val LICENSES: List<Pair<String, String>>
         "MapLibre Native" to "BSD-2-Clause",
         "OpenStreetMap / Protomaps" to tr("Kartendaten © OpenStreetMap-Mitwirkende – ODbL", "Map data © OpenStreetMap contributors – ODbL"),
         "Natural Earth" to tr("Ländergrenzen – gemeinfrei", "Country borders – public domain"),
-        tr("Notfall-Orte", "Emergency places") to tr("© OpenStreetMap-Mitwirkende, über die Overpass-API – ODbL", "© OpenStreetMap contributors, via the Overpass API – ODbL"),
+        tr("Notfall-Orte", "Emergency places") to tr("© OpenStreetMap-Mitwirkende (planet.openstreetmap.org bzw. Overpass-API) – ODbL", "© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL"),
         tr("Verbreitung der Arten", "Species distribution") to tr("GBIF.org, Beobachtungen seit 2000 – CC BY / CC0 der jeweiligen Datensätze", "GBIF.org, observations since 2000 – CC BY / CC0 of the respective datasets"),
         "llama.cpp" to tr("Sprachmodelle auf dem Handy – MIT", "Language models on the phone – MIT"),
-        "Qwen, Gemma" to tr("Sprachmodelle – Apache-2.0 bzw. Gemma-Lizenz", "Language models – Apache-2.0 or Gemma license"),
+        "Qwen, Gemma" to tr("Sprachmodelle – Apache-2.0", "Language models – Apache-2.0"),
         "BioCLIP 2 (Imageomics)" to tr("Arterkennung – MIT", "Species recognition – MIT"),
         "iNaturalist, GBIF" to tr("Artenliste und Namen", "Species list and names"),
+        "Wikidata" to tr("Essbarkeit und Giftpilz-Hinweise – CC0", "Edibility and poisonous mushroom notes – CC0"),
         "ONNX Runtime" to "MIT",
+        "AndroidX, Jetpack Compose, Kotlin" to "Apache-2.0",
     )
 
 private val FONT_LABELS: List<String>

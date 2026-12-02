@@ -603,3 +603,6 @@
 602|Borrar {0} mapas ({1})
 603|Seleccionar
 604|Se borrarán del teléfono {0} mapas ({1}): 
+605|Comestibilidad y avisos de setas venenosas – CC0
+606|Modelos de lenguaje – Apache-2.0
+607|© colaboradores de OpenStreetMap (planet.openstreetmap.org o la API Overpass) – ODbL

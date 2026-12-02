@@ -603,5 +603,8 @@
 "Delete maps?": "حذف الخرائط؟",
 "Delete {0} maps ({1})": "حذف {0} خرائط ({1})",
 "Select": "تحديد",
-"{0} maps ({1}) will be deleted from the phone: ": "سيتم حذف {0} خرائط ({1}) من الهاتف: "
+"{0} maps ({1}) will be deleted from the phone: ": "سيتم حذف {0} خرائط ({1}) من الهاتف: ",
+"Edibility and poisonous mushroom notes – CC0": "قابلية الأكل وتحذيرات الفطر السام – CC0",
+"Language models – Apache-2.0": "نماذج اللغة – Apache-2.0",
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© مساهمو OpenStreetMap (planet.openstreetmap.org أو واجهة Overpass) – ODbL"
 }

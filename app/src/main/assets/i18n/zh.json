@@ -603,5 +603,8 @@
 "Delete maps?": "删除地图？",
 "Delete {0} maps ({1})": "删除 {0} 张地图（{1}）",
 "Select": "选择",
-"{0} maps ({1}) will be deleted from the phone: ": "将从手机中删除 {0} 张地图（{1}）： "
+"{0} maps ({1}) will be deleted from the phone: ": "将从手机中删除 {0} 张地图（{1}）： ",
+"Edibility and poisonous mushroom notes – CC0": "可食用性及毒蘑菇提示 – CC0",
+"Language models – Apache-2.0": "语言模型 – Apache-2.0",
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© OpenStreetMap 贡献者（planet.openstreetmap.org 或 Overpass API）– ODbL"
 }

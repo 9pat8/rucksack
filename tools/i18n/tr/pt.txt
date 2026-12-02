@@ -603,3 +603,6 @@
 602|Apagar {0} mapas ({1})
 603|Selecionar
 604|{0} mapas ({1}) serão apagados do telemóvel: 
+605|Comestibilidade e avisos de cogumelos venenosos – CC0
+606|Modelos de linguagem – Apache-2.0
+607|© colaboradores do OpenStreetMap (planet.openstreetmap.org ou API Overpass) – ODbL
