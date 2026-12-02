@@ -589,5 +589,13 @@
 "Doctor": "ডাক্তার",
 "Harmless": "নিরীহ",
 "Poisonous": "বিষাক্ত",
-"leaves poisonous – eat only the stalks": "পাতা বিষাক্ত – শুধু ডাঁটা খান"
+"leaves poisonous – eat only the stalks": "পাতা বিষাক্ত – শুধু ডাঁটা খান",
+"Address": "ঠিকানা",
+"Building search index: {0} ({1} %)": "অনুসন্ধান সূচি তৈরি হচ্ছে: {0} ({1} %)",
+"Download a map first to search it.": "অনুসন্ধানের জন্য আগে একটি মানচিত্র ডাউনলোড করুন।",
+"Place": "স্থান",
+"Place, street or address": "স্থান, রাস্তা বা ঠিকানা",
+"Street": "রাস্তা",
+"e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "যেমন “Laufen”, “Bahnhofstrasse 12” বা “ফার্মেসি”",
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "বাড়ির নম্বর পাওয়া যায়নি। শুধু “সর্বোচ্চ” বিস্তারিত স্তরের মানচিত্রে বাড়ির নম্বর থাকে।"
 }

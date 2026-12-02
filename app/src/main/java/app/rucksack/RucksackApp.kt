@@ -11,6 +11,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collectLatest
 import org.maplibre.android.MapLibre
 
 class RucksackApp : Application() {
@@ -28,6 +29,10 @@ class RucksackApp : Application() {
     lateinit var places: app.rucksack.places.PlacesLibrary
         private set
     lateinit var nature: NatureEngine
+        private set
+
+    /** Offline-Suche nach Orten, Strassen, Adressen */
+    lateinit var search: app.rucksack.search.SearchIndex
         private set
 
     /** Artenliste und Verbreitung (bei Bedarf geladen) */
@@ -59,11 +64,22 @@ class RucksackApp : Application() {
         places = app.rucksack.places.PlacesLibrary(this, scope)
         places.init()
         mapLibrary.server.placesFile = places.geoJsonFile
+        search = app.rucksack.search.SearchIndex(this)
 
         // Schweres im Hintergrund, damit die App sofort startet
         wiki.reload() // lädt zuerst die Kiwix-Bibliotheken (~50 MB) im eigenen Thread
         mapLibrary.server.start()
         scope.launch(kotlinx.coroutines.Dispatchers.IO) { mapLibrary.init() }
+        // Suchindex nachführen, wenn Karten dazukommen oder wegfallen (eigener Hintergrund-Thread)
+        scope.launch(searchDispatcher) {
+            mapLibrary.files.collectLatest { files ->
+                kotlinx.coroutines.delay(3000)
+                android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+                val job = kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]
+                job?.invokeOnCompletion { search.cancel() }
+                search.update(files)
+            }
+        }
         downloads.ensurePolling()
 
         scope.launch {
@@ -86,6 +102,9 @@ class RucksackApp : Application() {
             }
         }
     }
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private val searchDispatcher = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
 
     companion object {
         lateinit var instance: RucksackApp

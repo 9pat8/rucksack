@@ -589,5 +589,13 @@
 "Doctor": "诊所",
 "Harmless": "无害",
 "Poisonous": "有毒",
-"leaves poisonous – eat only the stalks": "叶子有毒——只吃叶柄"
+"leaves poisonous – eat only the stalks": "叶子有毒——只吃叶柄",
+"Address": "地址",
+"Building search index: {0} ({1} %)": "正在创建搜索索引：{0}（{1} %）",
+"Download a map first to search it.": "请先下载地图才能搜索。",
+"Place": "地点",
+"Place, street or address": "地点、街道或地址",
+"Street": "街道",
+"e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "例如“Laufen”、“Bahnhofstrasse 12”或“药店”",
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "未找到门牌号。只有细节级别为“最高”的地图才包含门牌号。"
 }

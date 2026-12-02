@@ -589,5 +589,13 @@
 "Doctor": "डॉक्टर",
 "Harmless": "हानिरहित",
 "Poisonous": "ज़हरीले",
-"leaves poisonous – eat only the stalks": "पत्तियाँ ज़हरीली – सिर्फ़ डंठल खाएँ"
+"leaves poisonous – eat only the stalks": "पत्तियाँ ज़हरीली – सिर्फ़ डंठल खाएँ",
+"Address": "पता",
+"Building search index: {0} ({1} %)": "खोज इंडेक्स बन रहा है: {0} ({1} %)",
+"Download a map first to search it.": "खोजने के लिए पहले नक्शा डाउनलोड करें।",
+"Place": "स्थान",
+"Place, street or address": "स्थान, सड़क या पता",
+"Street": "सड़क",
+"e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "जैसे “Laufen”, “Bahnhofstrasse 12” या “फ़ार्मेसी”",
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "मकान नंबर नहीं मिला। मकान नंबर सिर्फ़ “अधिकतम” विवरण स्तर वाले नक्शों में होते हैं।"
 }

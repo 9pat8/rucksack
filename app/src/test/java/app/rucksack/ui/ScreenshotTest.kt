@@ -145,5 +145,11 @@ class ScreenshotTest {
             }
         }
         save("place_icons")
+        // einzelne Kartensymbole (für die Prüfung mit MapLibre GL JS)
+        for (k in app.rucksack.places.PlaceKind.entries) {
+            java.io.File(dir, "icon_${k.code}.png").outputStream().use {
+                MapLayers.mapIcon(k).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
     }
 }

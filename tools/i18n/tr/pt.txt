@@ -589,3 +589,11 @@
 588|Inofensivas
 589|Venenosas
 590|folhas venenosas – come só os talos
+591|Morada
+592|A criar o índice de pesquisa: {0} ({1} %)
+593|Para pesquisar, descarrega primeiro um mapa.
+594|Localidade
+595|Local, rua ou morada
+596|Rua
+597|p. ex. «Laufen», «Bahnhofstrasse 12» ou «farmácia»
+598|Número de porta não encontrado. Só os mapas com o nível de detalhe «Máximo» contêm números de porta.

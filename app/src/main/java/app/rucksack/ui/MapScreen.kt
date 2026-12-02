@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.foundation.layout.PaddingValues
@@ -117,6 +118,8 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
     var placesMenu by remember { mutableStateOf(false) }
     var lastLoc by remember { mutableStateOf<android.location.Location?>(null) }
     var speciesRegion by remember { mutableStateOf<RegionDef?>(null) }
+    var searchOpen by remember { mutableStateOf(false) }
+    var pin by remember { mutableStateOf<app.rucksack.search.SearchHit?>(null) }
     val currentSets by androidx.compose.runtime.rememberUpdatedState(placeSets)
 
     LaunchedEffect(mapView) {
@@ -164,6 +167,17 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
     LaunchedEffect(style, visibleKinds) {
         val s = style ?: return@LaunchedEffect
         if (s.isFullyLoaded) MapLayers.setVisible(s, visibleKinds)
+    }
+    // Stecknadel des Suchtreffers
+    LaunchedEffect(style, pin) {
+        val s = style ?: return@LaunchedEffect
+        if (!s.isFullyLoaded) return@LaunchedEffect
+        val p = pin
+        try {
+            if (p != null) MapLayers.showPin(s, p.lat, p.lon) else MapLayers.hidePin(s)
+        } catch (e: Exception) {
+            android.util.Log.w("MapScreen", "Stecknadel", e)
+        }
     }
     // Verbreitung einer Art einfärben und Karte darauf ausrichten
     var fittedFocus by remember { mutableStateOf<MapFocus?>(null) }
@@ -270,6 +284,9 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         // Knöpfe oben links: Notfall-Orte, «Was lebt hier?»
         Column(Modifier.align(Alignment.TopStart).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.FilledTonalIconButton(onClick = { searchOpen = true }) {
+                    Icon(Icons.Filled.Search, contentDescription = tr("Suchen", "Search"))
+                }
                 Box {
                     FilledTonalButton(onClick = { placesMenu = true }, contentPadding = PaddingValues(horizontal = 12.dp)) {
                         PlaceIcon(PlaceKind.HOSPITAL, 18)
@@ -294,6 +311,19 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                     Text(tr("Was lebt hier?", "What lives here?"))
                 }
             }
+            pin?.let { h ->
+                InfoCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.LocationOn, contentDescription = null, tint = androidx.compose.ui.graphics.Color(0xFFC62828))
+                        Spacer(Modifier.width(8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(h.name, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            if (h.context.isNotBlank()) Text(h.context, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                        }
+                        IconButton(onClick = { pin = null }) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+                    }
+                }
+            }
             focus?.let { f ->
                 InfoCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -309,7 +339,24 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             }
         }
 
-        if (files.isEmpty()) {
+        if (searchOpen) {
+            MapSearchPanel(
+                center = {
+                    val t = map?.cameraPosition?.target
+                    (t?.latitude ?: lastLoc?.latitude ?: 47.0) to (t?.longitude ?: lastLoc?.longitude ?: 8.0)
+                },
+                hasMaps = files.isNotEmpty(),
+                onPick = { h ->
+                    pin = h
+                    searchOpen = false
+                    map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(h.lat, h.lon), h.zoom), 900)
+                },
+                onClose = { searchOpen = false },
+                modifier = Modifier.align(Alignment.TopCenter).padding(12.dp),
+            )
+        }
+
+        if (files.isEmpty() && !searchOpen) {
             InfoCard(Modifier.align(Alignment.Center).padding(24.dp)) {
                 Text(tr("Noch keine Offline-Karten", "No offline maps yet"), fontWeight = FontWeight.SemiBold)
                 Text(

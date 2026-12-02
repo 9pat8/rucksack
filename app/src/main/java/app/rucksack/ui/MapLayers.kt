@@ -1,6 +1,7 @@
 package app.rucksack.ui
 
 import android.graphics.Bitmap
+import android.util.DisplayMetrics
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -34,6 +35,7 @@ import org.maplibre.geojson.Point
 /** Eigene Ebenen auf der Karte: Notfall-Orte und die Verbreitung einer Art. */
 object MapLayers {
     private const val PLACES = "rk-places"
+    private const val PIN = "rk-pin"
     private const val RANGE = "rk-range"
     private const val RANGE_FILL = "rk-range-fill"
     private const val RANGE_LINE = "rk-range-line"
@@ -43,15 +45,25 @@ object MapLayers {
     val placeLayerIds: Array<String> get() = PlaceKind.entries.map { layerId(it) }.toTypedArray()
 
     /** Symbol für eine Art von Ort: farbiger Kreis mit Zeichen. */
+    /**
+     * Symbol für die Karte. MapLibre rechnet die Grösse aus der Pixeldichte der Bitmap um; ohne feste Dichte
+     * nimmt Android die des Bildschirms (beim S21 Ultra 3.5) und die Symbole werden winzig. Darum 120 px bei
+     * Dichte 3 = 40 dp bei Symbolgrösse 1.
+     */
+    fun mapIcon(k: PlaceKind): Bitmap = icon(k, 120).also { it.density = DisplayMetrics.DENSITY_DEFAULT * 3 }
+
     fun icon(k: PlaceKind, size: Int = 72): Bitmap {
         val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         val r = size / 2f
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        p.color = Color.WHITE
+        // dunkler Rand, damit das Symbol auch auf hellen Flächen auffällt
+        p.color = 0x66000000
         c.drawCircle(r, r, r, p)
+        p.color = Color.WHITE
+        c.drawCircle(r, r, r * 0.93f, p)
         p.color = k.color
-        c.drawCircle(r, r, r * 0.86f, p)
+        c.drawCircle(r, r, r * 0.80f, p)
         p.color = Color.WHITE
         when (k) {
             PlaceKind.PHARMACY -> {
@@ -139,21 +151,22 @@ object MapLayers {
         val src = style.getSourceAs<GeoJsonSource>(PLACES)
         if (src == null) {
             style.addSource(GeoJsonSource(PLACES, java.net.URI(url)))
-            for (k in PlaceKind.entries) style.addImage(iconId(k), icon(k))
+            for (k in PlaceKind.entries) style.addImage(iconId(k), mapIcon(k))
             // Wichtige Orte zuletzt, damit sie oben liegen
             for (k in PlaceKind.entries.reversed()) {
                 val layer = SymbolLayer(layerId(k), PLACES)
                     .withFilter(eq(get("k"), literal(k.code)))
                     .withProperties(
                         PropertyFactory.iconImage(iconId(k)),
-                        PropertyFactory.iconSize(interpolate(linear(), zoom(), stop(5, 0.35f), stop(10, 0.5f), stop(14, 0.7f), stop(17, 0.85f))),
+                        // etwa 18 dp weit weg bis 34 dp ganz nah
+                        PropertyFactory.iconSize(interpolate(linear(), zoom(), stop(5, 0.45f), stop(10, 0.55f), stop(13, 0.65f), stop(15, 0.75f), stop(17, 0.85f))),
                         // Weit weg verdecken sich nahe Orte gegenseitig; ab Zoom 12 werden alle gezeigt
                         PropertyFactory.iconAllowOverlap(step(zoom(), literal(false), stop(12, literal(true)))),
                         PropertyFactory.iconIgnorePlacement(step(zoom(), literal(false), stop(15, literal(true)))),
                         PropertyFactory.textField(step(zoom(), literal(""), stop(13, get("n")))),
                         PropertyFactory.textFont(arrayOf("Noto Sans Regular")),
                         PropertyFactory.textSize(11f),
-                        PropertyFactory.textOffset(arrayOf(0f, 1.4f)),
+                        PropertyFactory.textOffset(arrayOf(0f, 1.6f)),
                         PropertyFactory.textAnchor(Property.TEXT_ANCHOR_TOP),
                         PropertyFactory.textOptional(true),
                         PropertyFactory.textColor(if (dark) "#E6E2D9" else "#2B2A26"),
@@ -175,6 +188,56 @@ object MapLayers {
                 PropertyFactory.visibility(if (k in visible) Property.VISIBLE else Property.NONE),
             )
         }
+    }
+
+    /** Stecknadel für einen Suchtreffer (zuoberst) */
+    fun showPin(style: Style, lat: Double, lon: Double) {
+        val feature = Feature.fromGeometry(Point.fromLngLat(lon, lat))
+        val src = style.getSourceAs<GeoJsonSource>(PIN)
+        if (src != null) {
+            src.setGeoJson(feature)
+            return
+        }
+        style.addImage(PIN, pinIcon())
+        style.addSource(GeoJsonSource(PIN, feature))
+        style.addLayer(
+            SymbolLayer(PIN, PIN).withProperties(
+                PropertyFactory.iconImage(PIN),
+                PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
+                PropertyFactory.iconAllowOverlap(true),
+                PropertyFactory.iconIgnorePlacement(true),
+            ),
+        )
+    }
+
+    fun hidePin(style: Style) {
+        style.getLayer(PIN)?.let { style.removeLayer(it) }
+        style.getSource(PIN)?.let { style.removeSource(it) }
+    }
+
+    /** Rote Stecknadel, 36 × 48 dp */
+    private fun pinIcon(): Bitmap {
+        val w = 108
+        val h = 144
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        bmp.density = DisplayMetrics.DENSITY_DEFAULT * 3
+        val c = Canvas(bmp)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        val r = w / 2f - 6f
+        val path = android.graphics.Path().apply {
+            moveTo(w / 2f, h - 4f)
+            lineTo(w / 2f - r * 0.62f, r * 1.75f)
+            lineTo(w / 2f + r * 0.62f, r * 1.75f)
+            close()
+        }
+        p.color = 0x55000000
+        c.drawCircle(w / 2f, r + 6f, r + 4f, p)
+        p.color = 0xFFC62828.toInt()
+        c.drawPath(path, p)
+        c.drawCircle(w / 2f, r + 6f, r, p)
+        p.color = Color.WHITE
+        c.drawCircle(w / 2f, r + 6f, r * 0.38f, p)
+        return bmp
     }
 
     /** Länder einfärben (Verbreitung einer Art). Unter den Ortsnamen, damit sie lesbar bleiben. */

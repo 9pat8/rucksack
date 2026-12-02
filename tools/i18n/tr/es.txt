@@ -589,3 +589,11 @@
 588|Inofensivas
 589|Venenosas
 590|hojas venenosas – come solo los tallos
+591|Dirección
+592|Creando índice de búsqueda: {0} ({1} %)
+593|Para buscar, primero descarga un mapa.
+594|Lugar
+595|Lugar, calle o dirección
+596|Calle
+597|p. ej. «Laufen», «Bahnhofstrasse 12» o «farmacia»
+598|Número no encontrado. Solo los mapas con el nivel de detalle «Máximo» contienen números de casa.

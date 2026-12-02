@@ -58,6 +58,46 @@ class PmtilesFile(val file: File) : AutoCloseable {
         return null
     }
 
+    /**
+     * Alle Kacheln einer Zoomstufe der Reihe nach (für den Suchindex). Wiederholte Kacheln (z.B. Meer) werden
+     * übersprungen, sie enthalten keine Namen.
+     */
+    fun forEachTile(z: Int, action: (x: Long, y: Long, data: ByteArray) -> Unit) = walkTiles(z, action)
+
+    /** Anzahl Kacheln einer Zoomstufe (ohne Wiederholungen), für die Fortschrittsanzeige */
+    fun tileCount(z: Int): Int {
+        var n = 0
+        walkTiles(z, null) { _, _, _ -> n++ }
+        return n
+    }
+
+    private fun walkTiles(z: Int, action: ((x: Long, y: Long, data: ByteArray) -> Unit)?, count: ((Long, Long, ByteArray) -> Unit)? = null) {
+        if (z < header.minZoom || z > header.maxZoom) return
+        val from = Pmtiles.zoomBase(z)
+        val to = Pmtiles.zoomBase(z + 1)
+        fun walk(dir: List<Pmtiles.Entry>, depth: Int) {
+            for ((i, e) in dir.withIndex()) {
+                val end = if (i + 1 < dir.size) dir[i + 1].tileId else Long.MAX_VALUE
+                if (end <= from || e.tileId >= to) continue
+                if (e.runLength == 0L) {
+                    if (depth < 4) walk(leaf(e.offset, e.length), depth + 1)
+                } else if (e.runLength == 1L && e.tileId in from until to) {
+                    if (action == null) {
+                        count?.invoke(0, 0, EMPTY)
+                    } else {
+                        val (_, x, y) = Pmtiles.idToZxy(e.tileId)
+                        action(x, y, Pmtiles.decompress(read(header.dataOffset + e.offset, e.length), header.tileCompression))
+                    }
+                }
+            }
+        }
+        walk(root, 0)
+    }
+
+    private companion object {
+        val EMPTY = ByteArray(0)
+    }
+
     override fun close() {
         try {
             channel.close()

@@ -589,5 +589,13 @@
 "Doctor": "طبيب",
 "Harmless": "غير مؤذية",
 "Poisonous": "سامة",
-"leaves poisonous – eat only the stalks": "الأوراق سامة – كُل السيقان فقط"
+"leaves poisonous – eat only the stalks": "الأوراق سامة – كُل السيقان فقط",
+"Address": "عنوان",
+"Building search index: {0} ({1} %)": "جارٍ إنشاء فهرس البحث: {0} ({1} %)",
+"Download a map first to search it.": "نزّل خريطة أولًا لتتمكن من البحث فيها.",
+"Place": "مكان",
+"Place, street or address": "مكان أو شارع أو عنوان",
+"Street": "شارع",
+"e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "مثلًا «Laufen» أو «Bahnhofstrasse 12» أو «صيدلية»",
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "لم يُعثر على رقم المنزل. أرقام المنازل موجودة فقط في الخرائط ذات مستوى التفاصيل «أقصى»."
 }

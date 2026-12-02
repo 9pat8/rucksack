@@ -589,5 +589,13 @@
 "Doctor": "Врач",
 "Harmless": "Безопасные",
 "Poisonous": "Ядовитые",
-"leaves poisonous – eat only the stalks": "листья ядовиты — ешь только черешки"
+"leaves poisonous – eat only the stalks": "листья ядовиты — ешь только черешки",
+"Address": "Адрес",
+"Building search index: {0} ({1} %)": "Создание поискового индекса: {0} ({1} %)",
+"Download a map first to search it.": "Чтобы искать, сначала загрузи карту.",
+"Place": "Населённый пункт",
+"Place, street or address": "Место, улица или адрес",
+"Street": "Улица",
+"e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "например, «Laufen», «Bahnhofstrasse 12» или «аптека»",
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "Номер дома не найден. Номера домов есть только в картах с уровнем детализации «Максимальная»."
 }

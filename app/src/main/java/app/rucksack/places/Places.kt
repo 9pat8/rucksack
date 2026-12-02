@@ -125,7 +125,9 @@ object PlaceParser {
     }
 
     fun nameOf(kind: PlaceKind, t: Map<String, String>): String =
-        (t["name:${app.rucksack.core.Lang.code}"] ?: t["name"] ?: t["short_name"] ?: t["description"]?.takeIf { it.length < 60 } ?: "").trim()
+        (t["name:${app.rucksack.core.Lang.code}"] ?: t["name"] ?: t["short_name"]
+            // bei Defibrillatoren steht in der Beschreibung meist die Verfügbarkeit, kein Name
+            ?: t["description"]?.takeIf { it.length < 60 && kind != PlaceKind.AED } ?: "").trim()
 
     /** Liest die Antwort der Overpass-API (JSON) Element für Element, ohne alles im Speicher zu halten. */
     fun parseOverpass(input: InputStream, onElement: (Place) -> Unit) = parseOverpass(input) { _, p -> onElement(p) }
@@ -327,20 +329,20 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     val visible = _visible.asStateFlow()
 
     private fun loadVisible(): Set<PlaceKind> {
-        val default = PlaceKind.entries.toSet() - PlaceKind.BUNKER
-        val saved = prefs.getString("placeKinds", null) ?: return default
+        // Ab 0.11.0 alle Arten sichtbar (auch Bunker); frühere Auswahl wird einmal zurückgesetzt
+        val default = PlaceKind.entries.toSet()
+        val saved = prefs.getString("placeKinds2", null) ?: return default
         val codes = saved.split(',')
         // Arten, die es bei der letzten Auswahl noch nicht gab, sind sichtbar
-        val known = prefs.getString("placeKindsKnown", null)?.split(',')
-            ?: listOf("h", "n", "s", "p", "c", "b")
+        val known = prefs.getString("placeKindsKnown2", null)?.split(',') ?: PlaceKind.entries.map { it.code }
         return PlaceKind.entries.filter { it.code in codes || (it.code !in known && it in default) }.toSet()
     }
 
     fun setVisible(kind: PlaceKind, on: Boolean) {
         _visible.update { if (on) it + kind else it - kind }
         prefs.edit()
-            .putString("placeKinds", _visible.value.joinToString(",") { it.code })
-            .putString("placeKindsKnown", PlaceKind.entries.joinToString(",") { it.code })
+            .putString("placeKinds2", _visible.value.joinToString(",") { it.code })
+            .putString("placeKindsKnown2", PlaceKind.entries.joinToString(",") { it.code })
             .apply()
     }
 

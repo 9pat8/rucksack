@@ -589,3 +589,11 @@
 588|Harmless
 589|Poisonous
 590|leaves poisonous – eat only the stalks
+591|Address
+592|Building search index: {0} ({1} %)
+593|Download a map first to search it.
+594|Place
+595|Place, street or address
+596|Street
+597|e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”
+598|House number not found. Only maps with the detail level “Maximum” contain house numbers.

@@ -4199,5 +4199,61 @@
   "files": [
    "0.10.0"
   ]
+ },
+ {
+  "en": "Address",
+  "de": null,
+  "files": [
+   "0.11.0"
+  ]
+ },
+ {
+  "en": "Building search index: {0} ({1} %)",
+  "de": null,
+  "files": [
+   "0.11.0"
+  ]
+ },
+ {
+  "en": "Download a map first to search it.",
+  "de": null,
+  "files": [
+   "0.11.0"
+  ]
+ },
+ {
+  "en": "Place",
+  "de": null,
+  "files": [
+   "0.11.0"
+  ]
+ },
+ {
+  "en": "Place, street or address",
+  "de": null,
+  "files": [
+   "0.11.0"
+  ]
+ },
+ {
+  "en": "Street",
+  "de": null,
+  "files": [
+   "0.11.0"
+  ]
+ },
+ {
+  "en": "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”",
+  "de": null,
+  "files": [
+   "0.11.0"
+  ]
+ },
+ {
+  "en": "House number not found. Only maps with the detail level “Maximum” contain house numbers.",
+  "de": null,
+  "files": [
+   "0.11.0"
+  ]
  }
 ]

@@ -589,3 +589,11 @@
 588|Inoffensives
 589|Toxiques
 590|feuilles toxiques – ne manger que les tiges
+591|Adresse
+592|Création de l’index de recherche : {0} ({1} %)
+593|Pour chercher, télécharge d’abord une carte.
+594|Localité
+595|Lieu, rue ou adresse
+596|Rue
+597|p. ex. « Laufen », « Bahnhofstrasse 12 » ou « pharmacie »
+598|Numéro introuvable. Seules les cartes avec le niveau de détail « Maximum » contiennent les numéros de maison.
