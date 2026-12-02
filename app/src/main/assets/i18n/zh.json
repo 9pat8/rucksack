@@ -597,5 +597,7 @@
 "Place, street or address": "地点、街道或地址",
 "Street": "街道",
 "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "例如“Laufen”、“Bahnhofstrasse 12”或“药店”",
-"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "未找到门牌号。只有细节级别为“最高”的地图才包含门牌号。"
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "未找到门牌号。只有细节级别为“最高”的地图才包含门牌号。",
+"Download failed ({0}). The public servers are often overloaded – try again later.": "下载失败（{0}）。公共服务器经常过载——请稍后再试。",
+"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "仅部分加载——服务器过载。请稍后再次点击“更新”。"
 }

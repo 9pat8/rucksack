@@ -55,18 +55,23 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
     private val _state = MutableStateFlow<State>(State.Idle)
     val state = _state.asStateFlow()
 
-    private val helper = object : SQLiteOpenHelper(ctx, dbFile.path, null, 1) {
+    private val helper = object : SQLiteOpenHelper(ctx, dbFile.path, null, 2) {
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL("CREATE TABLE meta(region TEXT PRIMARY KEY, sig TEXT NOT NULL)")
             db.execSQL("CREATE TABLE entry(id INTEGER PRIMARY KEY, region TEXT, type INTEGER, name TEXT, context TEXT, kind TEXT, lat REAL, lon REAL)")
             db.execSQL("CREATE INDEX entry_region ON entry(region)")
+            db.execSQL("CREATE INDEX entry_name ON entry(type, name)")
             db.execSQL("CREATE VIRTUAL TABLE entry_fts USING fts4(text)")
             db.execSQL("CREATE TABLE addr(road INTEGER, number TEXT, lat REAL, lon REAL)")
             db.execSQL("CREATE INDEX addr_road ON addr(road, number)")
         }
 
-        override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
-    }
+        override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+            // Index wird ohnehin aus den Karten neu gebaut
+            for (t in listOf("meta", "entry", "entry_fts", "addr")) db.execSQL("DROP TABLE IF EXISTS $t")
+            onCreate(db)
+        }
+    }.apply { setWriteAheadLoggingEnabled(true) }
 
     private val db: SQLiteDatabase get() = helper.writableDatabase
 
@@ -75,15 +80,36 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
 
     /** Index an die vorhandenen Karten anpassen: Neue bauen, gelöschte entfernen. Läuft lange, im Hintergrund aufrufen. */
     @Synchronized
-    fun update(maps: List<MapFile>) {
+    fun update(maps: List<MapFile>, focus: () -> Pair<Double, Double>? = { null }) {
         cancelled = false
         val wanted = maps.associateBy { it.id }
         val have = HashMap<String, String>()
         db.rawQuery("SELECT region, sig FROM meta", null).use { c -> while (c.moveToNext()) have[c.getString(0)] = c.getString(1) }
         for ((id, sig) in have) if (wanted[id]?.let { signature(it) } != sig) remove(id)
-        for (m in maps) {
-            if (cancelled) break
-            if (have[m.id] == signature(m)) continue
+        // Ausdehnung jeder Karte (aus dem Dateikopf), damit die Karte rund um die Kartenmitte zuerst drankommt
+        val bounds = maps.associate { m ->
+            m.id to try {
+                m.files.map { f -> PmtilesFile(f).use { doubleArrayOf(it.west, it.south, it.east, it.north) } }
+            } catch (e: Exception) {
+                emptyList()
+            }
+        }
+        fun distance(m: MapFile): Double {
+            val c = focus() ?: return 0.0
+            val b = bounds[m.id].orEmpty()
+            if (b.isEmpty()) return Double.MAX_VALUE
+            // grosse Übersichtskarten (Welt) zuletzt
+            if (b.any { it[2] - it[0] > 90 }) return 1e6
+            return b.minOf { r ->
+                val dx = maxOf(r[0] - c.second, 0.0, c.second - r[2])
+                val dy = maxOf(r[1] - c.first, 0.0, c.first - r[3])
+                dx * dx + dy * dy
+            }
+        }
+        val todo = maps.filter { have[it.id] != signature(it) }.toMutableList()
+        while (todo.isNotEmpty() && !cancelled) {
+            val m = todo.minByOrNull { distance(it) }!!
+            todo.remove(m)
             try {
                 build(m)
             } catch (e: Exception) {
@@ -93,6 +119,9 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         }
         _state.value = State.Idle
     }
+
+    /** Wie viele Karten fertig im Index sind */
+    fun indexedCount(): Int = db.rawQuery("SELECT COUNT(*) FROM meta", null).use { if (it.moveToFirst()) it.getInt(0) else 0 }
 
     fun cancel() {
         cancelled = true
@@ -199,7 +228,11 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
                             _state.value = State.Building(m.name, (done.toFloat() / total).coerceIn(0f, 0.99f))
                             d.setTransactionSuccessful(); d.endTransaction(); d.beginTransaction()
                         }
-                        indexTile(d, m.id, z, x, y, data, roads, poiSeen, addrStmt, ::nearest)
+                        try {
+                            indexTile(d, m.id, z, x, y, data, roads, poiSeen, addrStmt, ::nearest)
+                        } catch (e: Exception) {
+                            Log.w(TAG, "Kachel $z/$x/$y", e)
+                        }
                     }
                     d.setTransactionSuccessful()
                 } finally {
@@ -300,11 +333,17 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
     fun search(query: String, lat: Double, lon: Double, emergency: List<PlaceSet> = emptyList(), limit: Int = 40): List<SearchHit> {
         val toks = norm(query).split(' ').filter { it.isNotEmpty() }
         if (toks.isEmpty()) return emptyList()
-        val number = if (toks.size > 1) toks.lastOrNull { NUMBER.matches(it) } ?: toks.firstOrNull { NUMBER.matches(it) } else null
-        val words = toks.filter { it != number }
+        // Hausnummer = erste Zahl direkt nach einem Wort («Hauptstrasse 5, 4242 Laufen» → 5); weitere Zahlen
+        // (Postleitzahlen) werden ignoriert, weil die Karten keine enthalten
+        fun numeric(t: String) = t[0].isDigit() && DIGITS.matches(t)
+        var number: String? = null
+        for (i in 1 until toks.size) if (numeric(toks[i]) && toks[i].length <= 5 && !numeric(toks[i - 1])) { number = toks[i]; break }
+        if (number == null && toks.size > 1) number = toks.firstOrNull { numeric(it) && it.length <= 4 }
+        val words = toks.filter { !numeric(it) }
         if (words.isEmpty()) return emptyList()
         val hits = ArrayList<Pair<SearchHit, Int>>()
         val match = words.joinToString(" ") { "$it*" }
+        val streets = LinkedHashSet<String>()
         try {
             db.rawQuery(
                 "SELECT e.id, e.type, e.name, e.context, e.kind, e.lat, e.lon FROM entry_fts f JOIN entry e ON e.id = f.docid " +
@@ -315,15 +354,26 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
                     val type = Type.entries[c.getInt(1)]
                     val name = c.getString(2)
                     val context = c.getString(3) ?: ""
-                    val hit = SearchHit(type, name, context, c.getDouble(5), c.getDouble(6), kind = c.getString(4) ?: "")
-                    if (number != null && type == Type.STREET) {
-                        db.rawQuery("SELECT lat, lon, number FROM addr WHERE road=? AND number=? LIMIT 1", arrayOf(c.getLong(0).toString(), number)).use { a ->
-                            if (a.moveToFirst()) {
-                                hits += SearchHit(Type.ADDRESS, "$name ${a.getString(2)}", context, a.getDouble(0), a.getDouble(1)) to quality(name, words) + 3
-                            }
+                    if (type == Type.STREET) streets += name
+                    hits += SearchHit(type, name, context, c.getDouble(5), c.getDouble(6), kind = c.getString(4) ?: "") to quality(name, words)
+                }
+            }
+            // Hausnummer bei allen gleichnamigen Strassen suchen (eine Strasse kann durch mehrere Orte führen)
+            if (number != null) {
+                for (name in streets.take(12)) {
+                    db.rawQuery(
+                        "SELECT a.lat, a.lon, a.number, e.context FROM entry e JOIN addr a ON a.road = e.id " +
+                            "WHERE e.type = ? AND e.name = ? AND a.number = ? LIMIT 30",
+                        arrayOf(Type.STREET.ordinal.toString(), name, number),
+                    ).use { a ->
+                        while (a.moveToNext()) {
+                            val context = a.getString(3) ?: ""
+                            val ctxWords = norm(context).split(' ')
+                            val inPlace = words.any { w -> ctxWords.any { it.startsWith(w) } }
+                            hits += SearchHit(Type.ADDRESS, "$name ${a.getString(2)}", context, a.getDouble(0), a.getDouble(1)) to
+                                quality(name, words) + 3 + (if (inPlace) 1 else 0)
                         }
                     }
-                    hits += hit to quality(name, words)
                 }
             }
         } catch (e: Exception) {
@@ -396,7 +446,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
 
     companion object {
         private const val TAG = "SearchIndex"
-        private val NUMBER = Regex("^\\d{1,4}[a-z]?$")
+        private val DIGITS = Regex("^\\d+[a-z]?$")
         private const val CELL_ROW = 10_000L
         private val MARKS = Regex("\\p{M}+")
         private val NON_WORD = Regex("[^\\p{L}\\p{N}]+")

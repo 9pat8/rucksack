@@ -38,6 +38,10 @@ class RucksackApp : Application() {
     /** Artenliste und Verbreitung (bei Bedarf geladen) */
     val atlas by lazy { app.rucksack.nature.Atlas(this) { mapLibrary.regions } }
 
+    /** Mitte der Karte bzw. Standort (Breite, Länge): Reihenfolge beim Laden von Notfall-Orten und Suchindex */
+    @Volatile
+    var viewCenter: Pair<Double, Double>? = null
+
     /** Auf der Karte hervorheben, z.B. die Verbreitung einer Art */
     val mapFocus = kotlinx.coroutines.flow.MutableStateFlow<MapFocus?>(null)
 
@@ -77,7 +81,7 @@ class RucksackApp : Application() {
                 android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
                 val job = kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]
                 job?.invokeOnCompletion { search.cancel() }
-                search.update(files)
+                search.update(files) { viewCenter }
             }
         }
         downloads.ensurePolling()
@@ -109,6 +113,9 @@ class RucksackApp : Application() {
     companion object {
         lateinit var instance: RucksackApp
             private set
+
+        /** null in Tests ohne App */
+        val instanceOrNull: RucksackApp? get() = if (::instance.isInitialized) instance else null
     }
 }
 

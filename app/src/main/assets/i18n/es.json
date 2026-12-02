@@ -597,5 +597,7 @@
 "Place, street or address": "Lugar, calle o dirección",
 "Street": "Calle",
 "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "p. ej. «Laufen», «Bahnhofstrasse 12» o «farmacia»",
-"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "Número no encontrado. Solo los mapas con el nivel de detalle «Máximo» contienen números de casa."
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "Número no encontrado. Solo los mapas con el nivel de detalle «Máximo» contienen números de casa.",
+"Download failed ({0}). The public servers are often overloaded – try again later.": "La descarga falló ({0}). Los servidores públicos suelen estar saturados: inténtalo más tarde.",
+"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "Cargado solo en parte: los servidores estaban saturados. Pulsa «Actualizar» de nuevo más tarde."
 }

@@ -4255,5 +4255,19 @@
   "files": [
    "0.11.0"
   ]
+ },
+ {
+  "en": "Download failed ({0}). The public servers are often overloaded – try again later.",
+  "de": null,
+  "files": [
+   "0.12.0"
+  ]
+ },
+ {
+  "en": "Only partly loaded – the servers were overloaded. Tap “Update” again later.",
+  "de": null,
+  "files": [
+   "0.12.0"
+  ]
  }
 ]

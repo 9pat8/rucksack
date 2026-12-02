@@ -597,3 +597,5 @@
 596|Rue
 597|p. ex. « Laufen », « Bahnhofstrasse 12 » ou « pharmacie »
 598|Numéro introuvable. Seules les cartes avec le niveau de détail « Maximum » contiennent les numéros de maison.
+599|Échec du téléchargement ({0}). Les serveurs publics sont souvent surchargés – réessaie plus tard.
+600|Chargé seulement en partie – les serveurs étaient surchargés. Appuie à nouveau sur « Mettre à jour » plus tard.

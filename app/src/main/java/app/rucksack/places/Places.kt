@@ -55,7 +55,15 @@ data class Place(
 }
 
 /** Ein geladenes Land. [format] 1 = vor 0.10.0 (ohne Arztpraxen, Defibrillatoren, Rettung) */
-data class PlaceSet(val id: String, val name: String, val date: Long, val places: List<Place>, val format: Int = PlaceParser.FORMAT)
+data class PlaceSet(
+    val id: String,
+    val name: String,
+    val date: Long,
+    val places: List<Place>,
+    val format: Int = PlaceParser.FORMAT,
+    /** Nur teilweise geladen (einzelne Gebiete scheiterten, weil die Server überlastet waren) */
+    val partial: Boolean = false,
+)
 
 /**
  * Notfall-Orte aus OpenStreetMap: Spitäler, Apotheken, Drogerien, Schutzräume, Bunker, Notfalltreffpunkte.
@@ -137,7 +145,14 @@ object PlaceParser {
         JsonReader(InputStreamReader(input, Charsets.UTF_8)).use { r ->
             r.beginObject()
             while (r.hasNext()) {
-                if (r.nextName() != "elements") {
+                val key = r.nextName()
+                // Abbruch auf dem Server (Zeit/Speicher) steht als «remark» im JSON – dann fehlen Orte
+                if (key == "remark") {
+                    val remark = r.nextString()
+                    if (remark.contains("error", ignoreCase = true)) throw java.io.IOException("Overpass: " + remark.take(120))
+                    continue
+                }
+                if (key != "elements") {
                     r.skipValue()
                     continue
                 }
@@ -195,8 +210,13 @@ object PlaceParser {
         val a = r.area
         val w = a.maxLon - a.minLon
         val h = a.maxLat - a.minLat
-        if (w * h <= 40.0) return null
-        val step = if (w * h > 600.0) 10.0 else 5.0
+        if (w * h <= 4.0) return null
+        // klein (Schweiz, Österreich): 1°, mittel (Deutschland, Frankreich): 2°, gross: 4°; scheitert ein Feld, wird es geteilt
+        val step = when {
+            w * h <= 30.0 -> 1.0
+            w * h <= 600.0 -> 2.0
+            else -> 4.0
+        }
         val out = mutableListOf<DoubleArray>()
         var lat = Math.floor(a.minLat / step) * step
         while (lat < a.maxLat) {
@@ -216,31 +236,34 @@ object PlaceParser {
         return out
     }
 
-    fun query(r: RegionDef, tile: DoubleArray? = null): String {
+    /**
+     * Abfrage für ein Rechteck [süd, west, nord, ost]. Nur Rechtecke (kein «area»): das ist für die oft überlasteten
+     * öffentlichen Server deutlich leichter; Orte ausserhalb des Landes werden danach in der App aussortiert.
+     */
+    fun query(r: RegionDef, tile: DoubleArray? = null, timeout: Int = 120): String {
+        val a = r.area
+        val t = tile ?: doubleArrayOf(a.minLat, a.minLon, a.maxLat, a.maxLon)
+        val box = String.format(java.util.Locale.ROOT, "(%.4f,%.4f,%.4f,%.4f)", t[0], t[1], t[2], t[3])
         val filters = listOf(
-            "nwr[\"amenity\"=\"hospital\"]",
-            "nwr[\"amenity\"=\"pharmacy\"]",
+            "nwr[\"amenity\"~\"^(hospital|pharmacy|doctors|clinic|fire_station|police)$\"]",
+            "nwr[\"healthcare\"~\"^(hospital|doctor|clinic|centre)$\"]",
             "nwr[\"shop\"=\"chemist\"]",
-            "nwr[\"emergency\"=\"disaster_help_point\"]",
-            "nwr[\"amenity\"=\"shelter\"][\"shelter_type\"=\"bomb_shelter\"]",
+            "nwr[\"emergency\"~\"^(disaster_help_point|defibrillator|ambulance_station)$\"]",
+            "nwr[\"shelter_type\"=\"bomb_shelter\"]",
             "nwr[\"bunker_type\"~\"^(bomb_shelter|air_raid_shelter|nuclear)$\"]",
             "nwr[\"military\"=\"bunker\"]",
             "nwr[\"building\"=\"bunker\"]",
-            "nwr[\"healthcare\"=\"hospital\"]",
-            "nwr[\"amenity\"~\"^(doctors|clinic|fire_station|police)$\"]",
-            "nwr[\"healthcare\"~\"^(doctor|clinic|centre)$\"]",
-            "nwr[\"emergency\"~\"^(defibrillator|ambulance_station)$\"]",
         )
-        val iso = r.iso.uppercase()
-        val box = tile?.let { "(${it[0]},${it[1]},${it[2]},${it[3]})" } ?: ""
-        return if (iso.length == 2 && iso.all { it in 'A'..'Z' }) {
-            "[out:json][timeout:300];area[\"ISO3166-1\"=\"$iso\"][admin_level=2]->.a;(" +
-                filters.joinToString("") { "$it(area.a)$box;" } + ");out center tags;"
-        } else {
-            val a = r.area
-            val bbox = box.ifEmpty { "(${a.minLat},${a.minLon},${a.maxLat},${a.maxLon})" }
-            "[out:json][timeout:300];(" + filters.joinToString("") { "$it$bbox;" } + ");out center tags;"
-        }
+        return "[out:json][timeout:$timeout];(" + filters.joinToString("") { "$it$box;" } + ");out center tags;"
+    }
+
+    /** Liegt der Ort im Land? Mit etwa 3 km Spielraum, weil die Landesgrenzen vereinfacht sind. */
+    fun inRegion(r: RegionDef, lat: Double, lon: Double): Boolean {
+        val a = r.area
+        if (a.contains(lon, lat)) return true
+        val m = 0.03
+        if (lon < a.minLon - m || lon > a.maxLon + m || lat < a.minLat - m || lat > a.maxLat + m) return false
+        return listOf(-m to 0.0, m to 0.0, 0.0 to -m, 0.0 to m, -m to -m, m to m, -m to m, m to -m).any { (dx, dy) -> a.contains(lon + dx, lat + dy) }
     }
 
     private fun jsonString(s: String): String {
@@ -280,7 +303,7 @@ object PlaceParser {
         for (p in set.places) {
             arr.put(JSONArray().put(p.kind.code).put(p.lat).put(p.lon).put(p.name).put(p.info))
         }
-        return JSONObject().put("id", set.id).put("name", set.name).put("date", set.date).put("v", set.format)
+        return JSONObject().put("id", set.id).put("name", set.name).put("date", set.date).put("v", set.format).put("partial", set.partial)
             .put("places", arr).toString()
     }
 
@@ -295,7 +318,7 @@ object PlaceParser {
             val info = a.optJSONArray(4)?.let { d -> List(d.length()) { d.getString(it) }.joinToString("\n") } ?: a.optString(4)
             list += Place(kind, a.getDouble(1), a.getDouble(2), a.getString(3), info)
         }
-        return PlaceSet(o.getString("id"), o.optString("name"), o.optLong("date"), list, o.optInt("v", 1))
+        return PlaceSet(o.getString("id"), o.optString("name"), o.optLong("date"), list, o.optInt("v", 1), o.optBoolean("partial", false))
     }
 }
 
@@ -375,8 +398,11 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     fun download(r: RegionDef) = downloadAll(listOf(r))
 
     fun downloadAll(regions: List<RegionDef>) {
+        // nächstgelegene Länder zuerst (Kartenmitte bzw. Standort)
+        val c = app.rucksack.RucksackApp.instanceOrNull?.viewCenter
+        val ordered = if (c == null) regions else regions.sortedBy { it.distanceTo(c.first, c.second) }
         synchronized(queue) {
-            for (r in regions) {
+            for (r in ordered) {
                 if (queue.any { it.id == r.id } || _status.value[r.id] is Status.Running) continue
                 queue.addLast(r)
                 _status.update { it + (r.id to Status.Waiting) }
@@ -401,26 +427,31 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     }
 
     private fun fetch(r: RegionDef) {
-        val tiles = PlaceParser.tiles(r)
-        val parts: List<DoubleArray?> = tiles ?: listOf(null)
+        val parts: List<DoubleArray?> = PlaceParser.tiles(r) ?: listOf(null)
         val found = LinkedHashMap<String, Place>()
         var bytes = 0L
+        var failed = 0
+        lastError = null
+        badServers.clear()
         _status.update { it + (r.id to Status.Running(0, 1, parts.size)) }
         for ((i, tile) in parts.withIndex()) {
             val done = bytes
-            val res = fetchPart(r, tile, { b -> _status.update { it + (r.id to Status.Running(done + b, i + 1, parts.size)) } }) { key, p -> found[key] = p }
-            if (res >= 0) bytes += res
-            else {
-                _status.update {
-                    it + (r.id to Status.Failed(tr(
-                        "Laden fehlgeschlagen ($lastError). Bist du online? Später nochmals versuchen.",
-                        "Download failed ($lastError). Are you online? Try again later.",
-                    )))
-                }
-                return
+            val res = fetchArea(r, tile ?: r.area.let { doubleArrayOf(it.minLat, it.minLon, it.maxLat, it.maxLon) }, 0, i,
+                { b -> _status.update { it + (r.id to Status.Running(done + b, i + 1, parts.size)) } }) { key, p ->
+                if (PlaceParser.inRegion(r, p.lat, p.lon)) found[key] = p
             }
+            if (res >= 0) bytes += res else failed++
         }
-        val set = PlaceSet(r.id, r.name, System.currentTimeMillis(), found.values.toList())
+        if (failed == parts.size || found.isEmpty() && failed > 0) {
+            _status.update {
+                it + (r.id to Status.Failed(tr(
+                    "Laden fehlgeschlagen ($lastError). Die öffentlichen Server sind oft überlastet – später nochmals versuchen.",
+                    "Download failed ($lastError). The public servers are often overloaded – try again later.",
+                )))
+            }
+            return
+        }
+        val set = PlaceSet(r.id, r.name, System.currentTimeMillis(), found.values.toList(), partial = failed > 0)
         val tmp = File(dir, "${r.id}.tmp")
         tmp.writeText(PlaceParser.toJson(set))
         tmp.renameTo(fileFor(r.id))
@@ -432,10 +463,38 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     @Volatile
     private var lastError: String? = null
 
-    /** Ein Teil (oder das ganze Land). Ergebnis: geladene Bytes, oder -1 bei Fehler. */
-    private fun fetchPart(r: RegionDef, tile: DoubleArray?, onBytes: (Long) -> Unit, onPlace: (String, Place) -> Unit): Long {
-        val body = "data=" + URLEncoder.encode(PlaceParser.query(r, tile), "UTF-8")
-        for (server in SERVERS) {
+    /** Server, die in diesem Durchgang grundsätzlich ablehnen (z.B. HTTP 403/406) */
+    private val badServers = java.util.Collections.synchronizedSet(HashSet<String>())
+
+    /**
+     * Ein Gebiet laden. Scheitert es auf allen Servern (überlastet, Zeitüberschreitung), wird es in vier
+     * kleinere Gebiete geteilt (bis etwa 0,25°). Ergebnis: geladene Bytes, oder -1 wenn etwas fehlt.
+     */
+    private fun fetchArea(r: RegionDef, box: DoubleArray, depth: Int, seed: Int, onBytes: (Long) -> Unit, onPlace: (String, Place) -> Unit): Long {
+        val res = fetchPart(r, box, seed, onBytes, onPlace)
+        if (res >= 0) return res
+        if (depth >= 2 || box[2] - box[0] < 0.3) return -1
+        val midLat = (box[0] + box[2]) / 2
+        val midLon = (box[1] + box[3]) / 2
+        var total = 0L
+        var ok = true
+        for ((j, q) in listOf(
+            doubleArrayOf(box[0], box[1], midLat, midLon), doubleArrayOf(box[0], midLon, midLat, box[3]),
+            doubleArrayOf(midLat, box[1], box[2], midLon), doubleArrayOf(midLat, midLon, box[2], box[3]),
+        ).withIndex()) {
+            if (r.area.let { a -> q[2] < a.minLat || q[0] > a.maxLat || q[3] < a.minLon || q[1] > a.maxLon }) continue
+            val done = total
+            val sub = fetchArea(r, q, depth + 1, seed + j + 1, { b -> onBytes(done + b) }, onPlace)
+            if (sub >= 0) total += sub else ok = false
+        }
+        return if (ok) total else -1
+    }
+
+    /** Ein Rechteck bei einem der Server holen; die Server wechseln sich ab, damit keiner allein die Last trägt. */
+    private fun fetchPart(r: RegionDef, box: DoubleArray, seed: Int, onBytes: (Long) -> Unit, onPlace: (String, Place) -> Unit): Long {
+        val body = "data=" + URLEncoder.encode(PlaceParser.query(r, box), "UTF-8")
+        val order = SERVERS.indices.map { SERVERS[(it + seed) % SERVERS.size] }.filter { it !in badServers }
+        for (server in order) {
             var attempt = 0
             while (attempt < 2) {
                 attempt++
@@ -444,22 +503,23 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
                     c.requestMethod = "POST"
                     c.doOutput = true
                     c.connectTimeout = 20_000
-                    c.readTimeout = 330_000
-                    c.setRequestProperty("User-Agent", "Rucksack-Android (offline emergency app)")
+                    c.readTimeout = 150_000
+                    c.setRequestProperty("User-Agent", USER_AGENT)
                     c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
                     c.outputStream.use { it.write(body.toByteArray()) }
                     val code = c.responseCode
-                    if (code == 429 || code == 504) {
-                        // Server ausgelastet: kurz warten, dann nochmals bzw. nächster Server
-                        lastError = "HTTP $code"
+                    if (code == 429) {
+                        // zu viele Anfragen: kurz warten, dann nochmals
+                        lastError = "HTTP 429"
                         c.disconnect()
-                        Thread.sleep(15_000)
+                        Thread.sleep(20_000)
                         continue
                     }
                     if (code != 200) {
                         lastError = "HTTP $code"
+                        if (code == 403 || code == 406) badServers += server
                         c.disconnect()
-                        break
+                        break // nächster Server
                     }
                     val counting = CountingStream(c.inputStream, onBytes)
                     val got = HashMap<String, Place>()
@@ -467,10 +527,12 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
                     c.disconnect()
                     got.forEach(onPlace)
                     return counting.count
+                } catch (e: InterruptedException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.w(TAG, "Orte $server", e)
-                    lastError = e.message ?: e.javaClass.simpleName
-                    break
+                    lastError = e.message?.take(80) ?: e.javaClass.simpleName
+                    break // nächster Server
                 }
             }
         }
@@ -519,6 +581,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     companion object {
         private const val TAG = "Places"
         // Öffentliche Overpass-Server; bei Überlastung der nächste
+        private const val USER_AGENT = "Rucksack-Android/0.12 (offline emergency app)"
         private val SERVERS = listOf(
             "https://overpass-api.de/api/interpreter",
             "https://maps.mail.ru/osm/tools/overpass/api/interpreter",

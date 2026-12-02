@@ -112,7 +112,13 @@ fun MapSearchPanel(
             when {
                 !hasMaps -> Hint(tr("Für die Suche zuerst eine Karte herunterladen.", "Download a map first to search it."))
                 hits == null -> Hint(tr("z.B. «Laufen», «Bahnhofstrasse 12» oder «Apotheke»", "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”"))
-                hits!!.isEmpty() -> Hint(tr("Keine Treffer", "No results"))
+                hits!!.isEmpty() -> {
+                    Hint(tr("Keine Treffer", "No results"))
+                    if (NUMBER.containsMatchIn(query)) Hint(tr(
+                        "Hausnummer nicht gefunden. Hausnummern enthalten nur Karten mit der Detailstufe «Maximal».",
+                        "House number not found. Only maps with the detail level “Maximum” contain house numbers.",
+                    ))
+                }
                 else -> LazyColumn(Modifier.heightIn(max = 360.dp)) {
                     // Hausnummer gesucht, aber keine gefunden: gibt es nur in Karten der Detailstufe «Maximal»
                     if (NUMBER.containsMatchIn(query) && hits!!.none { it.type == SearchIndex.Type.ADDRESS }) {

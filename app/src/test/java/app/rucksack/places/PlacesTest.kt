@@ -48,31 +48,38 @@ class PlacesTest {
     }
 
     @Test
-    fun queryUsesCountryCode() {
+    fun queryUsesBoxes() {
         val r = app.rucksack.maps.RegionDef("CHE", "CH", "Schweiz", "Europa", 0, Area.bbox(5.9, 45.8, 10.5, 47.8))
         val q = PlaceParser.query(r)
-        assertTrue(q.contains("area[\"ISO3166-1\"=\"CH\"]"))
-        assertTrue(q.contains("disaster_help_point"))
-        val noIso = PlaceParser.query(r.copy(iso = "-99"))
-        assertTrue(noIso.contains("(45.8,5.9,47.8,10.5)"))
-        assertFalse(noIso.contains("area["))
+        assertTrue(q.contains("(45.8000,5.9000,47.8000,10.5000)"))
+        assertTrue(q.contains("disaster_help_point") && q.contains("defibrillator") && q.contains("military"))
+        assertFalse(q.contains("area["))
+        // Orte knapp ausserhalb (vereinfachte Grenze) zählen noch dazu, weit weg nicht
+        assertTrue(PlaceParser.inRegion(r, 46.5, 8.0))
+        assertTrue(PlaceParser.inRegion(r, 47.81, 8.0))
+        assertFalse(PlaceParser.inRegion(r, 48.2, 8.0))
     }
 
     @Test
-    fun largeCountriesAreSplit() {
-        val small = app.rucksack.maps.RegionDef("CHE", "CH", "Schweiz", "Europa", 0, Area.bbox(5.9, 45.8, 10.5, 47.8))
-        assertEquals(null, PlaceParser.tiles(small))
-        // grob wie die USA ohne Alaska: viele Teile, aber nur solche, die das Land berühren
+    fun countriesAreSplit() {
+        // Liechtenstein: eine einzige Abfrage
+        val tiny = app.rucksack.maps.RegionDef("LIE", "LI", "Liechtenstein", "Europa", 0, Area.bbox(9.47, 47.05, 9.64, 47.27))
+        assertEquals(null, PlaceParser.tiles(tiny))
+        // Schweiz: 1°-Felder, nur solche, die das Land berühren
+        val ch = app.rucksack.maps.RegionDef("CHE", "CH", "Schweiz", "Europa", 0, Area.bbox(5.9, 45.8, 10.5, 47.8))
+        val tc = PlaceParser.tiles(ch)!!
+        assertTrue(tc.size in 10..20)
+        assertTrue(tc.all { it[2] - it[0] == 1.0 })
+        // grob wie die USA ohne Alaska: 4°-Felder
         val big = app.rucksack.maps.RegionDef("USA", "US", "USA", "Nordamerika", 0, Area.bbox(-125.0, 25.0, -67.0, 49.0))
         val t = PlaceParser.tiles(big)!!
-        assertTrue(t.size in 12..30)
+        assertTrue(t.all { it[2] - it[0] == 4.0 })
+        assertTrue(t.size in 60..120)
         val q = PlaceParser.query(big, t[0])
-        assertTrue(q.contains("(area.a)(" + t[0][0]))
-        // mittelgross wie Deutschland: 5°-Felder
+        assertTrue(q.contains(String.format(java.util.Locale.ROOT, "(%.4f,", t[0][0])))
+        // mittelgross wie Deutschland: 2°-Felder
         val de = app.rucksack.maps.RegionDef("DEU", "DE", "Deutschland", "Europa", 0, Area.bbox(5.9, 47.3, 15.0, 55.1))
-        val td = PlaceParser.tiles(de)!!
-        assertTrue(td.size in 4..9)
-        assertTrue(td.all { it[2] - it[0] == 5.0 })
+        assertTrue(PlaceParser.tiles(de)!!.all { it[2] - it[0] == 2.0 })
     }
 
     @Test
@@ -90,10 +97,13 @@ class PlacesTest {
         assertTrue(aed.any { it.contains("Eingang Gemeindehaus") })
         val q = PlaceParser.query(app.rucksack.maps.RegionDef("CHE", "CH", "Schweiz", "Europa", 0, Area.bbox(5.9, 45.8, 10.5, 47.8)))
         assertTrue(q.contains("defibrillator") && q.contains("doctors") && q.contains("ambulance_station"))
+
         // altes Speicherformat ohne Version
         val old = PlaceParser.fromJson("""{"id":"CHE","name":"Schweiz","date":1,"places":[["h",47.5,7.5,"A",""]]}""")
         assertEquals(1, old.format)
         assertEquals(PlaceParser.FORMAT, PlaceParser.fromJson(PlaceParser.toJson(old.copy(format = PlaceParser.FORMAT))).format)
+        // Teilweise geladen bleibt gespeichert
+        assertTrue(PlaceParser.fromJson(PlaceParser.toJson(old.copy(partial = true))).partial)
     }
 
     @Test

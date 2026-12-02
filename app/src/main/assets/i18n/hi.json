@@ -597,5 +597,7 @@
 "Place, street or address": "स्थान, सड़क या पता",
 "Street": "सड़क",
 "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "जैसे “Laufen”, “Bahnhofstrasse 12” या “फ़ार्मेसी”",
-"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "मकान नंबर नहीं मिला। मकान नंबर सिर्फ़ “अधिकतम” विवरण स्तर वाले नक्शों में होते हैं।"
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "मकान नंबर नहीं मिला। मकान नंबर सिर्फ़ “अधिकतम” विवरण स्तर वाले नक्शों में होते हैं।",
+"Download failed ({0}). The public servers are often overloaded – try again later.": "डाउनलोड विफल ({0})। सार्वजनिक सर्वर अक्सर व्यस्त रहते हैं – बाद में फिर कोशिश करें।",
+"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "सिर्फ़ आंशिक रूप से लोड हुआ – सर्वर व्यस्त थे। बाद में फिर से “अपडेट करें” दबाएँ।"
 }

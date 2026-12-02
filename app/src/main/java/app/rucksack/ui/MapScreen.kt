@@ -137,8 +137,10 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                 selectedPlace = key?.let { MapLayers.findPlace(currentSets, it) }
                 key != null
             }
+            m.cameraPosition.target?.let { t -> app.viewCenter = t.latitude to t.longitude }
             m.addOnCameraIdleListener {
                 saveCamera(ctx, m.cameraPosition)
+                m.cameraPosition.target?.let { t -> app.viewCenter = t.latitude to t.longitude }
                 val b = m.projection.visibleRegion.latLngBounds
                 onBounds(ViewBounds(b.getLonWest(), b.getLatSouth(), b.getLonEast(), b.getLatNorth(), m.cameraPosition.zoom))
             }

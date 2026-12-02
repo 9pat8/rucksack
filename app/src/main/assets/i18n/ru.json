@@ -597,5 +597,7 @@
 "Place, street or address": "Место, улица или адрес",
 "Street": "Улица",
 "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "например, «Laufen», «Bahnhofstrasse 12» или «аптека»",
-"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "Номер дома не найден. Номера домов есть только в картах с уровнем детализации «Максимальная»."
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "Номер дома не найден. Номера домов есть только в картах с уровнем детализации «Максимальная».",
+"Download failed ({0}). The public servers are often overloaded – try again later.": "Ошибка загрузки ({0}). Общедоступные серверы часто перегружены — попробуй позже.",
+"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "Загружено только частично — серверы были перегружены. Позже снова нажми «Обновить»."
 }

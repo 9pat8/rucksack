@@ -13,8 +13,8 @@ android {
         applicationId = "app.rucksack"
         minSdk = 29
         targetSdk = 36
-        versionCode = 17
-        versionName = "0.11.0"
+        versionCode = 18
+        versionName = "0.12.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a")

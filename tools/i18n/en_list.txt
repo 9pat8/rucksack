@@ -597,3 +597,5 @@
 596|Street
 597|e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”
 598|House number not found. Only maps with the detail level “Maximum” contain house numbers.
+599|Download failed ({0}). The public servers are often overloaded – try again later.
+600|Only partly loaded – the servers were overloaded. Tap “Update” again later.

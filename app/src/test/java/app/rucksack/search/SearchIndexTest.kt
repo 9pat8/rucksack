@@ -54,6 +54,14 @@ class SearchIndexTest {
         assertEquals("Delsbergerstrasse 2", addr.first().name)
         assertTrue(SearchIndex.meters(addr.first().lat, addr.first().lon, lat, lon) < 3000)
 
+        // mit Postleitzahl und Ort, in beliebiger Reihenfolge
+        for (q in listOf("Delsbergerstrasse 2, 4242 Laufen", "4242 Laufen, Delsbergerstrasse 2", "delsbergerstr 2 laufen")) {
+            val r = idx.search(q, 46.9, 7.4) // Kartenmitte weit weg (Bern)
+            println("$q -> ${r.take(2)}")
+            assertEquals(q, SearchIndex.Type.ADDRESS, r.first().type)
+            assertEquals(q, "Delsbergerstrasse 2", r.first().name)
+        }
+
         val shop = idx.search("coop vitality", lat, lon)
         println(shop.take(3))
         assertEquals(SearchIndex.Type.POI, shop.first().type)

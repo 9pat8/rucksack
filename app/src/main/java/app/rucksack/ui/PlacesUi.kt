@@ -62,12 +62,42 @@ fun PlaceIcon(kind: PlaceKind, size: Int = 22) {
 /** Knopf «Orte» auf der Karte: welche Notfall-Orte angezeigt werden */
 @Composable
 fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
-    val places = RucksackApp.instance.places
+    val app = RucksackApp.instance
+    val places = app.places
     val sets by places.sets.collectAsState()
     val visible by places.visible.collectAsState()
+    val status by places.status.collectAsState()
+    val files by app.mapLibrary.files.collectAsState()
     val counts = remember(sets) { sets.flatMap { it.places }.groupingBy { it.kind }.eachCount() }
+    // Länder mit Karte, aber noch ohne Notfall-Orte
+    val missing = remember(files, sets, status) {
+        files.mapNotNull { f -> app.mapLibrary.regions.firstOrNull { it.id == f.id } }
+            .filter { r -> sets.none { it.id == r.id } && status[r.id] == null }
+    }
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
-        if (sets.isEmpty()) {
+        // laufender Download
+        status.entries.firstOrNull { it.value is PlacesLibrary.Status.Running }?.let { (id, st) ->
+            st as PlacesLibrary.Status.Running
+            val name = app.mapLibrary.regions.firstOrNull { it.id == id }?.displayName ?: id
+            val waiting = status.count { it.value is PlacesLibrary.Status.Waiting }
+            Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp).width(260.dp), verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    tr("$name wird geladen", "Loading $name") +
+                        (if (st.parts > 1) tr(" (Teil ${st.part}/${st.parts})", " (part ${st.part}/${st.parts})") else "") +
+                        (if (waiting > 0) " · " + tr("$waiting Länder warten", "$waiting countries waiting") else ""),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
+        if (missing.isNotEmpty()) {
+            DropdownMenuItem(
+                text = { Text(tr("Für meine Karten laden (${missing.size})", "Load for my maps (${missing.size})"), fontWeight = FontWeight.SemiBold) },
+                onClick = { places.downloadAll(missing) },
+            )
+        }
+        if (sets.isEmpty() && status.isEmpty()) {
             Text(
                 tr(
                     "Noch keine Notfall-Orte geladen. Lade sie für die Länder, die du brauchst – danach funktionieren sie offline.",
@@ -169,7 +199,16 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    if (s.format < PlaceParser.FORMAT) {
+                    if (s.partial) {
+                        Text(
+                            tr(
+                                "Nur teilweise geladen – die Server waren überlastet. Später nochmals «Aktualisieren».",
+                                "Only partly loaded – the servers were overloaded. Tap “Update” again later.",
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    } else if (s.format < PlaceParser.FORMAT) {
                         Text(
                             tr(
                                 "Aktualisieren, um auch Arztpraxen, Defibrillatoren sowie Rettung, Feuerwehr und Polizei zu sehen.",

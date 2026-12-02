@@ -15,6 +15,14 @@ data class RegionDef(
     val population: Long,
     val area: Area,
 ) {
+    /** Ungefährer Abstand in Grad von einem Punkt (0 = im Land) */
+    fun distanceTo(lat: Double, lon: Double): Double {
+        if (area.contains(lon, lat)) return 0.0
+        val dx = maxOf(area.minLon - lon, 0.0, lon - area.maxLon)
+        val dy = maxOf(area.minLat - lat, 0.0, lat - area.maxLat)
+        return Math.sqrt(dx * dx + dy * dy) + 0.001
+    }
+
     /** Name in der gewählten Sprache (Ländernamen der anderen Sprachen liefert Android selbst, über den ISO-Code). */
     val displayName: String
         get() {

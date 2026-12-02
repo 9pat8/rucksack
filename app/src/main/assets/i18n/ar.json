@@ -597,5 +597,7 @@
 "Place, street or address": "مكان أو شارع أو عنوان",
 "Street": "شارع",
 "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”": "مثلًا «Laufen» أو «Bahnhofstrasse 12» أو «صيدلية»",
-"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "لم يُعثر على رقم المنزل. أرقام المنازل موجودة فقط في الخرائط ذات مستوى التفاصيل «أقصى»."
+"House number not found. Only maps with the detail level “Maximum” contain house numbers.": "لم يُعثر على رقم المنزل. أرقام المنازل موجودة فقط في الخرائط ذات مستوى التفاصيل «أقصى».",
+"Download failed ({0}). The public servers are often overloaded – try again later.": "فشل التنزيل ({0}). الخوادم العامة كثيرًا ما تكون مزدحمة – حاول لاحقًا.",
+"Only partly loaded – the servers were overloaded. Tap “Update” again later.": "تم التحميل جزئيًا فقط – كانت الخوادم مزدحمة. اضغط «تحديث» مرة أخرى لاحقًا."
 }

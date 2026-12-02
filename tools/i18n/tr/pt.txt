@@ -597,3 +597,5 @@
 596|Rua
 597|p. ex. «Laufen», «Bahnhofstrasse 12» ou «farmácia»
 598|Número de porta não encontrado. Só os mapas com o nível de detalhe «Máximo» contêm números de porta.
+599|O download falhou ({0}). Os servidores públicos estão muitas vezes sobrecarregados – tenta mais tarde.
+600|Carregado só em parte – os servidores estavam sobrecarregados. Toca em «Atualizar» mais tarde.
