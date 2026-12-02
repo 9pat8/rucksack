@@ -1,47 +1,45 @@
-# Notfall-Orte vorbereiten (kostenlos, für beliebig viele Nutzer)
+# Preparing emergency places (free, for any number of users)
 
-Bisher fragt jedes Handy die öffentlichen Overpass-Server direkt ab. Diese sind oft überlastet, und bei
-vielen Nutzern würde die Last weiter steigen. Darum gibt es einen zweiten Weg:
+Without this, every phone queries the public Overpass servers directly. They are often overloaded, and with many
+users the load would keep growing. That is why there is a second route:
 
-1. **Einmal im Monat** liest GitHub Actions (`.github/workflows/places.yml`) die OpenStreetMap-Weltdatei
-   von [planet.openstreetmap.org](https://planet.openstreetmap.org/) (liegt bei Amazon S3, ohne
-   Mengengrenze). Die Datei (~85 GB) passt nicht auf den GitHub-Server, darum wird sie gestreamt und
-   in bis zu drei Durchgängen mit `osmium` gefiltert. `build_places.py` ordnet die Orte mit den
-   Ländergrenzen aus `regions.json` den Ländern zu und legt pro Land eine kleine Datei `<ISO>.json.gz`
-   (z.B. `CH.json.gz`) in das GitHub-Release `places`. (Geofabrik sperrt Cloud-Server, darum nicht von dort.)
-2. **Die App** lädt beim Tippen auf «Notfall-Orte laden» zuerst diese eine Datei (meist unter 1 MB, ein
-   einziger Abruf, Sekunden statt Minuten). Nur wenn es sie nicht gibt oder sie nicht erreichbar ist,
-   fragt sie wie bisher die Overpass-Server.
+1. **Once a month** GitHub Actions (`.github/workflows/places.yml`) reads the OpenStreetMap planet file from
+   [planet.openstreetmap.org](https://planet.openstreetmap.org/) (hosted on Amazon S3 without bandwidth limits).
+   The file (~85 GB) does not fit on the GitHub runner, so it is streamed and filtered with `osmium` in up to three
+   passes. `build_places.py` assigns the places to countries using the borders in `regions.json` and puts one small
+   file per country, `<ISO>.json.gz` (e.g. `CH.json.gz`), into the GitHub release `places`.
+   (Geofabrik blocks cloud servers, so the country extracts from there cannot be used.)
+2. **The app** first downloads this single file when you tap "Load emergency places" (usually under 1 MB, one
+   request, seconds instead of minutes). Only if it does not exist or cannot be reached does it query the Overpass
+   servers as before.
 
-Kosten: keine. GitHub Actions und Release-Downloads sind bei öffentlichen Repositories kostenlos und
-ohne Mengenbegrenzung (faire Nutzung). Die Last ist ein Durchlauf pro Monat, unabhängig davon, wie viele
-Leute die App nutzen.
+Cost: none. GitHub Actions and release downloads are free for public repositories (fair use). The load is one run
+per month, no matter how many people use the app.
 
-## Einrichten
+## Setup
 
-1. Öffentliches GitHub-Repository mit diesem Quellcode anlegen (ohne den Ordner `signing/`!).
-2. Unter *Actions* den Workflow «places» einmal von Hand starten (*Run workflow*). Ein Durchlauf dauert
-   etwa zwei bis drei Stunden. Danach läuft er jeden Monat von selbst.
-3. Die Adresse in der App eintragen, z.B. in `gradle.properties`:
+1. Public GitHub repository with this source code.
+2. Start the "places" workflow once by hand under *Actions* (*Run workflow*). A run takes about two to three hours.
+   After that it runs by itself every month.
+3. Set the address for the app in `gradle.properties`:
 
    ```
-   placesUrl=https://github.com/<BENUTZER>/<REPO>/releases/download/places
+   placesUrl=https://github.com/<USER>/<REPO>/releases/download/places
    ```
 
-   und die App neu bauen. Ohne diese Zeile nutzt die App nur Overpass.
+   and rebuild the app. Without this line the app only uses Overpass.
 
-## Lokal testen
+## Testing locally
 
 ```
-pip install osmium            # pyosmium
-sudo apt install osmium-tool  # optional, beschleunigt grosse Dateien
-python3 build_places.py --input liechtenstein-latest.osm.pbf --iso LI \
+pip install osmium shapely numpy
+sudo apt install osmium-tool
+python3 build_places.py --input liechtenstein.osm.pbf --iso LI \
     --regions ../../app/src/main/assets/maps/regions.json --out out
 ```
 
-Ohne `--iso` werden die Orte allen Ländern zugeordnet (braucht `pip install shapely numpy`).
-`--planet DATEI` testet den Weg über die Weltdatei mit einer beliebigen vollständigen `.osm.pbf`.
-Das Ergebnis hat dasselbe Format wie eine Overpass-Antwort (`out center tags`), die App liest es mit
-demselben Code.
+Without `--iso`, the places are assigned to all countries. `--planet FILE` tests the planet route with any
+complete `.osm.pbf`. The result has the same format as an Overpass answer (`out center tags`), and the app reads it
+with the same code.
 
-Daten: © OpenStreetMap-Mitwirkende, ODbL.
+Data: © OpenStreetMap contributors, ODbL.

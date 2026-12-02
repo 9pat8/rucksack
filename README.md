@@ -1,112 +1,124 @@
-# Rucksack – Offline-Wissen für Android
+# Rucksack – offline knowledge for Android
 
-Eine Android-App nach dem Vorbild von [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad):
-Wissen, Karten, Naturführer und KI auf dem Handy, ohne Internet. Oberfläche in 10 Sprachen: Deutsch, Englisch,
-Chinesisch, Hindi, Spanisch, Arabisch (von rechts nach links), Französisch, Bengalisch, Portugiesisch und Russisch
-(Aufklappliste in den Einstellungen; «Automatisch» folgt der Handysprache). Notfall-Handbuch und Artnamen gibt es
-nur deutsch und englisch, in den weiteren Sprachen erscheinen sie englisch. Die KI antwortet in der Sprache der Frage.
+An Android app inspired by [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad): reference works,
+maps, a nature guide and AI on your phone, without internet. The interface is available in 10 languages: English,
+German, Chinese, Hindi, Spanish, Arabic (right to left), French, Bengali, Portuguese and Russian (drop-down list in
+the settings; "Automatic" follows the phone's language). The emergency handbook and species names exist in English
+and German only; the other languages show them in English. The AI answers in the language of the question.
 
-| Bereich | Was es kann | Technik |
+**Everything stays on the device.** The app never contacts anyone and sends no data – no emergency calls, no
+messages, no tracking. The internet is only used for downloads that you start yourself.
+
+| Area | What it does | Technology |
 |---|---|---|
-| **Wissen** | Wikipedia, Wikivoyage, Wörterbücher, Gutenberg-Bücher u.v.m. aus dem offiziellen Kiwix-Katalog herunterladen und offline lesen, inkl. Volltextsuche. Auf Wunsch im WLAN/Hotspot für andere Geräte freigeben. | [libzim/libkiwix](https://github.com/kiwix/libkiwix) (ZIM-Dateien direkt in die WebView gelesen; Kiwix-Server nur für die WLAN-Freigabe) |
-| **Karte** | Länderauswahl (alle Länder der Welt, ganze Kontinente, Weltübersicht oder eigener Ausschnitt) in drei Detailstufen, eigener Standort per GPS. | [MapLibre Native](https://github.com/maplibre/maplibre-native), Kartendaten von [Protomaps](https://protomaps.com) (OpenStreetMap) |
-| **Natur** | Pflanzen, Pilze und Tiere per Foto bestimmen (rund 93'000 Arten weltweit; Arten aus dem Land des Fotos bzw. des Standorts werden bevorzugt), mit Warnhinweisen zu giftigen und gefährlichen Arten und Link zum Wikipedia-Artikel. Das Ergebnis geht auf Wunsch auch an die KI. | [BioCLIP 2](https://imageomics.github.io/bioclip-2/) (Bild-Teil als ONNX, int8) über [ONNX Runtime](https://onnxruntime.ai) |
-| **Suche** | Orte, Strassen, Hausnummern (nur Detailstufe «Maximal»), Geschäfte und Einrichtungen sowie Notfall-Orte suchen – komplett offline. Der Suchindex entsteht nach dem Herunterladen einer Karte einmal im Hintergrund, die Karte rund um die aktuelle Kartenmitte zuerst. Hausnummern stehen in den Karten ohne Strassennamen und werden der nächsten Strasse zugeordnet. | Vektorkacheln der Karten (eigener MVT-Leser `search/Mvt.kt`), SQLite FTS4 (`search/SearchIndex.kt`) |
-| **Notfall-Orte** | Spitäler, Arztpraxen, Apotheken, Drogerien, Defibrillatoren, Rettungswachen/Feuerwehr/Polizei, Schutzräume, Bunker und Notfalltreffpunkte als Symbole auf der Karte – weltweit, pro Land oder ganzer Kontinent (grössere Länder in 5°- bzw. 10°-Teilen, eine Anfrage nach der anderen), mit den Länderkarten automatisch. Ab Zoom 12 werden alle Orte gezeigt, auch wenn sie dicht beieinander liegen. Die Symbole haben eine feste Pixeldichte, sonst wären sie auf Handys mit hoher Auflösung winzig. | OpenStreetMap: zuerst eine fertige Datei pro Land (monatlich per GitHub Actions aus der OSM-Weltdatei erstellt, siehe `tools/places/README.md`), sonst die Overpass-API (kleine Rechtecke, Server abwechselnd, bei Überlastung weiter geteilt; nächstgelegene Länder zuerst), offline gespeichert |
-| **Was lebt wo?** | Pro Land die Pflanzen, Pilze und Tiere (häufigste zuerst, gefährliche markiert), mit Kurzfiltern: Pflanzen/Pilze «giftig» und «essbar», Tiere «gefährlich» und «ungefährlich»; pro Art die Verbreitung auf der Karte, Artikel in der Bibliothek und Frage an die KI. Die KI bekommt bei Fragen wie «Welche giftigen Pflanzen gibt es in Italien?» die Artenliste als Quelle. | GBIF-Beobachtungen seit 2000 für 239 Länder, als `assets/nature/range.bin` in der App (`tools/nature/build_range.py`). Essbarkeit und zusätzliche Giftpilz-Hinweise aus Wikidata (CC0), streng gefiltert, mit Sperrliste (`tools/nature/world/edible_world.py`) |
-| **Notfall-Handbuch** | 12 kurze, geprüfte Kapitel (Feuer ohne Feuerzeug, Wasser, Notsignale, Unterkühlung, Orientierung, Biwak, Erste Hilfe, Zecken, Gewitter, Schlangenbiss, Vergiftung). Immer lesbar unter «Wissen», und die KI stützt sich bei diesen Themen darauf. Die App kontaktiert nie jemanden. | `assets/notfall/handbuch.txt`, englisch `handbook_en.txt` |
-| **KI** | Lokales Sprachmodell (Qwen 3.5, Gemma 4), läuft komplett auf dem Handy. Kann vor der Antwort passende Wikipedia-Artikel suchen und nennt sie als Quellen. | [llama.cpp](https://github.com/ggml-org/llama.cpp) (Stand `b12871`) über JNI |
+| **Knowledge** | Download Wikipedia, Wikivoyage, dictionaries, Gutenberg books and much more from the official Kiwix catalog and read them offline, including full-text search. Optionally share them over Wi-Fi or hotspot with other devices. | [libzim/libkiwix](https://github.com/kiwix/libkiwix) (ZIM files read directly into the WebView; the Kiwix server is only used for Wi-Fi sharing) |
+| **Map** | Choose countries (every country in the world, whole continents, a world overview or a custom area) in three detail levels; your own location via GPS. | [MapLibre Native](https://github.com/maplibre/maplibre-native), map data from [Protomaps](https://protomaps.com) (OpenStreetMap) |
+| **Nature** | Identify plants, fungi and animals by photo (about 93,000 species worldwide; species from the country of the photo or your location are preferred), with warnings for poisonous and dangerous species and a link to the Wikipedia article. The result can also be passed to the AI. | [BioCLIP 2](https://imageomics.github.io/bioclip-2/) (image encoder as ONNX, int8) via [ONNX Runtime](https://onnxruntime.ai) |
+| **Search** | Search places, streets, house numbers (detail level "Maximum" only), shops and facilities as well as emergency places – completely offline. The search index is built once in the background after a map download, starting with the map around the current view. House numbers are stored in the maps without street names and are assigned to the nearest street. | Vector tiles of the maps (own MVT reader `search/Mvt.kt`), SQLite FTS4 (`search/SearchIndex.kt`) |
+| **Emergency places** | Hospitals, doctors, pharmacies, drugstores, defibrillators, ambulance/fire/police stations, shelters, bunkers and emergency meeting points as symbols on the map – worldwide, per country or whole continent, loaded automatically with the country maps. From zoom 12 all places are shown, even when close together. | OpenStreetMap: first a ready-made file per country (built monthly with GitHub Actions from the OSM planet file, see [`tools/places/README.md`](tools/places/README.md)), otherwise the Overpass API (small boxes, alternating servers, split further when overloaded; nearest countries first); stored offline |
+| **What lives where?** | Plants, fungi and animals per country (most common first, dangerous ones marked), with quick filters: plants/fungi "poisonous" and "edible", animals "dangerous" and "harmless"; per species the distribution on the map, articles from the library and a question to the AI. For questions like "Which poisonous plants are there in Italy?" the AI gets the species list as a source. | GBIF observations since 2000 for 239 countries, bundled as `assets/nature/range.bin` (`tools/nature/build_range.py`). Edibility and extra poisonous-mushroom warnings from Wikidata (CC0), strictly filtered, with a block list (`tools/nature/world/edible_world.py`) |
+| **Emergency handbook** | 12 short, reviewed chapters (fire without a lighter, water, emergency signals, hypothermia, orientation, bivouac, first aid, ticks, thunderstorms, snakebite, poisoning). Always readable under "Knowledge", and the AI relies on it for these topics. | `assets/notfall/handbook_en.txt`, German `handbuch.txt` |
+| **AI** | Local language model (Qwen 3.5, Gemma 4) running entirely on the phone. Can look up matching Wikipedia articles before answering and cites them as sources. | [llama.cpp](https://github.com/ggml-org/llama.cpp) (version `b12871`) via JNI |
 
-## Wie die Offline-Karten funktionieren
+> Rucksack is a tool for self-help. Its content – handbook, reference works, AI answers, species recognition and
+> maps – may be incomplete, outdated or wrong. It does not replace medical advice, first-aid training or an expert
+> identification of plants and mushrooms. Never eat anything based on the app alone.
 
-Protomaps baut täglich eine Weltkarte als eine einzige PMTiles-Datei (~140 GB). Die App liest daraus
-per HTTP-Range-Anfragen nur das Verzeichnis und die Kacheln des gewählten Gebiets und schreibt sie in
-eine eigene, kleine PMTiles-Datei (`maps/pm/Extractor.kt`):
+## How the offline maps work
 
-- Das Gebiet (Länderumriss von Natural Earth, ~3 km Puffer) wird auf ein Kachelraster gezeichnet; dank
-  Hilbert-Kurve ergibt jede Rasterzelle einen zusammenhängenden Bereich von Kachelnummern.
-- Nur die betroffenen Blattverzeichnisse werden geladen, gleiche Kacheln (Meer, leere Flächen) werden
-  nur einmal gespeichert, benachbarte Kacheln in grossen Anfragen (bis 8 MB) parallel geholt.
-- Abgebrochene Downloads werden fortgesetzt; Grundlage ist dieselbe Tagesversion der Weltkarte.
+Protomaps builds a world map every day as a single PMTiles file (~140 GB). Using HTTP range requests, the app
+reads only the directory and the tiles of the selected area and writes them into its own small PMTiles file
+(`maps/pm/Extractor.kt`):
 
-Ein kleiner Server in der App (`maps/MapTileServer.kt`, nur 127.0.0.1) liefert der Karte Stil, Schriften,
-Symbole und Kacheln aus allen Dateien. Jede Detailstufe ist eine eigene Quelle, damit beim Hineinzoomen
-auch weniger detaillierte Gebiete sichtbar bleiben.
+- The area (country outline from Natural Earth, ~3 km buffer) is drawn onto a tile grid; thanks to the Hilbert
+  curve, each grid cell becomes one contiguous range of tile IDs.
+- Only the affected leaf directories are loaded, identical tiles (sea, empty land) are stored only once, and
+  neighbouring tiles are fetched in large requests (up to 8 MB) in parallel.
+- Interrupted downloads resume; they are based on the same daily version of the world map.
 
-Detailstufen: Übersicht (bis Zoom 10), Detailliert (bis Zoom 14, empfohlen), Maximal (bis Zoom 15, mit
-jedem Gebäude und allen Geschäften, etwa doppelt so gross). Geschätzte Grössen pro Land stehen in
-`assets/maps/sizes.json` (berechnet mit `SIZES=1 ./gradlew testReleaseUnitTest --tests '*SizeTableTest'`).
+A small server inside the app (`maps/MapTileServer.kt`, 127.0.0.1 only) serves the style, fonts, symbols and
+tiles from all files to the map. Every detail level is its own source, so less detailed areas stay visible
+when zooming in.
 
-## Wie die Arterkennung funktioniert
+Detail levels: Overview (up to zoom 10), Detailed (up to zoom 14, recommended), Maximum (up to zoom 15, with every
+building and all shops, about twice the size). Estimated sizes per country are in `assets/maps/sizes.json`
+(computed with `SIZES=1 ./gradlew testReleaseUnitTest --tests '*SizeTableTest'`).
 
-BioCLIP 2 ist ein CLIP-Modell (ViT-L/14), das auf 214 Millionen Naturfotos mit Artnamen trainiert wurde.
-Fotos und Artnamen landen im selben 768-dimensionalen Raum: Die App rechnet nur das Foto durch
-(`nature/Encoder.kt`, ~0,3 s) und vergleicht es mit vorberechneten Vektoren aller Arten
-(`assets/nature/species.emb`, int8). Häufig beobachtete Arten erhalten einen kleinen Vorsprung
-(`0,5 × ln(Beobachtungen)`).
+## How species recognition works
 
-- Artenliste: alle Arten mit mindestens 5 geprüften Beobachtungen in Europa auf iNaturalist, dazu weltweit alle Pflanzen, Pilze und wirbellosen Tiere mit mindestens 200 und alle Wirbeltiere mit mindestens 100 geprüften Beobachtungen sowie eine Liste gefährlicher Arten (Skripte in `tools/nature/world/`)
-  (deutsche und englische Namen von dort, ß → ss; Warnhinweise in beiden Sprachen), Synonyme über GBIF aufgelöst. Die Text-Vektoren stammen aus
-  `txt_emb_species.npy` von TreeOfLife-200M; fehlende werden mit dem Text-Teil von BioCLIP 2 im gleichen
-  Format berechnet. Skripte dazu in `tools/nature/`.
-- Das Modell (307 MB) lädt die App von einem von drei Hugging-Face-Spiegeln, auf einen festen Stand
-  fixiert und per SHA-256 geprüft. Alle drei wurden gegen das Originalmodell getestet.
-- Test mit 70 Fotos von iNaturalist aus dem Jahr 2026 (nach dem Training aufgenommen):
-  89 % richtig auf Platz 1, 96 % unter den ersten fünf
-  (`NATURE_MODEL=… NATURE_IMAGES=… ./gradlew testDebugUnitTest --tests '*NatureTest'`).
+BioCLIP 2 is a CLIP model (ViT-L/14) trained on 214 million nature photos with species names. Photos and species
+names end up in the same 768-dimensional space: the app only runs the photo through the model
+(`nature/Encoder.kt`, ~0.3 s) and compares it with precomputed vectors of all species
+(`assets/nature/species.emb`, int8). Frequently observed species get a small head start (`0.5 × ln(observations)`).
 
-## Wie die Downloads funktionieren
+- Species list: all species with at least 5 research-grade observations in Europe on iNaturalist, plus worldwide
+  all plants, fungi and invertebrates with at least 200 and all vertebrates with at least 100 research-grade
+  observations, and a list of dangerous species (scripts in `tools/nature/world/`). English and German names come
+  from there, warnings exist in both languages, synonyms are resolved via GBIF. The text vectors come from
+  `txt_emb_species.npy` of TreeOfLife-200M; missing ones are computed in the same format with the text encoder of
+  BioCLIP 2. Scripts in `tools/nature/`.
+- The app downloads the model (307 MB) from one of three Hugging Face mirrors, pinned to a fixed revision and
+  checked with SHA-256. All three were tested against the original model.
+- Test with 70 iNaturalist photos from 2026 (taken after training): 89 % correct in first place, 96 % within the
+  top five (`NATURE_MODEL=… NATURE_IMAGES=… ./gradlew testDebugUnitTest --tests '*NatureTest'`).
 
-Wikipedia und Modelle lädt die App selbst (`core/SegmentedDownload.kt`), nicht über den DownloadManager
-von Android: in 16-MB-Anfragen über 6–8 Verbindungen gleichzeitig. Bei Kiwix-Dateien liest sie die
-Metalink-Datei (`.meta4`) mit allen Spiegelservern und einer SHA-1-Prüfsumme pro 4-MB-Stück, misst kurz
-das Tempo jedes Servers und verteilt die Arbeit danach (höchstens 4 Verbindungen pro Server). Jedes Stück
-wird vor dem Speichern geprüft; der Stand wird laufend gesichert, ein Abbruch kostet fast nichts.
-Test: 732 MB in 13 s (55 MB/s, 5 Server gleichzeitig). Halb fertige Downloads älterer Versionen
-(DownloadManager) werden beim Start übernommen und Stück für Stück geprüft.
+## How downloads work
 
-## Bauen
+The app downloads Wikipedia and models itself (`core/SegmentedDownload.kt`) instead of using Android's
+DownloadManager: in 16 MB requests over 6–8 connections at once. For Kiwix files it reads the Metalink file
+(`.meta4`) with all mirror servers and a SHA-1 checksum per 4 MB piece, briefly measures the speed of every server
+and distributes the work accordingly (at most 4 connections per server). Every piece is verified before it is
+saved; progress is saved continuously, so an interruption costs almost nothing. Test: 732 MB in 13 s (55 MB/s,
+5 servers at once).
 
-Voraussetzungen: JDK 17+, Android SDK (Platform 36, Build-Tools 36), NDK `28.2.13676358`, CMake `3.31.6`.
+## Building
+
+Requirements: JDK 17+, Android SDK (platform 36, build tools 36), NDK `28.2.13676358`, CMake `3.31.6`.
 
 ```bash
-./scripts/fetch-llama.sh          # llama.cpp nach third_party/ holen
-./gradlew :app:assembleRelease    # bzw. assembleDebug
+./scripts/fetch-llama.sh          # fetch llama.cpp into third_party/
+./gradlew :app:assembleRelease    # or assembleDebug
 ```
 
-Signieren (optional) über Umgebungsvariablen: `RUCKSACK_KEYSTORE`, `RUCKSACK_KEYSTORE_PASSWORD`,
-`RUCKSACK_KEY_ALIAS`, `RUCKSACK_KEY_PASSWORD`. Ohne Schlüssel entsteht ein unsigniertes Release-APK;
-`assembleDebug` ist immer installierbar.
+Signing is optional and configured through environment variables (`RUCKSACK_KEYSTORE`,
+`RUCKSACK_KEYSTORE_PASSWORD`, `RUCKSACK_KEY_ALIAS`, `RUCKSACK_KEY_PASSWORD`). The signing key itself is not part of
+this repository. Without a key you get an unsigned release APK; `assembleDebug` is always installable.
 
-Auf GitHub baut `.github/workflows/build.yml` die APKs automatisch.
+On GitHub, `.github/workflows/build.yml` builds the APKs automatically, and `.github/workflows/places.yml`
+prepares the emergency places once a month.
 
-## Aufbau
+## Structure
 
 ```
-app/src/main/cpp/            engine.cpp (llama.cpp-Chat mit Präfix-Cache), jni.cpp
+app/src/main/cpp/            engine.cpp (llama.cpp chat with prefix cache), jni.cpp
 app/src/main/java/app/rucksack/
-  ai/       AiEngine (Chat + Wikipedia-Quellen), LlamaNative, Models (Empfehlungen)
-  nature/   NatureEngine (Download, Bestimmung), Encoder (ONNX), SpeciesTable, Preprocess
-  wiki/     WikiLibrary (ZIM-Dateien, Suche, Freigabe), ZimWeb (Artikel an die WebView), KiwixCatalog, TextTools
-  maps/     OfflineMaps (Offline-Gebiete)
-  core/     Downloads, SegmentedDownload (mehrere Verbindungen/Server), Metalink, Storage,
-            Lang (Sprache; Texte stehen als tr("Deutsch", "English") direkt im Code, die weiteren Sprachen
-            in assets/i18n/<code>.json mit dem englischen Text als Schlüssel, Platzhalter {0} {1} …), AppSettings
-  ui/       Compose-Oberfläche (Start, Wissen, Karte, Natur, KI), Settings, GuideView (Handbuch), Consent
-tools/nature/                Skripte für Artenliste und Tests der Arterkennung (Python)
+  ai/       AiEngine (chat + Wikipedia sources), LlamaNative, Models (recommendations)
+  nature/   NatureEngine (download, identification), Encoder (ONNX), SpeciesTable, Preprocess
+  wiki/     WikiLibrary (ZIM files, search, sharing), ZimWeb (articles for the WebView), KiwixCatalog, TextTools
+  maps/     MapLibrary, MapTileServer, pm/ (PMTiles reading and extraction)
+  places/   emergency places (download, parsing, map layer data)
+  search/   offline search (MVT reader, SQLite index)
+  core/     Downloads, SegmentedDownload (several connections/servers), Metalink, Storage,
+            Lang (language; texts are written as tr("Deutsch", "English") in the code, the other languages
+            live in assets/i18n/<code>.json keyed by the English text, placeholders {0} {1} …), AppSettings
+  ui/       Compose UI (home, knowledge, map, nature, AI), settings, GuideView (handbook), consent
+tools/nature/                scripts for the species list and recognition tests (Python)
+tools/places/                monthly emergency places per country (Python, osmium)
+tools/i18n/                  translation tables
 ```
 
-Speicherorte auf dem Handy: `Android/data/app.rucksack/files/zim` und `…/models`.
-Man kann dort auch selbst ZIM- oder GGUF-Dateien hineinkopieren (z.B. per USB vom PC).
+Storage on the phone: `Android/data/app.rucksack/files/zim` and `…/models`. You can also copy your own ZIM or
+GGUF files there (e.g. via USB from a PC).
 
-Wichtig: Beim Deinstallieren der App löscht Android diese Ordner mit. Updates also immer
-über die neue APK installieren (gleicher Signierschlüssel), nicht vorher deinstallieren.
+Important: when the app is uninstalled, Android deletes these folders too. Always install updates over the
+existing app (same signing key) instead of uninstalling first.
 
-## Lizenz
+## License
 
-GPL-3.0 (wegen libkiwix). Bestandteile: libkiwix/libzim (GPL-3.0), llama.cpp (MIT),
-MapLibre Native (BSD-2), Kartendaten © OpenStreetMap-Mitwirkende (ODbL) über Protomaps,
-Kartenstil @protomaps/basemaps (BSD-3), Schriften Noto Sans (OFL), Symbole (MIT, tangrams/icons),
-Ländergrenzen Natural Earth (gemeinfrei),
-Modelle Qwen 3.5 und Gemma 4 (Apache-2.0), BioCLIP 2 (MIT, Imageomics Institute),
-ONNX Runtime (MIT), Artnamen von iNaturalist und GBIF.
+GPL-3.0 (because of libkiwix). Components: libkiwix/libzim (GPL-3.0), llama.cpp (MIT), MapLibre Native (BSD-2),
+map data and emergency places © OpenStreetMap contributors (ODbL) via Protomaps and planet.openstreetmap.org /
+Overpass API, map style @protomaps/basemaps (BSD-3), Noto Sans fonts (OFL), icons (MIT, tangrams/icons), country
+borders Natural Earth (public domain), AndroidX / Jetpack Compose and Kotlin Coroutines (Apache-2.0), ONNX Runtime
+(MIT), models Qwen 3.5 and Gemma 4 (Apache-2.0) and BioCLIP 2 (MIT, Imageomics Institute),
+species distribution GBIF.org (CC BY / CC0 of the respective datasets), edibility data Wikidata (CC0), species
+names from iNaturalist and GBIF.
