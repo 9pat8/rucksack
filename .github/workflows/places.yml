@@ -25,7 +25,9 @@ jobs:
         run: |
           gh release view places -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create places -R "$GITHUB_REPOSITORY" --title "Notfall-Orte (OpenStreetMap)" \
-              --notes "Wird monatlich neu erstellt. Daten © OpenStreetMap-Mitwirkende, ODbL. Quelle: planet.openstreetmap.org." --latest=false
+              --notes "Emergency places per country, rebuilt every month. Data © OpenStreetMap contributors, ODbL. Source: planet.openstreetmap.org." --latest=false
+          # Tag auf den aktuellen Stand setzen
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/places" -f sha="$GITHUB_SHA" -F force=true > /dev/null
 
   build:
     needs: release
