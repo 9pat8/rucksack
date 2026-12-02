@@ -620,7 +620,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     companion object {
         private const val TAG = "Places"
         // Öffentliche Overpass-Server; bei Überlastung der nächste
-        private const val USER_AGENT = "Rucksack-Android/0.13 (offline emergency app)"
+        private const val USER_AGENT = "Rucksack-Android/0.13.1 (offline emergency app)"
         /** Adresse der fertigen Länderdateien (leer = keine); für Tests änderbar */
         @Volatile
         internal var placesUrl: String = app.rucksack.BuildConfig.PLACES_URL
